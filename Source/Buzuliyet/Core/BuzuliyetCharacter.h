@@ -4,12 +4,18 @@
 #include "GameFramework/Character.h"
 #include "BuzuliyetCharacter.generated.h"
 
+class UBuzClothingComponent;
+class UBuzInteractionComponent;
+class UBuzInventoryComponent;
+class UBuzSleepComponent;
+class UBuzSurvivalSettings;
+class UBuzVitalsComponent;
 class UCameraComponent;
 class UInputMappingContext;
 class UInputAction;
 struct FInputActionValue;
 
-/** First-person player character (Araz). Survival components are added in Phase 1. */
+/** First-person player character (Araz). */
 UCLASS()
 class BUZULIYET_API ABuzuliyetCharacter : public ACharacter
 {
@@ -18,15 +24,45 @@ class BUZULIYET_API ABuzuliyetCharacter : public ACharacter
 public:
 	ABuzuliyetCharacter();
 
+	UBuzVitalsComponent* GetVitals() const { return Vitals; }
+	UBuzInventoryComponent* GetInventory() const { return Inventory; }
+	UBuzClothingComponent* GetClothing() const { return Clothing; }
+	UBuzInteractionComponent* GetInteraction() const { return Interaction; }
+	UBuzSleepComponent* GetSleep() const { return Sleep; }
+
 protected:
+	virtual void BeginPlay() override;
+	virtual void Tick(float DeltaSeconds) override;
 	virtual void PawnClientRestart() override;
 	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
 
 	void Move(const FInputActionValue& Value);
 	void Look(const FInputActionValue& Value);
+	void InteractPressed();
+	void InteractReleased();
+	void SecondaryInteractPressed();
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Camera")
 	TObjectPtr<UCameraComponent> FirstPersonCamera;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Survival")
+	TObjectPtr<UBuzVitalsComponent> Vitals;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Survival")
+	TObjectPtr<UBuzInventoryComponent> Inventory;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Survival")
+	TObjectPtr<UBuzClothingComponent> Clothing;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Interaction")
+	TObjectPtr<UBuzInteractionComponent> Interaction;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Survival")
+	TObjectPtr<UBuzSleepComponent> Sleep;
+
+	/** Tunable survival numbers (DA_SurvivalSettings). */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Survival")
+	TObjectPtr<UBuzSurvivalSettings> SurvivalSettings;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Input")
 	TObjectPtr<UInputMappingContext> DefaultMappingContext;
@@ -36,4 +72,10 @@ protected:
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Input")
 	TObjectPtr<UInputAction> LookAction;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Input")
+	TObjectPtr<UInputAction> InteractAction;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Input")
+	TObjectPtr<UInputAction> SecondaryInteractAction;
 };

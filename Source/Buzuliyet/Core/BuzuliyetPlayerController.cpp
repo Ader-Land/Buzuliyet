@@ -1,1 +1,82 @@
 #include "Core/BuzuliyetPlayerController.h"
+
+#include "Core/BuzuliyetGameState.h"
+#include "Engine/World.h"
+#include "Survival/BuzVitalsComponent.h"
+
+UBuzVitalsComponent* ABuzuliyetPlayerController::GetVitals() const
+{
+	return GetPawn() ? GetPawn()->FindComponentByClass<UBuzVitalsComponent>() : nullptr;
+}
+
+void ABuzuliyetPlayerController::BuzDebug()
+{
+	if (UBuzVitalsComponent* Vitals = GetVitals())
+	{
+		Vitals->bShowDebug = !Vitals->bShowDebug;
+	}
+}
+
+void ABuzuliyetPlayerController::BuzClothing(float Protection01)
+{
+	if (UBuzVitalsComponent* Vitals = GetVitals())
+	{
+		Vitals->SetClothingProtection(Protection01);
+	}
+}
+
+void ABuzuliyetPlayerController::BuzNight(int32 bNight)
+{
+	if (ABuzuliyetGameState* GameState = GetWorld()->GetGameState<ABuzuliyetGameState>())
+	{
+		GameState->bIsNight = bNight != 0;
+	}
+}
+
+void ABuzuliyetPlayerController::BuzStorm(float Intensity01)
+{
+	if (ABuzuliyetGameState* GameState = GetWorld()->GetGameState<ABuzuliyetGameState>())
+	{
+		GameState->StormIntensity = FMath::Clamp(Intensity01, 0.f, 1.f);
+	}
+}
+
+void ABuzuliyetPlayerController::BuzMeter(const FString& MeterName, float Value)
+{
+	UBuzVitalsComponent* Vitals = GetVitals();
+	if (!Vitals)
+	{
+		return;
+	}
+	if (MeterName.Equals(TEXT("Heat"), ESearchCase::IgnoreCase)) { Vitals->SetMeter(EBuzMeter::Heat, Value); }
+	else if (MeterName.Equals(TEXT("Hunger"), ESearchCase::IgnoreCase)) { Vitals->SetMeter(EBuzMeter::Hunger, Value); }
+	else if (MeterName.Equals(TEXT("Thirst"), ESearchCase::IgnoreCase)) { Vitals->SetMeter(EBuzMeter::Thirst, Value); }
+	else if (MeterName.Equals(TEXT("Fatigue"), ESearchCase::IgnoreCase)) { Vitals->SetMeter(EBuzMeter::Fatigue, Value); }
+}
+
+void ABuzuliyetPlayerController::BuzSimSpeed(float Speed)
+{
+	if (UBuzVitalsComponent* Vitals = GetVitals())
+	{
+		Vitals->SimulationSpeed = FMath::Max(0.f, Speed);
+	}
+}
+
+void ABuzuliyetPlayerController::BuzFire(int32 bOn)
+{
+	UBuzVitalsComponent* Vitals = GetVitals();
+	if (!Vitals)
+	{
+		return;
+	}
+	if (bOn && FakeFireOverlaps == 0)
+	{
+		Vitals->AddFireOverlap();
+		FakeFireOverlaps = 1;
+	}
+	else if (!bOn && FakeFireOverlaps == 1)
+	{
+		Vitals->RemoveFireOverlap();
+		FakeFireOverlaps = 0;
+	}
+}

@@ -6,19 +6,55 @@
 
 ## Görevler
 
-- [ ] Birinci şahıs karakter: yürüme (~2,5 m/s), bakış, etkileşim izi (line trace), el/kol yuvası
-- [ ] Ölçer sistemi (modüler bileşen): ısı, açlık, susuzluk, yorgunluk; GDD'deki oranlar ve çarpanlar veri varlığından okunur
-- [ ] Isı modeli: dışarıda/içeride, gece/fırtına çarpanı, giysi koruması, ateş başında toparlanma, eşikler (25 / 10 / 0)
-- [ ] Giysi sistemi: 4 slot, koruma yüzdeleri, giy/çıkar
-- [ ] Envanter: 10-12 slot, her eşya bir slot, yığın kuralları (konserve 3, odun 4)
-- [ ] Ateş sistemi: soba (kapalı mekan, yakıt, yanma süresi), taşınabilir gaz ocak (rüzgarda söner), sabit ateş noktaları
-- [ ] Yemek ve su: konserve ısıtma, kar toplama ve eritme (ateş gerektirir)
-- [ ] Yorgunluk ve uyku: yatakta uyku, zaman atlaması, ısıtılmış sığınak şartı
-- [ ] Kayıt ve ölüm: ateş noktası/yatak ile kayıt, ısı 0'da ölüm ve son kayıttan devam
-- [ ] Basılı tutma etkileşimi (kapı eritme, kriko, marş ve zincir için ortak altyapı)
-- [ ] Minimum HUD: dört çubuk, etkileşim istemi (yalnızca simge/kısa eylem etiketi; öğretici metin değil, GDD "ekran yazısıyla öğretim yok"), envanter ve giysi ekranı (gri kutu seviyesi)
-- [ ] Eşik geri bildirimleri: nefes buharı, titreme, buzlanan ekran kenarı (basit sürüm)
-- [ ] İpucu sistemi: 90 sn ve 3 dk takılma zamanlayıcıları (içerik yer tutucu)
+Faz alt adımlara bölünmüştür; her alt adım derlenir, kullanıcı oyun testini yapar ve ancak sonra sonrakine geçilir. Mimari: C++ çekirdek (`Source/Buzuliyet/<Alan>/`), ayar değerleri `DA_`/`DT_` varlıklarından okunur. Hava girdileri (oyun saati, gece, fırtına yoğunluğu) tek yerde, `ABuzuliyetGameState` üzerinde tutulur; Faz 2 bunları sürer, Faz 1'de test için elle ayarlanabilir.
+
+### 1.A Veri ve ölçerler
+- [x] Ayar veri varlığı (`UBuzSurvivalSettings`): tüm GDD oranları, çarpanlar, eşikler, ateş yarıçapı
+- [x] `ABuzuliyetGameState`: oyun saati, gece bayrağı, fırtına yoğunluğu (0-1)
+- [x] `UVitalsComponent`: ısı, açlık, susuzluk, yorgunluk; GDD "Isı hesaplama kuralı" formülü
+- [x] Ortam girdileri: bina içi/dışı, ateş yakınlığı, giysi koruması
+- [x] Geçici ekran hata ayıklama göstergesi (ölçer değerleri ve çarpanlar)
+- [x] PIE testi (Claude): 14 formül senaryosu, bina içi (giriş/çıkış, fırtına/gece/giysi), ölüm ve sıfırlama geçti
+
+### 1.B Etkileşim ve envanter
+- [x] Etkileşim izi (line trace), `IBuzInteractable`, E ile basılı tutma altyapısı
+- [x] Eşya tanımı (`UBuzItemDefinition`), envanter bileşeni (10-12 slot, yığınlar)
+- [x] Giysi bileşeni: 4 slot, koruma yüzdeleri, giy/çıkar
+- [x] PIE testi (Claude): E girdisi, odaklanma/etiket, kısa/uzun basış, yığın ve taşma kuralları, 10/10 dolu envanter, giyme/takas/çıkarma, protection → ısı senkronu, yeme
+
+### 1.C Ateş, yemek, uyku
+Kurallar: GDD "Ateş, yemek ve su kuralları (karar)". Üç alt adım:
+
+**1.C1 Ateş kaynakları**
+- [x] Eşya alanları: yakıt süresi (`FuelBurnSeconds`), şarj (`MaxCharges`); envanter yuvasında `Charges`
+- [x] Çakmak (20 şarj, sarf), odun (180 sn); `ABuzFireSource` soba: odun ekle, çakmakla yak, yanma süresi, ısı yarıçapı (oyuncuya ateş etkisi)
+- [x] Koruma kuralı: soba yalnızca iç mekanda; korunmasız ateş söner (korumalı hacimler)
+- [x] Test: yakma, söndürme, yakıt bitişi, ısı +20/dk ve çıkınca kesilme
+- [x] PIE testi (Claude): odun ekleme, çakmakla yakma (şarj 20→19), +20/dk ısı, yarıçaptan çıkış/giriş, yakıt bitişi, korunmasız yerde yanmama ve sönme, çakmak bitişi. Test bir hata yakaladı ve düzeltildi: bina içi hacmi Visibility ışınını engelliyordu.
+
+**1.C2 Yemek ve su**
+- [x] Pişirme yüzeyi (2 yuva): konserve ısıtma (ham → sıcak konserve, 20 sn), kar kabı eritme (kar dolu → su dolu, 30 sn), süreler veri varlığında; ateş yanarken ilerler
+- [x] Kar kaynağı etkileşimi (boş kap → kar dolu kap), içme/yeme ile ölçer etkisi
+- [x] Test: tam yemek/su zinciri
+- [x] PIE testi (Claude): kar toplama, ham konserve/kar yenmez-içilmez, 2 yuvada paralel pişirme (20 sn / 30 sn), alma, yeme/içme etkisi, kap geri dönüşü, ateş sönünce ilerlemenin durması
+
+**1.C3 Gaz ocak ve uyku**
+- [x] Taşınabilir gaz ocak: envanterden kurma/toplama, tüp yakıtı (~6 dk), korumalı yerde yanar
+- [x] Yatak ve uyku: ısıtılmış sığınak şartı, zaman atlaması, açlık/susuzluk düşüşü, soba odunu tüketimi
+- [x] Test: uyku kuralları
+- [x] PIE testi (Claude): kurma (zemine oturur), yakıtın tüp ve toplama ile taşınması, korumasız yerde yanmama, rüzgar korumalı hacimde yanma, F ile toplama, uyku reddi (ısı yok) ve uyku (yorgunluk 100, açlık/susuzluk -10, saat +7, soba yakıtı azalır, girdi geri gelir). Testte iki hata bulunup düzeltildi: başlangıçta zaten kesişen oyuncu ateş/iç mekan hacmine sayılmıyordu; kurulan eşya yere gömülü doğuyordu.
+
+### 1.D Kayıt ve ölüm
+- [ ] Kayıt (ateş noktası/yatak), ölüm ve son kayıttan devam
+
+### 1.E Arayüz ve geri bildirim
+- [ ] HUD: dört çubuk, etkileşim istemi
+- [ ] Tab ekranı: envanter ve giysi (tek ekran), "Kullan"
+- [ ] Eşik geri bildirimleri (nefes buharı, titreme, buzlanan kenar), basit sürüm
+- [ ] İpucu zamanlayıcıları (90 sn / 3 dk, içerik yer tutucu)
+
+### 1.F Gri kutu test seviyesi
+- [ ] İç mekan + dış alan + soba + eşyalarla ısı döngüsü seviyesi
 
 ## Çıkış kriterleri
 
@@ -32,4 +68,6 @@
 
 ## Notlar
 
--
+- 2026-10-08: Tasarım notu: ateş etkileşimi bağlama göre tek E tuşuyla yürür (öncelik: al, yak, pişir, odun ekle). Oyuncunun elinde pişirilecek eşya varken boş yuva varsa "odun ekle" bir sonraki adıma kalır; yuvalar dolunca ya da eşya bitince açılır.
+- 2026-10-08: 1.B tamam. Varsayım: 4. giysi slotu "HatBoots" bere/botun birleşik tek slotu (GDD 4 slot ve %14 değerini böyle veriyor). Test eşyaları L_Sandbox'ta (`Pickup_*`), eşya varlıkları `Content/Buzuliyet/Survival/Items`.
+- 2026-10-08: 1.A derlendi ve varlıklar kuruldu (`DA_SurvivalSettings`, test odası + `IndoorVolume_Test` L_Sandbox'ta). Test komutları: BuzDebug, BuzClothing, BuzNight, BuzStorm, BuzMeter, BuzSimSpeed, BuzFire.

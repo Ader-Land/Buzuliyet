@@ -1,0 +1,40 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Actor.h"
+#include "Interaction/BuzInteractable.h"
+#include "BuzPickupActor.generated.h"
+
+class UBuzItemDefinition;
+class UStaticMeshComponent;
+
+/** An item lying in the world. Interacting moves it into the player's inventory. */
+UCLASS()
+class BUZULIYET_API ABuzPickupActor : public AActor, public IBuzInteractable
+{
+	GENERATED_BODY()
+
+public:
+	ABuzPickupActor();
+
+	virtual void OnConstruction(const FTransform& Transform) override;
+
+	virtual bool CanInteract_Implementation(AActor* Interactor) const override;
+	virtual FText GetInteractionLabel_Implementation(AActor* Interactor) const override;
+	virtual float GetHoldDuration_Implementation(AActor* Interactor) const override { return HoldSeconds; }
+	virtual void Interact_Implementation(AActor* Interactor) override;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Pickup")
+	TObjectPtr<UBuzItemDefinition> Item;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Pickup", meta = (ClampMin = "1"))
+	int32 Count = 1;
+
+	/** Seconds the key must be held to take the item; 0 is instant. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Pickup", meta = (ClampMin = "0.0"))
+	float HoldSeconds = 0.f;
+
+protected:
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Pickup")
+	TObjectPtr<UStaticMeshComponent> Mesh;
+};

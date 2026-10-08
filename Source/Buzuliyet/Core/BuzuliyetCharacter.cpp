@@ -7,6 +7,12 @@
 #include "EnhancedInputSubsystems.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "InputActionValue.h"
+#include "Interaction/BuzInteractionComponent.h"
+#include "Survival/BuzClothingComponent.h"
+#include "Survival/BuzInventoryComponent.h"
+#include "Survival/BuzSleepComponent.h"
+#include "Survival/BuzSurvivalSettings.h"
+#include "Survival/BuzVitalsComponent.h"
 
 ABuzuliyetCharacter::ABuzuliyetCharacter()
 {
@@ -19,8 +25,33 @@ ABuzuliyetCharacter::ABuzuliyetCharacter()
 
 	bUseControllerRotationYaw = true;
 
-	// GDD: walking speed is about 2.5 m/s (tunable in the prototype phase).
+	Vitals = CreateDefaultSubobject<UBuzVitalsComponent>(TEXT("Vitals"));
+	Inventory = CreateDefaultSubobject<UBuzInventoryComponent>(TEXT("Inventory"));
+	Clothing = CreateDefaultSubobject<UBuzClothingComponent>(TEXT("Clothing"));
+	Interaction = CreateDefaultSubobject<UBuzInteractionComponent>(TEXT("Interaction"));
+	Sleep = CreateDefaultSubobject<UBuzSleepComponent>(TEXT("Sleep"));
+
+	PrimaryActorTick.bCanEverTick = true;
+
+	// GDD: walking speed is about 2.5 m/s; the real value comes from SurvivalSettings at BeginPlay.
 	GetCharacterMovement()->MaxWalkSpeed = 250.f;
+}
+
+void ABuzuliyetCharacter::BeginPlay()
+{
+	Super::BeginPlay();
+	Vitals->Initialize(SurvivalSettings);
+	Inventory->Initialize(SurvivalSettings);
+	Interaction->Initialize(SurvivalSettings);
+	Sleep->Initialize(SurvivalSettings);
+}
+
+void ABuzuliyetCharacter::Tick(float DeltaSeconds)
+{
+	Super::Tick(DeltaSeconds);
+
+	const float BaseSpeed = SurvivalSettings ? SurvivalSettings->BaseWalkSpeed : 250.f;
+	GetCharacterMovement()->MaxWalkSpeed = BaseSpeed * Vitals->GetSpeedMultiplier();
 }
 
 void ABuzuliyetCharacter::PawnClientRestart()
@@ -63,6 +94,16 @@ void ABuzuliyetCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInput
 		{
 			EnhancedInput->BindAction(LookAction, ETriggerEvent::Triggered, this, &ABuzuliyetCharacter::Look);
 		}
+		if (SecondaryInteractAction)
+		{
+			EnhancedInput->BindAction(SecondaryInteractAction, ETriggerEvent::Started, this, &ABuzuliyetCharacter::SecondaryInteractPressed);
+		}
+		if (InteractAction)
+		{
+			EnhancedInput->BindAction(InteractAction, ETriggerEvent::Started, this, &ABuzuliyetCharacter::InteractPressed);
+			EnhancedInput->BindAction(InteractAction, ETriggerEvent::Completed, this, &ABuzuliyetCharacter::InteractReleased);
+			EnhancedInput->BindAction(InteractAction, ETriggerEvent::Canceled, this, &ABuzuliyetCharacter::InteractReleased);
+		}
 	}
 }
 
@@ -78,4 +119,19 @@ void ABuzuliyetCharacter::Look(const FInputActionValue& Value)
 	const FVector2D Axis = Value.Get<FVector2D>();
 	AddControllerYawInput(Axis.X);
 	AddControllerPitchInput(Axis.Y);
+}
+
+void ABuzuliyetCharacter::InteractPressed()
+{
+	Interaction->BeginInteract();
+}
+
+void ABuzuliyetCharacter::InteractReleased()
+{
+	Interaction->EndInteract();
+}
+
+void ABuzuliyetCharacter::SecondaryInteractPressed()
+{
+	Interaction->BeginSecondaryInteract();
 }
