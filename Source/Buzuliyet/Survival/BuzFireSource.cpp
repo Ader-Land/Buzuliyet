@@ -11,6 +11,7 @@
 #include "Survival/BuzInventoryComponent.h"
 #include "Survival/BuzItemDefinition.h"
 #include "Survival/BuzVitalsComponent.h"
+#include "UI/BuzText.h"
 #include "UObject/ConstructorHelpers.h"
 
 ABuzFireSource::ABuzFireSource()
@@ -271,17 +272,17 @@ FText ABuzFireSource::GetInteractionLabel_Implementation(AActor* Interactor) con
 {
 	UBuzItemDefinition* Item = nullptr;
 	const EBuzFireAction Action = DetermineAction(Interactor, &Item);
-	const FText ItemName = Item ? Item->DisplayName : FText::GetEmpty();
+	const FText ItemName = Item ? Item->GetDisplayName() : FText::GetEmpty();
 	switch (Action)
 	{
 	case EBuzFireAction::Collect:
-		return FText::Format(NSLOCTEXT("Buzuliyet", "FireCollect", "Take {0}"), ItemName);
+		return BuzText::Format(TEXT("FireCollect"), ItemName);
 	case EBuzFireAction::Light:
-		return NSLOCTEXT("Buzuliyet", "FireLight", "Light the fire");
+		return BuzText::Get(TEXT("FireLight"));
 	case EBuzFireAction::Cook:
-		return FText::Format(NSLOCTEXT("Buzuliyet", "FireCook", "Heat {0}"), ItemName);
+		return BuzText::Format(TEXT("FireCook"), ItemName);
 	case EBuzFireAction::AddFuel:
-		return FText::Format(NSLOCTEXT("Buzuliyet", "FireAddFuel", "Add {0}"), ItemName);
+		return BuzText::Format(TEXT("FireAddFuel"), ItemName);
 	default:
 		return FText::GetEmpty();
 	}
@@ -371,9 +372,9 @@ FText ABuzFireSource::GetSecondaryLabel_Implementation(AActor* Interactor) const
 {
 	if (bIsSavePoint)
 	{
-		return NSLOCTEXT("Buzuliyet", "FireSave", "Save game");
+		return BuzText::Get(TEXT("FireSave"));
 	}
-	return FText::Format(NSLOCTEXT("Buzuliyet", "FirePackUp", "Pick up {0}"), PackedItem ? PackedItem->DisplayName : FText::GetEmpty());
+	return BuzText::Format(TEXT("FirePackUp"), PackedItem ? PackedItem->GetDisplayName() : FText::GetEmpty());
 }
 
 void ABuzFireSource::SecondaryInteract_Implementation(AActor* Interactor)

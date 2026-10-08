@@ -4,6 +4,7 @@
 #include "Engine/StaticMesh.h"
 #include "Survival/BuzInventoryComponent.h"
 #include "Survival/BuzItemDefinition.h"
+#include "UI/BuzText.h"
 #include "UObject/ConstructorHelpers.h"
 
 ABuzSnowSource::ABuzSnowSource()
@@ -29,7 +30,7 @@ bool ABuzSnowSource::CanInteract_Implementation(AActor* Interactor) const
 
 FText ABuzSnowSource::GetInteractionLabel_Implementation(AActor* Interactor) const
 {
-	return NSLOCTEXT("Buzuliyet", "SnowCollect", "Collect snow");
+	return BuzText::Get(TEXT("SnowCollect"));
 }
 
 void ABuzSnowSource::Interact_Implementation(AActor* Interactor)

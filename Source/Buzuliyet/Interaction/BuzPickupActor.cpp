@@ -4,6 +4,7 @@
 #include "Engine/StaticMesh.h"
 #include "Survival/BuzInventoryComponent.h"
 #include "Survival/BuzItemDefinition.h"
+#include "UI/BuzText.h"
 #include "UObject/ConstructorHelpers.h"
 
 ABuzPickupActor::ABuzPickupActor()
@@ -38,7 +39,7 @@ bool ABuzPickupActor::CanInteract_Implementation(AActor* Interactor) const
 
 FText ABuzPickupActor::GetInteractionLabel_Implementation(AActor* Interactor) const
 {
-	return FText::Format(NSLOCTEXT("Buzuliyet", "PickupLabel", "Take {0}"), Item ? Item->DisplayName : FText::GetEmpty());
+	return BuzText::Format(TEXT("PickupLabel"), Item ? Item->GetDisplayName() : FText::GetEmpty());
 }
 
 void ABuzPickupActor::Interact_Implementation(AActor* Interactor)

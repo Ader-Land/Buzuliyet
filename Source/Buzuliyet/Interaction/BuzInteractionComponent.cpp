@@ -101,6 +101,7 @@ void UBuzInteractionComponent::BeginSecondaryInteract()
 	if (Focus && IBuzInteractable::Execute_CanSecondaryInteract(Focus, GetOwner()))
 	{
 		IBuzInteractable::Execute_SecondaryInteract(Focus, GetOwner());
+		OnInteracted.Broadcast();
 	}
 }
 
@@ -143,5 +144,6 @@ void UBuzInteractionComponent::ExecuteInteraction()
 	if (AActor* Focus = FocusedActor.Get())
 	{
 		IBuzInteractable::Execute_Interact(Focus, GetOwner());
+		OnInteracted.Broadcast();
 	}
 }

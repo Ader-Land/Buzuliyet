@@ -43,6 +43,25 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sleep")
 	float SleepFuelCostSeconds = 180.f;
 
+	// Hints (GDD: vague hint after 90 s without goal-directed interaction, clearer after 3 min)
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Hints")
+	float HintDelay1Seconds = 90.f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Hints")
+	float HintDelay2Seconds = 180.f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Hints")
+	float HintDisplaySeconds = 8.f;
+
+	// Threshold feedback
+	/** Hunger/thirst below this value starts the desaturation effect. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Feedback")
+	float StarveFeedbackThreshold = 25.f;
+
+	/** Fatigue below this value starts the darkened-edges effect. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Feedback")
+	float FatigueFeedbackThreshold = 40.f;
+
 	// Death
 	/** Seconds between the screen going dark and the last save being restored. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Death")

@@ -19,9 +19,13 @@ public:
 		return FPrimaryAssetId(TEXT("BuzItem"), GetFName());
 	}
 
-	/** Player-facing name (localizable). */
+	/** Key of the player-facing name in the ST_UI string table (e.g. Item_Coat). */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Item")
-	FText DisplayName;
+	FName NameKey;
+
+	/** Localized name resolved from the string table. */
+	UFUNCTION(BlueprintPure, Category = "Item")
+	FText GetDisplayName() const;
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Item")
 	EBuzItemType ItemType = EBuzItemType::Generic;

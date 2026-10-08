@@ -7,6 +7,7 @@
 class UBuzSurvivalSettings;
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FBuzOnFocusChanged, AActor*, NewFocus);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FBuzOnInteracted);
 
 /**
  * Traces from the player's view each tick to find the focused IBuzInteractable and runs
@@ -54,6 +55,10 @@ public:
 
 	UPROPERTY(BlueprintAssignable, Category = "Interaction")
 	FBuzOnFocusChanged OnFocusChanged;
+
+	/** Fired after any primary or secondary interaction ran (used by the hint timers). */
+	UPROPERTY(BlueprintAssignable, Category = "Interaction")
+	FBuzOnInteracted OnInteracted;
 
 protected:
 	UPROPERTY(Transient)

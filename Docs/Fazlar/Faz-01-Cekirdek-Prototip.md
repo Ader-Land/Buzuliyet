@@ -54,10 +54,14 @@ Kurallar: GDD "Kayıt ve ölüm kuralları (karar)".
 - [x] PIE testi (Claude): ilk otomatik kayıt, F ile Kaydet, bozulan durumun tam geri yüklenmesi (envanter, giysi, ölçerler, konum, soba yakıtı/yanma, kurulu gaz ocağı yeniden kurulumu), kayıttan sonra alınan eşyanın geri gelmesi (iki tur), kayıttan önce alınanın gelmemesi, ölüm → kararma → son kayıt → girdi, uyku sonrası otomatik kayıt. Testte bulunup düzeltilen hata: kayıttan sonra yok edilen seviye eşyaları geri gelmiyordu (artık özgün kimlik etiketiyle yeniden doğuyor).
 
 ### 1.E Arayüz ve geri bildirim
-- [ ] HUD: dört çubuk, etkileşim istemi
-- [ ] Tab ekranı: envanter ve giysi (tek ekran), "Kullan"
-- [ ] Eşik geri bildirimleri (nefes buharı, titreme, buzlanan kenar), basit sürüm
-- [ ] İpucu zamanlayıcıları (90 sn / 3 dk, içerik yer tutucu)
+Kararlar: WBP varlıkları (Monolith ui) + C++ taban sınıflar; HUD şimdilik yalnızca işlevsel (görsellik sanat geçişinde); oyuncu metni Türkçe String Table (`ST_UI`).
+- [x] HUD (`WBP_Hud`): sol altta 4 çubuk, ekran altında etkileşim istemleri ([E] / [F]) ve basılı tutma çubuğu, ipucu metni
+- [x] Tab ekranı (`WBP_InventoryScreen`): envanter ve giysi tek ekran, seçim, Kullan/Giy/Çıkar/Kur; ekran açıkken oyun akar
+- [x] Eşik geri bildirimleri (basit sürüm): buzlanan kenar + soğuk mavi ton + titreme (ısı), açlık/susuzluk solması, yorgunlukta kararan kenarlar
+- [x] İpucu zamanlayıcıları: 90 sn ve 3 dk, ilerleme (etkileşim/envanter/giysi değişimi) sayacı sıfırlar; ipucu metinleri yer tutucu
+- [x] Türkçe String Table: tüm istemler, eşya adları ve arayüz metinleri
+- [x] PIE testi (Claude): HUD değerleri/istemleri, basılı tutma çubuğu, Tab ekranı akışları (seç, giy, çıkar, ye, kur, şarj/yakıt satırları), Tab açma/kapama, açıkken zamanın akması, eşik seviyeleri ve toparlanma, ipucu 1 ve 2. Bulunup düzeltilenler: diskte olmayan E/F/Tab eşlemeleri (bkz. CLAUDE.md "Girdi varlıkları").
+- [ ] Kullanıcı gözüyle görsel kontrol: HUD ve Tab ekranının görünümü (ekran görüntüsü UMG'yi yakalamıyor)
 
 ### 1.F Gri kutu test seviyesi
 - [ ] İç mekan + dış alan + soba + eşyalarla ısı döngüsü seviyesi
@@ -74,6 +78,7 @@ Kurallar: GDD "Kayıt ve ölüm kuralları (karar)".
 
 ## Notlar
 
+- 2026-10-08: Ertelenenler: nefes buharı (Niagara, sanat geçişi), mide guruldaması/titreme sesi (Faz 7), yorgunlukta mikro uyku (aralık GDD'de yok; Faz 9 cila turunda karar), ipucu metinlerinin son hali ve iç ses (Faz 7). Gamepad'de Tab ekranı gezinmesi ve odak (Faz 9).
 - 2026-10-08: Kayıt geçici davranış: ana menü olmadığı için her oyun oturumu başında ilk kayıt yazılır ve eski kaydın üzerine yazar. Menü (Faz 9) "Devam"ı `UBuzSaveSubsystem::LoadGame()` ile bağlayacak. Geri yükleme yerinde yapılır (seviye yeniden yüklenmez); çok seviyeli yapıda (Faz 3 kararı) kayıt kimlikleri seviye bazlı genişletilmeli.
 - 2026-10-08: Tasarım notu: ateş etkileşimi bağlama göre tek E tuşuyla yürür (öncelik: al, yak, pişir, odun ekle). Oyuncunun elinde pişirilecek eşya varken boş yuva varsa "odun ekle" bir sonraki adıma kalır; yuvalar dolunca ya da eşya bitince açılır.
 - 2026-10-08: 1.B tamam. Varsayım: 4. giysi slotu "HatBoots" bere/botun birleşik tek slotu (GDD 4 slot ve %14 değerini böyle veriyor). Test eşyaları L_Sandbox'ta (`Pickup_*`), eşya varlıkları `Content/Buzuliyet/Survival/Items`.

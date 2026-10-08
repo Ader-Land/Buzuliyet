@@ -4,12 +4,35 @@
 #include "GameFramework/PlayerController.h"
 #include "BuzuliyetPlayerController.generated.h"
 
+class UBuzHudWidget;
+class UBuzInventoryScreenWidget;
+class UInputAction;
+
 UCLASS()
 class BUZULIYET_API ABuzuliyetPlayerController : public APlayerController
 {
 	GENERATED_BODY()
 
 public:
+	virtual void BeginPlay() override;
+	virtual void SetupInputComponent() override;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "UI")
+	TSubclassOf<UBuzHudWidget> HudWidgetClass;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "UI")
+	TSubclassOf<UBuzInventoryScreenWidget> InventoryWidgetClass;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Input")
+	TObjectPtr<UInputAction> InventoryAction;
+
+	/** Opens or closes the Tab screen. The game keeps running while it is open. */
+	UFUNCTION(BlueprintCallable, Category = "UI")
+	void ToggleInventory();
+
+	UFUNCTION(BlueprintPure, Category = "UI")
+	bool IsInventoryOpen() const { return bInventoryOpen; }
+
 	/** Toggle the on-screen survival debug readout. */
 	UFUNCTION(Exec)
 	void BuzDebug();
@@ -47,6 +70,14 @@ public:
 	void BuzLoad();
 
 private:
+	UPROPERTY()
+	TObjectPtr<UBuzHudWidget> Hud;
+
+	UPROPERTY()
+	TObjectPtr<UBuzInventoryScreenWidget> InventoryScreen;
+
+	bool bInventoryOpen = false;
+
 	class UBuzVitalsComponent* GetVitals() const;
 	int32 FakeFireOverlaps = 0;
 };

@@ -3,7 +3,75 @@
 #include "Core/BuzuliyetGameState.h"
 #include "Engine/World.h"
 #include "Save/BuzSaveSubsystem.h"
+#include "Blueprint/UserWidget.h"
 #include "Survival/BuzVitalsComponent.h"
+#include "EnhancedInputComponent.h"
+#include "EnhancedInputSubsystems.h"
+#include "UI/BuzHudWidget.h"
+#include "UI/BuzInventoryScreenWidget.h"
+
+void ABuzuliyetPlayerController::BeginPlay()
+{
+	Super::BeginPlay();
+
+	if (IsLocalController() && HudWidgetClass)
+	{
+		Hud = CreateWidget<UBuzHudWidget>(this, HudWidgetClass);
+		if (Hud)
+		{
+			Hud->AddToViewport();
+		}
+	}
+}
+
+void ABuzuliyetPlayerController::SetupInputComponent()
+{
+	Super::SetupInputComponent();
+
+	if (UEnhancedInputComponent* EnhancedInput = Cast<UEnhancedInputComponent>(InputComponent))
+	{
+		if (InventoryAction)
+		{
+			EnhancedInput->BindAction(InventoryAction, ETriggerEvent::Started, this, &ABuzuliyetPlayerController::ToggleInventory);
+		}
+	}
+}
+
+void ABuzuliyetPlayerController::ToggleInventory()
+{
+	if (!InventoryWidgetClass)
+	{
+		return;
+	}
+
+	if (!bInventoryOpen)
+	{
+		InventoryScreen = CreateWidget<UBuzInventoryScreenWidget>(this, InventoryWidgetClass);
+		if (!InventoryScreen)
+		{
+			return;
+		}
+		InventoryScreen->AddToViewport(10);
+		bInventoryOpen = true;
+		SetShowMouseCursor(true);
+		SetIgnoreLookInput(true);
+		FInputModeGameAndUI Mode;
+		Mode.SetHideCursorDuringCapture(false);
+		SetInputMode(Mode);
+	}
+	else
+	{
+		if (InventoryScreen)
+		{
+			InventoryScreen->RemoveFromParent();
+			InventoryScreen = nullptr;
+		}
+		bInventoryOpen = false;
+		SetShowMouseCursor(false);
+		SetIgnoreLookInput(false);
+		SetInputMode(FInputModeGameOnly());
+	}
+}
 
 UBuzVitalsComponent* ABuzuliyetPlayerController::GetVitals() const
 {

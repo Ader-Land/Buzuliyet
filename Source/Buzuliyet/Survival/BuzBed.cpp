@@ -3,6 +3,7 @@
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
 #include "Survival/BuzSleepComponent.h"
+#include "UI/BuzText.h"
 #include "UObject/ConstructorHelpers.h"
 
 ABuzBed::ABuzBed()
@@ -28,7 +29,7 @@ bool ABuzBed::CanInteract_Implementation(AActor* Interactor) const
 
 FText ABuzBed::GetInteractionLabel_Implementation(AActor* Interactor) const
 {
-	return NSLOCTEXT("Buzuliyet", "BedSleep", "Sleep");
+	return BuzText::Get(TEXT("BedSleep"));
 }
 
 void ABuzBed::Interact_Implementation(AActor* Interactor)
