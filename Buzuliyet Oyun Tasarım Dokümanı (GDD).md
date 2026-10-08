@@ -1,0 +1,352 @@
+# Buzuliyet (çalışma adı): Oyun Tasarım Dokümanı (GDD)
+
+Sep 29, 2026 · @Eren
+
+## Konsept ve vizyon
+
+Buzuliyet (çalışma adı), tüm dünyayı vuran ani bir buzul çağında, adı verilmeyen ve normalde güneşli olan izole bir dağ kasabasında geçen, birinci şahıs bir hayatta kalma oyunudur. Araz, soğuğun geçici olduğunu düşünerek ailesini de ikna edip kasabada kalır; sabah uyandığında herkes gitmiştir. Ailesinin donmuş evde mahsur kaldığına inanan Araz, ısı, açlık, susuzluk ve yorgunlukla savaşarak önce eve, sonra kasabanın buzla kapanan tek çıkışına ulaşmaya çalışır.
+
+- **Duygusal çekirdek:** Geride kalmanın yalnızlığı, ailesine yetişememe korkusu ve sonunda umut.
+- **Tema:** Ani gelen bir iklim kırılması, küresel ısınmanın sonuçları ve "önlenebilirdi" hissi; oyun bir sosyal farkındalık oyunudur (bkz. Sosyal farkındalık amacı).
+- **Oyuncu vaadi:** Sakin ama gergin bir keşif ritmi, düşman olmadan doğanın kendisinden gelen baskı, kısa ama cilalı bir deneyim.
+- **Merkezi motif:** Kapılar. Araz ailesinin donmuş kapısını açmaya çalışırken, ailesi de gece onun kapısını çalıp açtıramamıştır. Kapı oyunun ilerleme dilidir: her bölgenin kendi kapı problemi vardır ve çıkış son kapıdır.
+
+## Sosyal farkındalık amacı
+
+Buzuliyet, bir eğlence oyunu olmanın yanında iklim krizi konusunda farkındalık yaratmayı amaçlayan bir sosyal farkındalık oyunudur. Oyun, daha önce yalnızca kasaba halkının bıraktığı notlarla ilerleyen ve sesi olmayan bir farkındalık oyununun kat kat geliştirilmiş halidir; bu amaçtan vazgeçilmez.
+
+- **Bilgi kanalları:** Radyo yayınları buzul çağının nedenini, küresel ısınmanın rolünü ve nasıl önlenebileceğini anlatır; kasaba halkının ses kayıtları ve yazılı notları insani tanıklık verir.
+- **Ton:** Bilgi ders gibi değil hikayenin parçası olarak duyulur; her yayın tek bir fikri taşır ve kısa tutulur.
+- **Bilimsel dürüstlük:** Oyunun dayandığı fikir gerçek bir araştırma konusudur: Atlantik'teki büyük okyanus akıntı sistemi (AMOC) zayıflamaktadır ve hızlı ısınma çöküş riskini artırmaktadır. Ancak bir gecede tüm dünyayı kaplayan buzul çağı kurgusaldır ve bilimsel bir beklenti değildir. Bu ayrım oyuncuya açıkça söylenir.
+- **Gerçek ve kurgu ekranı:** Oyunun sonunda seslendirmeli, çarpıcı bir epilog sinematiği gösterilir: kasabanın öncesi ve sonrası aynı kamera noktalarından karşılaştırılır; anlatıcı kurguyu gerçekten ayırır, gerçek iklim bilgisini ve ne yapılabileceğini anlatır (bkz. Final epilog sinematiği). Kaynak listesi kredilerin içinde yer alır ve yayın öncesi doğrulanır.
+- **Yanlış bilgi riski:** Radyodaki her olgusal cümle bir kaynağa bağlanır. Kesin olmayan şeyler "bilim insanlarına göre" ya da "araştırmalar gösteriyor" gibi ifadelerle verilir; bilim insanları arasındaki tartışmalar gizlenmez.
+
+**Gerçek ve kurgu ekranı (metin taslağı).** Oyunun sonunda gösterilir ve kaynakları içerir. Metin, kaynaklara bağlı olgusal ifadelerle sınırlı tutulur.
+
+- **Kurgu:** Oyundaki, tek gecede tüm dünyayı kaplayan buzul çağı kurgudur; bilim insanlarının beklediği bir senaryo değildir.
+- **Gerçek, 1:** Atlantik'teki büyük okyanus akıntı sistemi (AMOC), IPCC'nin Altıncı Değerlendirme Raporu'na göre 21. yüzyılda tüm senaryolarda "çok büyük olasılıkla" zayıflayacaktır.
+- **Gerçek, 2:** 21. yüzyılda ani bir çöküş yaşanmayacağına dair IPCC'nin güveni orta düzeydedir; bilim insanları bu konuda hemfikir değildir ve belirsizlik vardır.
+- **Gerçek, 3:** IPCC'nin Okyanus ve Kriyosfer Özel Raporu'na göre, yüksek emisyon senaryolarında 2300'e kadar bir çöküş "olası olduğu kadar olası olmayan" düzeydedir, düşük emisyonlarda ise "çok olasılık dışıdır"; yani çöküş uzun vadede emisyonların azaltılmasıyla önlenebilir.
+- **Gerçek, 4:** Böyle bir çöküşün etkileri, özellikle Kuzey Atlantık çevresinde bölgesel hava düzenlerinde ani değişimler olarak ortaya çıkar; küresel buzul çağı değildir.
+- **Ne yapılabilir:** Fosil yakıt emisyonlarını hızla azaltmak, yenilenebilir enerjiye ve enerji verimliliğine geçmek, doğal alanları korumak; bireysel olarak enerji, ulaşım ve tüketim tercihleri, kolektif olarak oy, topluluk ve iklim politikalarını talep etmek.
+- **Kaynaklar:** IPCC AR6 Çalışma Grubu 1, Bölüm 9 (Okyanus, Kriyosfer ve Deniz Seviyesi Değişimi); IPCC Okyanus ve Kriyosfer Özel Raporu (SROCC), Bölüm 6. Yayın öncesi bağlantılar ve güncel durum yeniden kontrol edilir.
+
+**Radyo yayınlarının kaynak eşlemesi.** Yayın 2: IPCC AR6 (AMOC'un ısınmayla zayıflaması). Yayın 5: IPCC SROCC (çöküşün emisyon azaltımıyla uzun vadede önlenebilirliği). Diğer yayınlar olgusal iddia içermez, yalnızca kurgunun tonunu kurar.
+
+## Temel bilgiler
+
+Oyun, tek kişilik ve 1-2 saatlik kısa bir deneyim olarak planlanmıştır; öncelik bitmiş ve cilalı bir ilk sürümdür.
+
+| Başlık | Karar |
+| --- | --- |
+| Tür | Hayatta kalma ve keşif |
+| Kamera | Birinci şahıs |
+| Motor | Unreal Engine 5.7 |
+| Görsel tarz | Foto-gerçekçi (Lumen, Nanite; varlıklar mümkün olduğunca Blender'da üretilir, gerektiğinde Fab ve Megascans ile tamamlanır) |
+| Süre | Yaklaşık 1-2 saat |
+| Kapsam | 3 keşif bölgesi, aile evi, çıkış |
+| Düşman | Yok; tehdit doğanın kendisi |
+| Anlatım | İç ses, el radyosu, ses kayıtları ve yazılı notlar |
+| Coğrafya | Türkiye'de kurgusal dağ kasabası |
+| Hedef platform | Windows PC, Steam yayını; güçlü PC (foto-gerçekçi tarz nedeniyle). Kontroller: klavye ve fare ile gamepad (UE Enhanced Input) |
+
+## Dünya ve ortam
+
+Kasaba (adı verilmez), dört tarafı dağlarla çevrili, tek çıkışı olan, normalde güneşli izole bir yerdir; dağlar oyun alanının doğal sınırını oluşturur ve haritayı küçük tutmayı mümkün kılar.
+
+- **Yerleşim:** Türkiye'de kurgusal bir dağ kasabası; yerel mimari, Türkçe tabelalar, bakkal, tamirhane, sağlık ocağı gibi tanıdık mekanlar.
+- **Harita düzeni:** Merkez meydan etrafında halka düzen. Meydandan birçok yol dallanır; oyuncu bölgelerin sırasını kısmen kendi seçer.
+- **Buz engelleri:** Başta Araz'ın evi, meydan, market, hastane ve aile evi açıktır; tamirhane ve çıkış yolu bir buz yığınıyla kapalıdır. Aile evinde babasının kazması bulunur ve yol orta noktadan sonra açılır. Böylece oyun net iki yarıya bölünür: ilk yarıda serbest keşif, ikinci yarıda çıkışa hazırlık.
+- **Başlangıç noktası:** Araz'ın evi; oyuncunun üssü ve ilk kayıt noktasıdır.
+- **Atmosfer:** Güneşli bir kasabanın donmuş hali; kar, buz, sis, nefes buharı ve düşük güneş ışığı.
+- **Neden:** Buzul çağı yalnızca kasabayı değil tüm dünyayı vurur. Radyo bunu iklim krizinin tetiklediği ani bir kırılmaya bağlar (okyanus akıntılarının çökmesi gibi bilimsel hipotezlerden esinlenilmiştir). Bu hız gerçekte olası değildir, radyoda "beklenenden çok daha hızlı" gibi ifadelerle kurgusal bir hızlanma olarak sunulur.
+
+## Kasaba krokisi (taslak)
+
+Kasaba kompakttır (yaklaşık 400-600 metre): merkezde bir meydan vardır; market ve hastane meydana yakındır, Araz'ın evi ve aile evi kasabanın karşıt kenarlarındadır, tamirhane ve sanayi bölgesi çıkışa yakın uçtadır ve çıkış en uçtadır. Oyuncu Araz'ın evinden aile evine giderken doğal olarak meydandan geçer; tamirhane son hedef gibi hissedilir.
+
+| Yer | Konum | Yürüme süresi (Araz'ın evinden) | Sığınak ve ısı |
+| --- | --- | --- | --- |
+| Araz'ın evi | Batı kenar | 0 dk | Soba, yatak, ilk kayıt noktası |
+| Meydan | Merkez | yaklaşık 1,5 dk | Ara sığınak noktası |
+| Market/bakkal | Meydanın kuzeyi | yaklaşık 2 dk | Sabit ateş noktası yok; gaz ocakla geçici sığınma |
+| Hastane/sağlık ocağı | Meydanın güneyi | yaklaşık 2,5 dk | Jeneratör çalışınca ısınma, yataklar |
+| Aile evi | Doğu kenar | yaklaşık 3-4 dk | Soba, yatak; orta noktadan sonra yeni üs |
+| Tamirhane/sanayi | Güneydoğu, çıkışa yakın | yaklaşık 4-5 dk | Atölye sobası |
+| Kasaba çıkışı | Güney uç | yaklaşık 6 dk | Yok |
+
+Bu süreler ve konumlar taslaktır; prototipte ısı ölçerinin 5-8 dakikalık güvenli aralığına göre ayarlanacaktır. Tamirhane ve çıkış yolu başta buz yığınıyla kapalıdır; orta noktadan sonra babanın kazmasıyla açılır.
+
+## Karakterler
+
+Oyunun üç ana karakteri Araz ve ailesidir; kasaba halkı sinematikte, izlerde ve ses kayıtlarında var olur.
+
+| Karakter | Rol | Not |
+| --- | --- | --- |
+| Araz | Oyuncu karakteri, genç yetişkin erkek | Özel uzmanlığı yok, oyuncu kendini kolay yerine koyar; iç sesiyle konuşur |
+| Ayşe | Anne | Sinematikte MetaHuman ile yakın çekim; ses kaydında yer alır |
+| Mehmet | Baba | Sinematikte MetaHuman ile yakın çekim; ses kaydında yer alır |
+| Kasaba halkı | Tahliye edilenler | Uzak plan, sırtı dönük ve siluet; yüz animasyonu yok |
+
+Araz ailesinden ayrı bir evde yaşar; bu nedenle ailenin evine gitmesi ve kapıyı açması ayrı bir hedef olur. Anne ve babanın isimleri Ayşe ve Mehmet'tir.
+
+## Hikaye akışı
+
+Hikaye, oyuncunun ailesinin içeride olduğuna inandığı bir yanlış inançla başlar ve evin boş çıktığı orta noktada "onları kurtar"dan "kasabadan çık"a döner.
+
+1. **Açılış sinematiği (3-4 dk):** Güneşli kasaba, insanlarla kısa anlar, ani soğuk, buzun yayılması, tahliye. Araz ailesini kalmaya ikna eder ve uykuya dalar. Sinematik burada biter; ailenin Araz'ın kapısına gelişi gösterilmez.
+2. **Uyanış:** Araz cızırtılı bir radyo yayınıyla uyanır; üşüme hissi ve ilk iç ses ("Herkes nerede?") hemen başlar. Kasaba boştur. Evde giysi giyme, soba yakma, kar eritip yemek ve su hazırlama gibi temel şeyleri öğrenir; dışarı ancak hazır olunca çıkabilir. Araz'ın kapısı dıştan buzla sıkışmıştır: soba yakıp kar eriterek sıcak su hazırlar ve kapı kenarını eritir. Dışarı çıktığında kapısında ailesinin geldiğine dair izler vardır (donmuş el izleri). Karda ayak izleri ilk başta aile evinin yönüne gider ve oyuncu bunu ailenin eve döndüğü şeklinde okur.
+3. **El radyosu:** El radyosu yatak odasında durur; Araz onu almadan evden çıkamaz. Radyo hikaye anlarında otomatik çalmaya başlar.
+4. **Aile evine ilk gidiş:** Aile evi Araz'ın evine yaklaşık 3-4 dakikalık yürüyüş uzaklıktadır ve aralarda küçük sığınak noktaları vardır. Ailenin evinin kapısı buzla kaplıdır. Donmuş pencerede yanan bir gaz lambası ya da mum ışığı, oyuncunun da ailenin içeride olduğuna gerçekten inanmasını sağlar. Kapı açılınca lambanın yağının bitmek üzere olduğu görülür: ışık, ailenin gitmeden önce bıraktığı bir işarettir.
+5. **Isı kaynağı arayışı:** Kapıdaki buzu eritecek ısı kaynağı marketteki taşınabilir gaz ocak ve tüptür. Markete girmek için sokaktaki terk edilmiş bir aracın bagajından kriko ya da levye alınır ve donmuş kepenk kaldırılır; bu, oyuncunun ilk dışarı seferidir.
+6. **Boş ev (orta nokta):** Buz erir, kapı açılır, ev boştur. Aile de herkes gibi gitmiştir. Babanın eski ses kayıt cihazında anne ve babanın acı ve suçlulukla dolu, aceleyle bırakılmış sesli mesajı bulunur: Araz'ın kapısını çalmışlar, açılmamış, anne ağlar, baba onu sakinleştirmeye çalışır ve ayrılmak zorunda kalırlar. Nereye gittikleri söylenmez, yalnızca "çıkış" ima edilir. Aile evinin garajında babasının kazması bulunur; bu kazma tamirhane ve çıkış yolunu kapatan buz yığınını açar.
+7. **Yeni hedef:** Kasabanın tek çıkışı buzla kapanmıştır. Araz tamirhanedeki eski traktör ya da kamyonu onaracak üç parçayı toplar: akü, yakıt ve buz kırıcı bıçak (bkz. Bölgeler ve ilerleme). Market ve hastane ilk yarıda da gezilebilir; tamirhane yolu babanın kazmasıyla açılır ve en son bölge olur.
+8. **Final:** Parçalar takılır ve araç çalıştırılır; aracın ilk çalışma anı duygusal bir sahnedir, buz kırma sekansı ise tamamen sinematik izlenir. Çıkış açılınca ufka kadar donmuş bir dünya görülür; uzakta tek bir ışık ve net bir radyo sinyali duyulur. Ailesinin kaydına dönen kısa bir son iç ses cümlesi Araz'a duygusal bir kapanış verir; kurtulup kurtulmadığı açık kalır.
+9. **Epilog (kredilerden önce):** Seslendirmeli çarpıcı bir sinematik: kasabanın öncesi ve sonrası aynı kamera noktalarından gösterilir, anlatıcı gerçek iklim bilgisini ve ne yapılabileceğini söyler (bkz. Final epilog sinematiği).
+
+**Orta noktanın oynanışa etkisi.** Boş evden sonra oyun hissi değişir: ışık ve hava tonu soğur, radyonun ve iç sesin tavrı "umut"tan "kararlılık"a döner, aile evi yeni üs ve kayıt noktası olur. Oyunun ilk yarısı ailesine yetişme telaşıdır; ikinci yarısı geride kalmışlığın ve çıkış için verilen mücadelenin psikolojisidir.
+
+## İlk 10 dakika
+
+Oyuncu Araz'ın evinde temel eylemleri öğrenene kadar kalır; süre sabit değildir, tahmini 4-5 dakikadır. Öğretim ekran yazılarıyla değil iç ses, çevre ve doğal engellerle yapılır.
+
+| Süre | Olay | Öğretilen |
+| --- | --- | --- |
+| 0:00-0:30 | Araz radyo sesiyle uyanır; karanlık, nefes buharı, ilk iç ses ("Herkes nerede?") | Bakış ve hareket |
+| 0:30-1:30 | Isı ölçeri düşmeye başlar, iç ses "Üşüyorum" der; dolaptan mont, bere ve eldiven giyilir | Isı ölçeri, giysi |
+| 1:30-2:00 | El radyosu alınır (olmadan evden çıkılamaz) | Envanter, radyo |
+| 2:00-3:00 | Soba yakılır: odun konur, çakmakla tutuşturulur, ısı yükselir | Ateş, sabit ateş noktası, kayıt |
+| 3:00-4:30 | Pencere pervazından kar toplanıp sobada eritilir; su içilir, konserve ısıtılıp yenir | Susuzluk, açlık, kar eritme, pişirme |
+| 4:30-5:30 | Kapı dıştan buzla sıkışmıştır; sıcak su kapı kenarına dökülür ve kapı açılır; radyo yayını 2 çalar | Kapı motifi, ısıyla eritme |
+| 5:30-6:30 | Dışarı çıkış: donmuş kasaba, kapıda ailenin el izleri, karda aile evi yönüne giden ayak izleri | Dış dünya, ısı düşüşü, keşif |
+| 6:30-9:30 | Aile evine 3-4 dakikalık yürüyüş (ara sığınak noktası); donmuş kapı, pencerede yanan lamba | Sığınak noktaları, yön bulma |
+| 9:30-10:00 | Kapıyı eritecek ısı kaynağı gerektiği anlaşılır ve ilk büyük hedef belirir; iç ses yalnızca oyuncu takılırsa yönlendirir | Hedef belirleme |
+
+## Oynanış ve hayatta kalma sistemleri
+
+Hayatta kalma orta derinliktedir: dört ölçer, basit hazırlık mekanikleri ve dinamik hava, gerilimi taşır; sistemler hikayenin önüne geçmez.
+
+| Sistem | Tasarım |
+| --- | --- |
+| Ölçerler | Isı (baskın ölçer), açlık, susuzluk, yorgunluk |
+| Giysi | 3-4 basit slot (mont, pantolon, eldiven, bere/bot); her parçanın bir sıcaklık koruma değeri var, oyuncu doğrudan giyip çıkarır |
+| Ateş ve ısı | Ateş yakma, sığınak ve ateş noktaları. Ateş yakıt (odun, gaz) gerektirir ve rüzgardan korunmadan yakılamaz; ısı kaynağı ısınma ve kapı buzunu eritme için kullanılır ama her problemin cevabı değildir |
+| Yemek ve su | Yemek pişirme; kar eritilerek su elde edilir (ateş gerektirir) |
+| Gün/gece | Gece çok daha soğuk ve tehlikelidir; gündüz keşif, gece sığınma |
+| Fırtınalar | Planlı aralıklarla gelen dinamik fırtınalar; görüşü, ses algısını ve yön bulmayı bozar ve oyuncunun risk değerlendirmesini değiştirir. Sığınmak bir seçenektir, tek çözüm değildir |
+| Zaman baskısı | Sabit süre sınırı yok; baskı ölçerlerden, geceden ve fırtınalardan gelir |
+| Ölüm ve kayıt | Donarak ölürse son kayıt noktasından devam edilir; kayıt noktaları ateş ve sığınak yerleridir |
+| İç ses | Araz durumunu ve duygusunu söyler ("Üşüyorum"); yönlendirme yalnızca oyuncu uzun süre takılırsa devreye girer |
+
+Isı oyunun baskın ölçeridir ve en hızlı düşen değerdir; açlık, susuzluk ve yorgunluk daha yavaş işler ve ısıyı destekler (örneğin su, kar eritmek için ateş ister; yorgunluk yatakta uyuyarak giderilir). Ölçerler klasik çubuklarla gösterilir; kritik eşiğe yaklaşınca ekran efektleri devreye girer (bkz. Arayüz).
+
+**Isı zorluğu ve kaynaklar.** Isı dengeli ayarlıdır: dışarıda 5-8 dakikalık güvenli bir aralık, bina içinde yavaş düşüş, ateş yanında hızlı toparlanma; her çıkış planlı bir sefer gibi hissedilir. Kaynaklar orta kıtlıktadır: her bölgede yeterli yiyecek ve yakıt bulunur ama taşıma kapasitesi (10-12 slotluk envanter, her eşya bir slot) ve yakıt sınırlıdır. Ateş sabit noktalarda (soba, şömine) yakılır ve kayıt noktasıdır; küçük bir taşınabilir gaz ocakla geçici sığınma yapılabilir. Rüzgar korunmasız ateşi söndürür.
+
+**Fırtına etkileri.** Fırtına dört etki taşır: görüş kaybı (whiteout), rüzgar itmesi (yavaşlama ve sürüklenme), ses ve yön bozulması (rüzgar radyoyu ve adımları boğar) ve ısı düşüşünün hızlanması.
+
+**Yorgunluk ve uyku.** Dördüncü ölçer yorgunluktur (100 dinlenmiş, 0 bitkin). Yorgunluk gece boyunca daha hızlı artar ve yalnızca yatakta uyuyarak yenilenir. Uyku zaman atlaması yapar: gece ilerler ve sabah olur. Uyku yalnızca ısıtılmış bir sığınakta (soba yanıyor ya da bina jeneratörle ısınıyor) mümkündür; aksi halde iç ses "Burada uyursam donarım" der. Yataklar Araz'ın evinde, hastanede ve orta noktadan sonra aile evindedir. Uyku sırasında açlık ve susuzluk düşer, ateşin yakıtı tükenir ve oyun otomatik kaydedilir. Fırtına sayacı uyku sırasında durur.
+
+## Bölgeler ve ilerleme
+
+Oyunun ilerleme omurgası iki hedeften oluşur: önce aile evinin kapısını ısıyla açmak, sonra buzla kapanan çıkışı açacak aracı parça toplayarak onarmak.
+
+| Bölge | Rolü | Örnek içerik |
+| --- | --- | --- |
+| Araz'ın evi | Başlangıç, üs, ilk kayıt noktası | El radyosu, temel giysi, ateş yakma öğretimi |
+| Market/bakkal | Hayatta kalma kaynakları | Yiyecek, su, giysi, taşınabilir gaz ocak ve tüp, yakıt |
+| Hastane/sağlık ocağı | Hikaye ve ipuçları | İlk yardım, ilerleme ipuçları, yedek jeneratör ve akü |
+| Tamirhane/sanayi | Araç ve makine parçaları | Buz kırıcı bıçak/pulluk ucu, alet parçaları, eski traktör ya da kamyon |
+| Aile evi | Orta nokta ve hikaye kırılması | Ailenin sesli mesajı, boş ev, babanın kazması |
+| Kasaba çıkışı | Final | Buz kırma sekansı |
+
+**Parça toplama zinciri.** Araç için üç parça gerekir: akü (hastane; jeneratörü çalıştırıp şarj etmek gerekir), yakıt (market; arka depo ya da tank) ve buz kırıcı bıçak ya da pulluk ucu (tamirhane; parçaları birleştirilir). Her bölgede bir parça vardır. Market ve hastane ilk yarıda serbestçe gezilebilir; tamirhane yolu orta noktadan sonra açılır. Hastanedeki jeneratörün kendi deposunda yakıt vardır; oyuncu yalnızca çalıştırma mini görevini yapar (şalter, sigorta, marş). Akü hastanenin yedek güç odasında bulunur ve jeneratör çalışırken şarj cihazına takılır; yaklaşık 60 saniye şarj olur (bu sırada oyuncu hastanede ısınır ya da bir ses kaydı dinler). Yakıt, marketin arka depodaki tanktan bidona doldurularak alınır. Buz kırıcı bıçak tamirhanede iki parçadır (bıçak gövdesi ve bağlantı pimi) ve tezgâhta birleştirilir. Parçalar araca takılana kadar oyuncunun envanterinde birer slot kaplar (parça başına bir slot).
+
+**Final sürüş.** Onarımdan sonra aracın ilk çalışma anı duygusal bir sahne olur; oyuncu gaz kolunu ya da marşı basılı tutarak katılır, buz kırma sekansı ise tamamen sinematik izlenir. Bu, üretim riskini en aza indirir; final pasif kalmasın diye tek bir basılı tutma etkileşimi eklenir.
+
+**Kapı problemleri.** Her bölgenin kendi kapı problemi vardır ve ilerleme çoğunlukla eşya getirmekten değil bu fiziksel problemleri çözmekten geçer. Market (mekanik, iki aşama): sokaktaki terk edilmiş aracın bagajından levye ve kriko alınır; önce levye ile kepengin alt kenarındaki buz kırılır, sonra kriko altına yerleştirilip pompalanarak kepenk kaldırılır (basılı tutma, yaklaşık 30-40 saniye, dışarıda ısı baskısı). Hastane (elektrik, üç adım): hastanenin dışındaki jeneratör kulübesinde yanmış sigorta yenisiyle değiştirilir (yedek sigorta kulübenin rafında ya da yanındaki ambulansta), şalter açılır, marş basılı tutulur (soğukta ilk denemede çalışmaz, 2-3 denemede çalışır); çalışınca otomatik kapı açılır ve hastane içi ısınır. Tamirhane (keşif ve tırmanma): garaj kapısı donmuş ve yan kapı kilitlidir; oyuncu yanındaki merdiveni dayayıp çatıya çıkar, çatı penceresinden içeri girer ve içeriden manuel zincirle ana garaj kapısını açar (basılı tutma). Araz'ın kendi kapısı ve aile evinin kapısı ısıyla eritilir. Çıkış oyunun son kapısıdır. Her bölgenin kendi tonu vardır: market panik ve hırs (boşalmış raflar, satıcının notu), hastane düzenli ama hızlı tahliye (doktor listeleri, boşaltılmış yataklar), tamirhane umutsuz kaçış girişimi (yarım kalmış araç tamiri); böylece mekanlar yalnızca item deposu gibi durmaz.
+
+## Anlatım: iç ses ve el radyosu
+
+Anlatım iki katmana ayrılır: iç ses oynanışı, radyo dünyayı ve mesajı taşır.
+
+- **İç ses:** Araz'ın kısa düşünceleri onun durumunu ve duygusunu söyler ("Üşüyorum", "Bu kapı neden açılmıyor?"); görev sistemi gibi çalışmaz. Yönlendirici ipucu yalnızca oyuncu uzun süre takılırsa devreye girer, böylece keşif oyuncuya kalır.
+- **El radyosu:** Yatak odasında durur ve uyanışta çalar; Araz onu almadan evden çıkamaz. Sonraki yayınlar belirli hikaye anlarında (bölgeye girince, fırtına öncesi gibi) otomatik çalar (6 yayın, bkz. Metin taslakları).
+- **Radyo içeriği:** Radyo oyunun farkındalık kanalıdır: altı yayın ve farklı sesler (spiker, uzman, kasaba sakini, kurtarma ekibi). Buzul çağı tüm dünyayı vurur; yayınlar buzul çağının nedenini, küresel ısınmanın rolünü ve nasıl önlenebileceğini anlatır. Bilgi sade ve insani bir dille verilir, her yayın tek bir fikri taşır.
+- **Radyonun doğası:** Yayın 1-5, otomatik acil durum istasyonunda tekrar eden, geceden kalma döngü kayıtlarıdır; Araz uyandığında istasyon hâlâ bu kayıtları çalmaktadır. Oyunda sıradaki kayıt belirli hikaye anlarında çalar. Yalnızca yayın 6 gerçek zamanlı, canlı bir kurtarma sinyalidir. Böylece "çıkış yolu hâlâ açık" ve "son tahliye çağrısı" gibi ifadeler, geçmişte kaydedilmiş oldukları için tutarlıdır.
+- **Sesli mesaj:** Aile evinde, babanın eski ses kayıt cihazında anne ve babanın Araz'a bıraktığı acı ve suçlulukla dolu mesaj; anne ağlar, baba sakinleştirmeye çalışır, nereye gittikleri söylenmez. Oyunun duygusal doruğudur.
+- **Kasaba halkının ses kayıtları:** Market, hastane ve tamirhanede bölge başına 1-2 kayıt (toplam 4-6). Etkileşimle çalınır, slot kaplamaz ve yürürken dinlenebilir. Her kayıt bölgenin tonunu taşır (bkz. Metin taslakları).
+- **Yazılı notlar:** Önceki sürümün mirası olarak her bölgede bir tane, toplam 3 önemli not bulunur (market, hastane, tamirhane). Notlar günlük insan hikayelerini ve uyarıların görmezden gelinmesini anlatır; hikayenin çoğu ses ve radyoyla ilerler.
+- **Ses miktarı:** 1-2 saatlik oyun için birkaç düzine kısa replik yeterlidir; ses oyunculuğu ya da AI ses üretimi kısa tutulur. Seslendirme yöntemi (AI ses, gerçek insan ya da karma) bilinçli olarak sonraya bırakılmıştır; tüm replikler yazılı ve altyazılı olarak GDD'de yer alır, böylece seslendirme kararından bağımsız üretim sürer.
+- **Twist koruması:** Radyo, iç ses ve kasaba halkının ses kayıtları, boş ev sahnesine kadar ailenin gittiğini açık etmez.
+
+## Arayüz ve geri bildirim
+
+Ölçerler klasik çubuklarla gösterilir; eşik yaklaştıkça aynı değerleri okuyan ekran efektleri oyuncuyu uyarır.
+
+- **HUD:** Isı, açlık, susuzluk ve yorgunluk için net çubuklar; en anlaşılır ve yapımı en kolay çözüm.
+- **Eşik efektleri:** Isı düşerken nefes buharı, titreme ve kenarlardan buzlanan görüntü; açlık ve susuzlukta bulanıklık ve mide guruldaması, yorgunlukta göz kapaklarının düşmesi ve mikro uyku gibi ses ve görüntü geri bildirimleri.
+- **İç ses:** Kritik eşiklerde Araz sesli uyarır; çubuk ve efektle birlikte üçlü geri bildirim oluşur.
+- **Envanter ve giysi:** Slot tabanlı sınırlı envanter (10-12 slot), her eşya bir slot; menüde sade, dört slotlu giysi ekranı.
+- **Menü ve ayarlar:** Ana menü (yeni oyun, devam, ayarlar, çıkış); ses, grafik ve fare hassasiyeti ayarları; Türkçe ses ve altyazı. Kapsam bilinçli olarak minimumda tutulur.
+
+## Açılış sinematiği
+
+Sinematik 3-4 dakikadır ve oyuncuya kaybedeceği dünyayı tanıtır; foto-gerçekçi insan animasyonu projenin en zor üretim parçası olduğu için çekim planı kontrollüdür.
+
+- **İçerik:** Kasabanın günlük yaşamı, insanlarla kısa etkileşimler, ani soğuk, buzun yayılması ve tahliye. Araz ailesini kalmaya ikna eder ve uykuya dalar.
+- **Üç perde:** (1) Yaklaşık 1 dk güneşli kasaba ve Araz'ın günlük yaşamı: Araz sokakta insanlarla selamlaşır (Şükrü Amca marketin kepengini açar, Dr. Nurhan hastane önünde, Kadir Usta garajında kısaca görünür; böylece sonradan duyulacak sesler tanıtılır) ve ailesinin evine yürür. (2) Yaklaşık 1 dk ani soğuk: gökyüzü kararır, ilk kar, buzun yayılması, meydanda tahliye araçları ve radyodan acil durum çağrısı. (3) Yaklaşık 1-1,5 dk aile evinde ikna sahnesi: Araz anne ve babayı "bu geçer" diyerek kalmaya ikna eder, baba tereddüt eder ve kabul eder; gece olur, Araz kendi evine döner ve uykuya dalar.
+- **Çekim planı:** Anne, baba ve Araz için yakın çekimde MetaHuman; kasaba halkı uzak plan, sırtı dönük ya da siluet olarak.
+- **Twist koruması:** Ailenin Araz'ın kapısını çalıp gidişi gösterilmez. Sinematik Araz'ın uykuya dalışıyla biter.
+- **Ses:** Diyalog sayısı az tutulur; ortam sesi ve rüzgar ağırlıktadır, müzik yalnızca kısa ve seyrek girer.
+
+## Final epilog sinematiği
+
+Final iç ses cümlesinden sonra, kredilerden önce, yaklaşık 60-90 saniyelik seslendirmeli bir epilog sinematiği gösterilir. Kamera kasabanın aynı noktalarını (meydan, market önü, Araz'ın evi, aile evi, hastane, tamirhane) önce güneşli halleriyle, sonra donmuş halleriyle gösterir; geçişler aynı kare üzerinde yumuşak olur. Anlatıcı oyunun kurgusal kısmını gerçek iklim bilgisinden ayırır ve ne yapılabileceğini söyler. Seslendirme yöntemi sonraya bırakılmıştır.
+
+**Anlatıcı metni, ilk taslak** (her olgusal cümle aşağıdaki kaynaklardan birine bağlanır):
+
+- "Bu bir kurgu. Dünya bir gecede buza gömülmeyecek."
+- "Ama bazı şeyler gerçek."
+- "İnsan faaliyetleri, başlıca sera gazı salımlarıyla, dünyayı yaklaşık 1,1 derece ısıttı."
+- "Bu ısınma, bazı aşırı hava olaylarını daha sık ve daha şiddetli hale getirdi."
+- "Atlantik'teki büyük okyanus akıntı sisteminin zayıfladığına dair bulgular var. Bilim insanları bunun kapsamını hâlâ tartışıyor, ama hızlı ısınmanın riski artırdığı konusunda uyarıyor."
+- "Her ek derecelik ısınma, risklerin daha da artması demek."
+- "Isınmayı 1,5 derecede tutmak için salımların bu on yılda neredeyse yarıya inmesi gerekiyor."
+- "Çözümler var ve çoğu şimdiden elimizde."
+- "Bu kasaba bir kurgu. Uyarılar gerçek."
+
+**Kaynaklar** (tam künyeler yayın öncesi eklenecek ve doğrulanacak): IPCC Altıncı Değerlendirme Raporu Sentez Raporu (2023) ve Karar Vericiler İçin Özet; IPCC AR6 Çalışma Grubu I, Bölüm 11 (aşırı hava ve iklim olayları); IPCC 2023 basın açıklaması (acil iklim eylemi); AMOC çalışmaları (Miami Üniversitesi gözlem çalışması, Utrecht Üniversitesi simülasyon çalışması ve bilim dünyasındaki tartışmayı gösteren çalışmalar).
+
+## Üretim notları
+
+Proje kapsamı bilinçli olarak küçük tutulmuştur; en büyük riskler foto-gerçekçi insanlar, Türk mimarisi varlıkları ve final sürüş sekansıdır.
+
+- **Modüler yapı:** Her bölge ayrı seviye olarak üretilebilir; hayatta kalma, envanter, görev ve radyo sistemleri modüler kurulur.
+- **Hava sistemi:** Sky Atmosphere, Volumetric Clouds ve veri odaklı bir hava zaman çizelgesi; fırtınalar planlıdır, testi kolaydır.
+- **Varlıklar:** Varlıklar mümkün olduğunca Blender'da sıfırdan üretilir; Fab ve Megascans hazır varlıkları tamamlayıcı olarak kullanılır. Türkçe tabelalar, iç mekan detayları ve malzemeler özelleştirilir. Fab'de Türk mimarisine özel içerik sınırlıdır.
+- **İnsanlar:** MetaHuman ile yalnızca üç ana karakter; kalabalık uzak plan ve siluet.
+- **Final sürüş:** Tam fizikli sürüş yerine kısa, kontrollü, yarı senaryolu sekans.
+- **Performans:** Foto-gerçekçi tarz güçlü PC hedefler; Lumen ve Nanite ile optimizasyon için zaman ayrılmalıdır.
+- **Kapsam ilkesi:** Önce bitmiş, cilalı bir 1-2 saatlik deneyim; ekstra içerik sonraki sürüme bırakılır.
+- **Ses ve müzik:** Sessizlik ağırlıklıdır; rüzgar, çatırdayan buz ve nefes sesi öne çıkar. Müzik yalnızca kritik anlarda (açılış sinematiği, boş ev, final) girer.
+- **Araçlar:** Claude Code ile Unreal MCP (Monolith) ve Blender MCP bağlıdır; ses (ElevenLabs), görsel (fal.ai) ve ek 3D üretim (Meshy) araçları ihtiyaç olunca eklenir.
+
+## Sayısal başlangıç değerleri (taslak)
+
+Bu değerler prototipte ayarlanmak üzere ilk tahminlerdir. Ölçerler 0-100 arasındadır; hareket hızı ve mesafeler kasaba krokisi ve ısı aralığıyla tutarlı tutulmuştur.
+
+| Sistem | Başlangıç değeri |
+| --- | --- |
+| Yürüme hızı | Yaklaşık 2,5 m/s (aile evi yaklaşık 3-4 dakika) |
+| Isı düşüşü, dışarıda gündüz, giysisiz | Yaklaşık -25/dk (yaklaşık 3 dakikada kritik) |
+| Giysi koruması | Mont %25, pantolon %15, eldiven %10, bere/bot %14; tam set %64 azaltma |
+| Isı düşüşü, tam giysi | Yaklaşık -9/dk (100'den 25'e yaklaşık 8 dakika); yalnız mont yaklaşık 4 dakika |
+| Gece ve fırtına çarpanları | Gece x1,5; fırtına x2 |
+| Bina içi (ısıtılmamış) | Yaklaşık -1,5/dk |
+| Ateş başında | Yaklaşık +20/dk, en fazla 100'e kadar |
+| Isı eşikleri | 25: titreme ve buzlanma efekti; 10: ciddi uyarı; 0: ölüm |
+| Açlık ve susuzluk | Açlık yaklaşık -1/dk, susuzluk yaklaşık -1,5/dk; sıfırda ısı düşüşü x1,5 ve bulanıklık |
+| Yiyecek ve su | Konserve +25 açlık; bir kap karın eritilmesi yaklaşık 30 saniye ateş başı, +30 susuzluk |
+| Soba ve gaz ocak | 1 odun yaklaşık 3 dakika yanar; gaz tüpü geçici sığınma için yaklaşık 6 dakika; kapı buzunu eritmek yaklaşık 45 saniye |
+| Envanter | 10 slot (prototipte 10-12 arası denenir); yığınlar: konserve 3, odun 4 |
+| Gün/gece döngüsü | 20 dakika (yaklaşık 13 dakika gündüz, 7 dakika gece); oyun sabah başlar |
+| Fırtınalar | Yaklaşık 12 dakikada bir, 2 dakika sürer, 30 saniye önceden rüzgar ve radyo uyarısı; whiteout görüş mesafesi yaklaşık 8 metre, yürümede %30 yavaşlama |
+| Ölüm ve kayıt | Isı 0'da ölüm; son kayıt noktasından devam; kayıt ateş noktasına etkileşimle ya da yatakta uyuyunca otomatik |
+
+**Yorgunluk ve uyku değerleri (taslak).** Yorgunluk gündüz yaklaşık -1,2/dk, gece yaklaşık -2/dk düşer. 40'ın altında yürüme hızı %10 azalır ve ekran kenarları bulanıklaşır; 20'nin altında yürüme hızı %20 azalır ve ısı kaybı x1,3 olur; 0'da mikro uykular başlar (yaklaşık 3 saniyelik kontrol kaybı, tekrarlar). Uyku yorgunluğu 100'e getirir, yaklaşık 6-8 oyun saati ilerletir (gerçekte 20-30 saniyelik karartma), açlığı ve susuzluğu yaklaşık 10'ar puan düşürür ve bir soba odunu tüketir.
+
+**İpucu zamanlaması (taslak).** Oyuncu hedefe yönelik bir etkileşim olmadan 90 saniye geçirirse iç ses belirsiz bir ipucu verir; 3 dakika sonra daha net bir ipucu verir. İpucu sistemi hedef işaretçisi ya da harita göstermez.
+
+## Kalan sistem ayrıntıları
+
+**Radyo tetik anları.** Radyo envanterde taşınır; oyuncu kapatabilir ama aşağıdaki anlarda otomatik açılır.
+
+1. Yayın 1: oyunun başında, uyanışta.
+2. Yayın 2: Araz evinden ilk kez dışarı çıktığında.
+3. Yayın 3: market kepengi kaldırılıp içeri girildiğinde.
+4. Yayın 4: ilk fırtınadan yaklaşık 30 saniye önce, fırtına uyarısıyla birlikte.
+5. Yayın 5: ailenin sesli mesajı bittikten sonra, evden çıkarken.
+6. Yayın 6: çıkıştaki buz kırıldıktan sonra, finalde.
+
+**Aile yanılgısının kanıtları.** Araz'ın kapısının dışında buzlu yüzeyde ailenin donmuş el izleri vardır. Karda Araz'ın kapısından meydana, meydandan aile evinin ön kapısına giden net ayak izleri görülür; ailenin çıkışını gösteren izleri gece yağan kar örtmüştür. Aile evinin ön penceresinde, sokaktan görünen bir gaz lambası yanar; kapı açılınca lambanın yağının bitmek üzere olduğu görülür.
+
+**Fırtına ayrıntıları.** Rüzgar kasaba boyunca sabit bir yönden (batıdan doğuya) eser ve rüzgar itmesi bu yönde olur. Fırtınada radyo sesi yaklaşık %60 azalır ve cızırtı artar, adım sesleri rüzgarla boğulur, görüş yaklaşık 8 metreye düşer. Uyarı olarak fırtınadan 30 saniye önce rüzgar sesi artar. İlk fırtına oyunun yaklaşık 15. dakikasında gelir, sonrakiler yaklaşık 12 dakikada bir.
+
+**Ateş ve yakıt kuralları.** Sobalar yalnızca kapalı mekanlarda yanar ve rüzgardan etkilenmez. Gaz ocak kapalı ya da rüzgardan korunmuş bir yerde çalışır; açık havada rüzgar onu söndürür ve fırtınada hiçbir açık ateş yanmaz. Soba konumları: Araz'ın evi, meydandaki çay ocağı, aile evi ve tamirhane atölyesi (hastanede jeneratör ısıtması, markette sabit ateş noktası yoktur). Her sığınakta en az 6-8 odun bulunur; sokakta ve evlerde az sayıda ek odun (kırık mobilya, kasalar) vardır.
+
+**Hava sisteminin teknik tasarımı.** Oyun saati 0-24 arasında bir değerdir. Hava durumu bu saate ve bir fırtına zamanlayıcısına bağlı veri tablosundan okunur; Sky Atmosphere, Volumetric Clouds, Exponential Height Fog ve kar Niagara sistemi buna göre ayarlanır. Fırtına yoğunluğu 0-1 arasında tek bir değerdir ve ısı, ses, görüş ve rüzgar sistemleri bu değeri okur. Uyku sırasında oyun saati artırılır ve ekran kararır.
+
+**Müzik tetikleri.** Üç parça: açılış sinematiği (sıcak kasabadan soğuğa, giderek sessizleşen), boş ev (sesli mesajdan sonra), final (çıkış açılınca başlar ve epilog boyunca sürer).
+
+## Varlık listesi (taslak)
+
+Çoğu varlık mümkün olduğunca Blender'da üretilir; hazır varlıklar tamamlayıcıdır.
+
+| Kategori | Varlıklar |
+| --- | --- |
+| Ortam, modüler bina kiti | Duvar, çatı, pencere, kapı, kar ve buz kaplamalı yüzeyler; tüm binaların temeli |
+| Araz'ın evi | Yatak odası, soba odası, giriş, dış cephe |
+| Meydan ve sokaklar | Meydan, sokaklar, terk edilmiş araçlar, sığınak noktaları |
+| Market | İç ve dış mekan, kepenk, raflar |
+| Hastane | İç ve dış mekan, otomatik kapı, yatak ve ekipman, yedek jeneratör |
+| Tamirhane/sanayi | Atölye, garaj kapısı, eski traktör/kamyon ve parçaları |
+| Aile evi | İç ve dış mekan, lamba, kayıt cihazı |
+| Kasaba çıkışı | Dağ geçidi, buz duvarı |
+| Dağlar ve çevre | Arazi, kaya, kar kaplı ağaçlar |
+| Eşyalar | Soba, odun, çakmak, konserve, giysiler (mont, pantolon, eldiven, bere/bot), el radyosu, ses kayıt cihazları, kriko/levye, gaz ocak ve tüp, yakıt bidonu, akü, buz kırıcı bıçak, babanın kazması, lamba, yazılı notlar, yataklar |
+| Karakterler | Araz (sinematik modeli ve FPS kolları), Ayşe ve Mehmet (MetaHuman), kasaba halkı (4-6 düşük detaylı siluet) |
+| Animasyon | FPS kolları (eşya alma, ateş yakma, içme/yeme, kapıya sıcak su dökme, radyo tutma, yatağa yatma), sinematik (yürüme, yüz/konuşma), kasaba halkı döngüleri, araç çalışma ve buz kırma sekansı |
+| Efektler | Kar yağışı, fırtına/whiteout, nefes buharı, ateş, buz kırılması, buzlanan ekran, sis; epilog için kasabanın güneşli ve donmuş iki hali (ışık ve malzeme setleri) |
+| Ses | Ortam (rüzgar, buz çatırtısı, yüzeylere göre adımlar), ateş, kapı/kepenk, jeneratör, araç motoru, radyo cızırtısı, nefes ve titreme |
+| Ses, replikler | İç ses (yaklaşık 30-40), radyo (6), kasaba halkı kayıtları (5), ailenin mesajı (5 satır), epilog anlatıcısı (yaklaşık 9 cümle) |
+| Müzik | 3 parça: açılış sinematiği, boş ev, final |
+| Arayüz | Ölçer çubukları, envanter, giysi ekranı, menü, altyazı, krediler ve kaynak listesi |
+
+## Metin taslakları
+
+Aşağıdaki metinler ilk taslaktır ve kasaba adı verilmediği için hiçbirinde geçmez.
+
+**Ailenin sesli mesajı** (babanın eski ses kayıt cihazı, aile evinde)
+
+- Anne (soluk soluğa): "Araz... oğlum... kapına gittik, yüz kere vurdum. Sesimi duymadın mı?"
+- Baba: "Sakin ol Ayşe. Uyuyordur, çok derin uyur."
+- Anne: "Bırakıp gidemem Mehmet, bırakamam!"
+- Baba: "Yol kapanıyor. Duydun radyoyu. Araz... bunu dinliyorsan çıkışın tarafındayız. Ne yapıp yapıp çık oğlum."
+- Anne (kısılarak): "Seni seviyoruz Araz. Sakın üşüme... sakın..." (kayıt kesilir)
+
+**Radyo yayınları**
+
+| # | Tetik | Ses | Taslak |
+| --- | --- | --- | --- |
+| 1 | Uyanış | Spiker | "Bu bir acil durum yayınıdır. Sıcaklıklar dünya genelinde hızla düşüyor. Sığınabilecek durumdaysanız içeride kalın." |
+| 2 | Evden çıkış | Uzman (kısa) | "Bilim insanları yıllardır, ısınan iklimle birlikte Atlantik'teki büyük okyanus akıntı sisteminin zayıflayacağını söylüyordu. Ama bu hızda bir kırılmayı kimse beklemiyordu." |
+| 3 | Market sonrası | Kasaba sakini (telsiz) | "Meydandayız, kimse var mı? Çıkış yolu hâlâ açık ama uzun sürmez..." (kesilir) |
+| 4 | Fırtına öncesi | Spiker | "Son tahliye çağrısı. Bölgeden çıkabilecek herkes hemen yola çıksın." |
+| 5 | Boş evden sonra | Uzman | "Araştırmalar, emisyonlar azaltılırsa bu akıntı sisteminin çöküşünün uzun vadede önlenebileceğini gösteriyordu. Bu felaket bir gecede doğmadı; yıllarca süren emisyonların birikimiydi. Bunu bir uyarı olarak duyun." |
+| 6 | Final | Kurtarma ekibi (net sinyal) | "Sesinizi duyan var mı? Kurtarma ekibi yoldadır. Yaklaşıyoruz." |
+
+**Kasaba halkının ses kayıtları** (4-6 kısa kayıt)
+
+- **Market, Şükrü Amca (satıcı):** Kepengi ittiğini, raflar boşalırken hırsın insanı nasıl değiştirdiğini ve son anda kaçtığını söyler.
+- **Market, müşteri:** Aceleyle gaz tüpü ve konserve toplar, "bir kez daha gelemem" der.
+- **Hastane, Dr. Nurhan:** Yatakların boşaltıldığını, yedek jeneratörü çalışır bıraktığını ve kalanlara çıkışa yürümelerini söylediğini kaydeder.
+- **Hastane, hemşire:** Son hastayı taşırken nefes nefese "yarın sabah geri döneriz" diyerek kendini avutur.
+- **Tamirhane, Kadir Usta:** Yarım kalan traktörü bırakıp kaçmak zorunda kaldığını söyler: "Bunu bitiremedim, birisi bitirsin."
+
+**Yazılı notlar** (3 kısa not, her bölgede bir)
+
+- **Market, Şükrü Amca'nın kasadaki notu:** "Son yıllarda yazlar hep daha sıcak, kışlar hep daha tuhaftı. Herkes 'bu da geçer' dedi, kimse bir şey hazırlamadı. Şimdi bir günde bütün raflar boşaldı. Veresiye defteri yarım kaldı."
+- **Hastane, Dr. Nurhan'ın masadaki raporu:** "Raporlar yıllardır aşırı hava olaylarının artacağını söylüyordu. Hazırlık bütçesi her yıl 'seneye' kaldı, yedek jeneratörün bakımı da. Yarın değil, bugün yapılmalıydı. Yataklar boş, ilaçlar kutuda."
+- **Tamirhane, Kadir Usta'nın defteri:** "Geçen yıl hiç kar yağmadı, bu yıl bir günde bir metre. Kimse mevsimi artık tahmin edemiyor. Traktörün yarısı yerde duruyor. Birisi bitirsin."
+
+## Açık noktalar ve sonraki adımlar
+
+Tüm tasarım kararları verildi. Aşağıdaki maddeler kasıtlı olarak sonraya bırakılan ya da üretim sırasında doğrulanacak işlerdir.
+
+- [ ] Seslendirme yöntemi (AI ses, gerçek insan ya da karma): bilinçli olarak sonraya bırakıldı
+- [ ] Radyo, ses kayıtları, ailenin mesajı, yazılı notlar ve epilog anlatıcısının son metinleri (ilk taslaklar hazır)
+- [ ] Radyo ve epilog metnindeki tüm olgusal cümlelerin kaynak künyeleriyle doğrulanması (yayın öncesi)
+- [ ] Sayısal başlangıç değerlerinin prototipte denenmesi ve ayarlanması
+- [ ] İlk 10 dakikanın tempo ayarı (prototipte test edilecek)
+- [ ] Müzik parçalarının üretimi
+- [ ] Oyun adının kesinleşmesi (Buzuliyet şimdilik çalışma adı)

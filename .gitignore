@@ -1,0 +1,31 @@
+# Unreal Engine generated
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+.vs/
+.idea/
+*.sln
+*.suo
+*.opensdf
+*.sdf
+*.VC.db
+*.VC.opendb
+*.vcxproj*
+*.xcodeproj
+*.xcworkspace
+
+# Plugin build outputs (Monolith binaries are rebuilt/installed locally)
+Plugins/*/Binaries/
+Plugins/*/Intermediate/
+Plugins/*/Saved/
+
+# Local tool state
+.claude/settings.local.json
+*.blend1
+*.blend2
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store

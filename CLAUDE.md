@@ -1,0 +1,98 @@
+# Buzuliyet: Proje Kuralları
+
+Birinci şahıs, foto-gerçekçi bir hayatta kalma ve iklim farkındalığı oyunu (Unreal Engine 5.7, Windows PC, Steam). Bu dosya Claude'un projede nasıl çalışacağını belirler.
+
+## 1. Bilgi kaynakları ve öncelik
+
+1. **GDD merkez bilgi kaynağıdır:** [`Buzuliyet Oyun Tasarım Dokümanı (GDD).md`](Buzuliyet%20Oyun%20Tasarım%20Dokümanı%20%28GDD%29.md). Tasarım, hikaye, sayısal değer ve kapsam kararları orada yaşar.
+2. **Faz planı:** [`Docs/Fazlar/README.md`](Docs/Fazlar/README.md) ve `Faz-XX-*.md` dosyaları üretim sırasını verir. GDD'yi çoğaltmaz.
+3. Bir iş için önce GDD'nin ilgili bölümünü, sonra ilgili faz dosyasını oku. Çelişki varsa **GDD kazanır**; çelişkiyi kullanıcıya bildir.
+4. GDD'de olmayan bir tasarım kararı gerekiyorsa uydurma; kullanıcıya sor, karar verilince GDD'ye işle.
+5. Prototipte ayarlanan sayısal değerler önce GDD'ye (Sayısal başlangıç değerleri) işlenir, sonra kodda/veri varlığında kullanılır.
+6. Kullanıcı açık talimatı bu dosyadan önce gelir.
+
+## 2. Dil
+
+- Kullanıcıyla tüm iletişim, durum notları ve belge metinleri **Türkçe**.
+- Oyun içi metin (altyazı, arayüz, replik) Türkçe; kasaba adı hiçbir yerde verilmez.
+- **Kodla ilgili her şey tamamen İngilizce:** değişken, fonksiyon, sınıf, enum, event dispatcher ve Blueprint düğüm/değişken adları, dosya ve varlık adları, kod ve Blueprint yorumları, log/hata mesajları, Data Table sütun ve satır adları, gameplay tag'leri, commit mesajları. Türkçe karakter ya da Türkçe sözcük karışımı (`HeatOlcer`, `kapiAc` gibi) kullanılmaz.
+- Yorumlar yalnızca "neden" için yazılır.
+- Türkçe yalnızca oyuncunun gördüğü/duyduğu metinde bulunur (altyazı, arayüz, replik, not metni). Bu metinler kodun içine gömülmez; yerelleştirilebilir `Text` / String Table olarak tutulur ve anahtar adları İngilizcedir.
+
+## 3. Tasarım değişmezleri (GDD'den, kısa hatırlatma)
+
+Ayrıntı için GDD; burada yalnızca asla çiğnenmeyecek ilkeler:
+
+- **Düşman yok.** Tehdit doğanın kendisidir (ısı, açlık, susuzluk, yorgunluk, fırtına, gece).
+- **Kapılar merkezi motif.** Her bölgenin kendi fiziksel kapı problemi vardır.
+- **Twist koruması:** Boş ev sahnesine kadar hiçbir ses, metin, sinematik ya da çevre ipucu ailenin gittiğini açık etmez. Açılış sinematiği Araz'ın uykuya dalışıyla biter.
+- **Ekran yazısıyla öğretim yok.** Öğretim iç ses, çevre ve doğal engellerle yapılır; ipucu sistemi harita ya da hedef işaretçisi göstermez.
+- **Kapsam ilkesi:** Önce bitmiş, cilalı 1-2 saatlik deneyim. Ekstra içerik sonraki sürüme kalır; yeni sistem/içerik eklemeden önce kullanıcıya sor.
+- **Sosyal farkındalık amacı vazgeçilmezdir.** Bilgi ders gibi değil hikayenin parçası olarak verilir.
+
+## 4. Bilimsel içerik kuralları
+
+- Radyo, epilog ve "gerçek ve kurgu" ekranındaki her olgusal cümle bir kaynağa (IPCC AR6, SROCC vb.) bağlıdır. Kaynağı olmayan olgusal cümle yazma.
+- Belirsiz şeyler "bilim insanlarına göre", "araştırmalar gösteriyor" gibi ifadelerle verilir; bilim insanları arasındaki tartışma gizlenmez.
+- Tek gecede dünyayı kaplayan buzul çağının **kurgu** olduğu oyuncuya açıkça söylenir; kurguyu gerçekmiş gibi sunma.
+- Kaynak künyeleri ve bağlantılar yayın öncesi yeniden doğrulanır (Faz 9).
+
+## 5. Çalışma biçimi
+
+- Bir faza başlarken faz dosyasını oku; görev bitince `- [x]` işaretle ve gerekirse "Notlar"a tarihli kısa satır ekle.
+- Faz çıkış kriterleri sağlanmadan sonraki faza geçme (kullanıcı onayı istisnadır). Kapsamı faz dosyasına eklemek/çıkarmak kullanıcıya sorulur.
+- Büyük ya da geri alınması zor işlerde (varlık silme, toplu yeniden adlandırma, seviye yeniden yapılandırma) önce plan sun.
+- Yalnızca istenen işi yap; ilgisiz refactor ve "ekstra özellik" yok.
+- Tamamlandı demeden önce doğrula: editörde çalıştır, log/derleme hatalarına bak, Blender varlığında sınır kutusunu kontrol et. Doğrulanmamış işi "bitti" diye raporlama.
+- Test için oluşturulan geçici içerik `Content/_Test` altına konur ve iş bitince temizlenir. (2026-09-30 Door varlığı yalnızca testtir.)
+- Git işlemlerini (init, commit, push) yalnızca kullanıcı isterse ya da onaylarsa yap; Faz 0'daki depo kurulumu da onayla yapılır.
+
+## 6. Unreal Engine kuralları
+
+- Motor: **UE 5.7**. Kod tabanı **hibrit**: sistemler (ölçer, envanter, kayıt, hava, etkileşim) C++ çekirdek olarak `Source/Buzuliyet/<Alan>/` altında yazılır; ayarlama, bölge mantığı ve içerik Blueprint'te (C++ sınıflarından türeyen `BP_` sınıfları) yapılır. Modül adı `Buzuliyet`, include kökü modül klasörüdür (ör. `#include "Core/BuzuliyetCharacter.h"`). Log kategorisi `LogBuzuliyet`.
+- **Derleme (komut satırı, editör kapalıyken):** `Engine/Build/BatchFiles/Build.bat BuzuliyetEditor Win64 Development -Project=<.uproject> -WaitMutex` (PowerShell'den çağır; ilk derleme Monolith yüzünden ~22 dk sürer, sonrakiler ~1 dk). Visual Studio 2026 + MSVC 14.44 kurulu.
+- **Render ve hedef donanım:** Hedef güçlü PC (RTX 3070 sınıfı), 60 FPS, **yazılım Lumen**; donanım ışın izleme ve Substrate kapalıdır (`DefaultEngine.ini`). Geliştirme makinesi (GTX 1650 4 GB, 8 GB RAM) hedeften çok zayıftır: editörde düşük ölçeklenebilirlik kullanılır, hedef FPS bu makinede ölçülemez; kalite ve performans doğrulaması ayrı testle yapılır.
+- **Sürüm kontrolü:** Yerel git + Git LFS (`.gitattributes`: uasset, umap, blend, fbx, png, wav vb.). `Plugins/*/Binaries` ve `Intermediate` takip edilmez (Monolith ikilileri yerelde derlenir). Commit/push kullanıcı onayıyla.
+- **Birimler ve ölçü standardı (kilitli, değiştirilmez):** 1 UE birimi = 1 cm. Modül ızgarası **50 cm**; kat yüksekliği 250 cm; standart kapı açıklığı **90 x 210 cm**; dış duvar kalınlığı **30 cm**, iç duvar **15 cm**. Oyuncu kapsülü yarıçap 34, yarı yükseklik 88; göz yüksekliği kapsül merkezinden +64.
+- **Veri odaklı tasarım:** Ölçer oranları, giysi değerleri, hava tablosu, fırtına zamanlaması ve eşya özellikleri koda gömülmez; Data Asset / Data Table / ayar varlıklarından okunur. GDD değeri değişince tek yerden ayarlanabilmeli.
+- **Modülerlik:** Hayatta kalma, envanter, görev/ilerleme, radyo ve hava sistemleri bağımsız bileşenler olarak kurulur; her bölge ayrı seviye olarak üretilebilir olmalı.
+- **Tek kaynak ilkesi:** Fırtına yoğunluğu (0-1) ve oyun saati (0-24) tek yerde tutulur; ısı, ses, görüş, rüzgar ve aydınlatma bunu okur. Kopya durum değişkeni oluşturma.
+- **Girdi:** Yalnızca Enhanced Input; klavye-fare ve gamepad birlikte desteklenir.
+- **Render:** Lumen ve Nanite varsayılan. Yeni statik mesh'ler Nanite uyumlu hazırlanır; performans bütçesi dikey dilimde (Faz 4) belirlenir ve Faz 2'den itibaren profil alınır.
+- **Editör dosyaları:** `Intermediate`, `Saved`, `DerivedDataCache`, `Binaries` elle düzenlenmez, sürüm kontrolüne girmez.
+- **Kayıtlı olmayan çalışmayı koru:** Editörü kapatmadan önce kirli paketleri listele ve kaydet.
+- **Editör yeniden başlatma (C++ derlemesi):** Kullanıcıya sormadan kendin yap. Kapatmadan önce `list_dirty_packages` → `save_packages`, sonra Monolith `run_console_command QUIT_EDITOR`; sürecin kapandığını doğrula. Derleme sonrası `UnrealEditor.exe "<.uproject>"` ile arka planda aç ve `monolith_status` ile bağlantıyı bekle. Beklenmedik kirli paket (kullanıcı çalışması şüphesi) varsa kapatmadan önce sor.
+
+## 7. Adlandırma ve klasörler
+
+Önerilen varsayılan; Faz 0'da kesinleşir.
+
+- Önekler: `BP_` Blueprint, `SM_` Static Mesh, `SK_` Skeletal Mesh, `M_` Material, `MI_` Material Instance, `MF_` Material Function, `T_` Texture (`_D`, `_N`, `_ORM` sonekleri), `NS_` Niagara, `A_`/`SFX_` ses, `WBP_` Widget, `DA_` Data Asset, `DT_` Data Table, `IA_` Input Action, `IMC_` Input Mapping Context, `LS_` Level Sequence, `L_` Level.
+- Klasör yapısı: `Content/Buzuliyet/<Alan>/...` biçiminde alan bazlı (ör. `Core`, `Survival`, `Weather`, `Environment`, `Regions/<Bölge>`, `Characters`, `Audio`, `UI`, `Cinematics`).
+- Bölge adları: `ArazHouse`, `Square`, `Market`, `Hospital`, `FamilyHouse`, `Garage`, `Exit`.
+- Dosya ve varlık adlarında Türkçe karakter ve boşluk kullanma.
+- Hazır (Fab/Megascans) içerik `Content/ThirdParty/` altında tutulur, proje içeriğiyle karışmaz.
+
+## 8. Blender ve varlık hattı
+
+- Varlıklar mümkün olduğunca **Blender'da sıfırdan** üretilir; Fab ve Megascans tamamlayıcıdır. Türkçe tabelalar, iç mekan detayları ve malzemeler özelleştirilir.
+- Blender kaynak dosyaları `Source_Art/<Alan>/` altında (ilk gerçek varlıkla oluşturulur), proje içindeki Unreal içeriğinden ayrı tutulur.
+- **FBX ölçek tuzağı (doğrulanmış tarif):** Blender'dan `apply_scale_options="FBX_SCALE_ALL"` ile dışa aktar. Monolith `mesh_query import_mesh` varlığı 1/100 boyutunda içeri alır ve `global_scale=100` aşırı büyütür. Çalışan yol: `editor_query run_python` ile `FbxImportUI` kullan ve `static_mesh_import_data.import_uniform_scale = 100` ayarla.
+- Çarpışma için `UCX_<MeshName>_NN` adlı Blender mesh'leri kullanılır; doğru alınır.
+- İçe aktarmadan sonra **her zaman** `get_mesh_bounds` ile boyutu doğrula.
+- Blender MCP betikleri başkasının Blender'ında çalışır: shader düğümlerini isimle değil tipiyle bul, enum kimliklerini sabit yazma, okuyarak al. Malzeme renkleri shader girişlerine verilir.
+- İçe aktarılan/üretilen modeller rastgele ölçekte gelir; `world_bounding_box` ile boyutlandır ve zemine oturt.
+- Üretken 3D (Meshy, generate_3d) yalnızca tamamlayıcı ve kullanıcı onayıyla kullanılır (kredi maliyeti olabilir).
+
+## 9. Araçlar
+
+- **Monolith MCP** (`.mcp.json`, `Plugins/Monolith`): Unreal Editör'ü sürmek için. Editör kapalıysa hata döner; editörü aç ve yeniden dene. Araçların şemaları ihtiyaç anında yüklenir.
+- **Blender MCP:** Canlı Blender'ı sürer (`execute_blender_code`, `look`). İşi `look` ile gözle doğrula.
+- Eklenti kaynak kodu (`Plugins/Monolith`) üçüncü taraf kodudur; kullanıcı istemedikçe değiştirilmez.
+- Gerektiğinde eklenebilecek araçlar: ElevenLabs (ses), fal.ai (görsel), Meshy (3D). Kullanıcı onayı olmadan eklenmez.
+
+## 10. Dokümantasyon bakımı
+
+- GDD yaşayan belgedir. Kararlar değiştiğinde önce GDD güncellenir, ardından etkilenen faz dosyası.
+- GDD'nin "Açık noktalar" listesi bir madde kapandığında işaretlenir.
+- Bu dosya yalnızca çalışma kuralları içindir; tasarım içeriği buraya kopyalanmaz.
