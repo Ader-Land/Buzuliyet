@@ -9,7 +9,7 @@
 - [ ] Performans: hedef güçlü PC üzerinde profil; Lumen/Nanite/VSM, volumetrik bulut ve kar efektleri için bütçe ve ayar
 - [ ] Ölçeklenebilirlik ayarları (grafik seçenekleri) ve kare hızı hedefi kararı
 - [ ] Ana menü: yeni oyun, devam, ayarlar (ses, grafik, fare hassasiyeti), çıkış; Türkçe ses ve altyazı
-- [ ] Gamepad ve klavye-fare tam test
+- [ ] Gamepad ve klavye-fare tam test (gamepad Faz 0'da donanım olmadığı için hiç denenmedi)
 - [ ] Kayıt sisteminin dayanıklılık testi (bozuk kayıt, çıkış anı, uyku otomatik kaydı)
 - [ ] Soft-lock ve kenar durum testleri (envanter dolu, kaynak tükenmiş, sıra dışı bölge gezimi)
 - [ ] Oyun dengesi: sayısal değerlerin son ayarı ve GDD'nin güncellenmesi; 1-2 saat süre hedefi doğrulaması

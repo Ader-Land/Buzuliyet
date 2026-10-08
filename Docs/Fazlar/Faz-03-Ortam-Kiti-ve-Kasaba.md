@@ -11,7 +11,7 @@
 - [ ] Blender'da kit üretimi; Nanite uyumlu, UCX çarpışmalı, ikinci UV kanalı gerekiyorsa hazır
 - [ ] Kar ve buz kaplamalı malzeme sistemi (master malzeme + örnekler; kar birikimi parametresi)
 - [ ] Kasaba blokout'u (~400-600 m): Araz'ın evi (batı), meydan (merkez), market (kuzey), hastane (güney), aile evi (doğu), tamirhane (güneydoğu), çıkış (güney uç)
-- [ ] Yürüme süreleri doğrulaması (GDD tablosu) ve gerekirse tablo/harita güncellemesi
+- [ ] Yürüme süreleri doğrulaması (GDD tablosu) ve gerekirse tablo/harita güncellemesi; yürüme hızı (250 cm/s) da burada son kez ayarlanır
 - [ ] Dağ sınırları ve arazi (kar kaplı), kaya ve ağaç kiti
 - [ ] Buz engelleri: tamirhane/çıkış yolunun buz yığını (orta noktadan sonra açılacak şekilde durum değişkeni)
 - [ ] Sokak ögeleri: terk edilmiş araçlar, sığınak noktaları, Türkçe tabela seti

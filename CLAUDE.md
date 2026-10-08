@@ -77,7 +77,7 @@ Ayrıntı için GDD; burada yalnızca asla çiğnenmeyecek ilkeler:
 
 - Varlıklar mümkün olduğunca **Blender'da sıfırdan** üretilir; Fab ve Megascans tamamlayıcıdır. Türkçe tabelalar, iç mekan detayları ve malzemeler özelleştirilir.
 - Blender kaynak dosyaları `Source_Art/<Alan>/` altında (ilk gerçek varlıkla oluşturulur), proje içindeki Unreal içeriğinden ayrı tutulur.
-- **FBX ölçek tuzağı (doğrulanmış tarif):** Blender'dan `apply_scale_options="FBX_SCALE_ALL"` ile dışa aktar. Monolith `mesh_query import_mesh` varlığı 1/100 boyutunda içeri alır ve `global_scale=100` aşırı büyütür. Çalışan yol: `editor_query run_python` ile `FbxImportUI` kullan ve `static_mesh_import_data.import_uniform_scale = 100` ayarla.
+- **FBX ölçek (2026-10-08'de doğrulandı, Blender 5.2, sahne birimi METRIC / ölçek 1.0 / metre):** Blender'dan `apply_scale_options="FBX_SCALE_ALL"` ile dışa aktar ve Unreal'a **`import_uniform_scale = 1.0`** ile al; 2 x 0,3 x 2,5 m kutu Unreal'da tam 200 x 30 x 250 cm geldi. Eski hafıza notundaki "uniform scale 100" bu çıktıda 100 kat büyütür; **kullanma**. Her aktarımdan sonra yine boyutu doğrula, sapma görürsen ölçeği bu tabloyla yeniden hesapla. İçe aktarım `editor_query run_python` içinde `FbxImportUI` + `AssetImportTask` ile yapılır (`mesh_query import_mesh` kullanma). Blender sahne birim ölçeği 1.0 dışına çıkarsa bu tarif geçersizdir.
 - Çarpışma için `UCX_<MeshName>_NN` adlı Blender mesh'leri kullanılır; doğru alınır.
 - İçe aktarmadan sonra **her zaman** `get_mesh_bounds` ile boyutu doğrula.
 - Blender MCP betikleri başkasının Blender'ında çalışır: shader düğümlerini isimle değil tipiyle bul, enum kimliklerini sabit yazma, okuyarak al. Malzeme renkleri shader girişlerine verilir.
