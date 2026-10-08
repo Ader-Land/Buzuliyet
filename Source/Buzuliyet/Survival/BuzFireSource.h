@@ -3,6 +3,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
 #include "Interaction/BuzInteractable.h"
+#include "Save/BuzSaveable.h"
 #include "BuzFireSource.generated.h"
 
 class UBuzItemDefinition;
@@ -51,7 +52,7 @@ struct FBuzCookSlot
  * players inside its radius; unsheltered fires go out.
  */
 UCLASS()
-class BUZULIYET_API ABuzFireSource : public AActor, public IBuzInteractable
+class BUZULIYET_API ABuzFireSource : public AActor, public IBuzInteractable, public IBuzSaveable
 {
 	GENERATED_BODY()
 
@@ -67,6 +68,8 @@ public:
 	virtual bool CanSecondaryInteract_Implementation(AActor* Interactor) const override;
 	virtual FText GetSecondaryLabel_Implementation(AActor* Interactor) const override;
 	virtual void SecondaryInteract_Implementation(AActor* Interactor) override;
+
+	virtual void SerializeSaveState(FArchive& Ar) override;
 
 	UFUNCTION(BlueprintPure, Category = "Fire")
 	bool IsBurning() const { return bBurning; }
@@ -104,6 +107,10 @@ public:
 	/** Seconds the key must be held to light the fire. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Fire", meta = (ClampMin = "0.0"))
 	float LightHoldSeconds = 1.f;
+
+	/** Saves the game when the player presses the secondary key next to this burning fire. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Fire")
+	bool bIsSavePoint = false;
 
 	/** Portable stoves can be picked back up with the secondary key. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Fire")

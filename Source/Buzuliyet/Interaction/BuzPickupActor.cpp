@@ -55,3 +55,14 @@ void ABuzPickupActor::Interact_Implementation(AActor* Interactor)
 		Destroy();
 	}
 }
+
+void ABuzPickupActor::SerializeSaveState(FArchive& Ar)
+{
+	UObject* SavedItem = Item;
+	Ar << SavedItem;
+	Ar << Count;
+	if (Ar.IsLoading())
+	{
+		Item = Cast<UBuzItemDefinition>(SavedItem);
+	}
+}

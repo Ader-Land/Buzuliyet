@@ -7,7 +7,10 @@
 #include "EnhancedInputSubsystems.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "InputActionValue.h"
+#include "Camera/PlayerCameraManager.h"
 #include "Interaction/BuzInteractionComponent.h"
+#include "Save/BuzSaveSubsystem.h"
+#include "TimerManager.h"
 #include "Survival/BuzClothingComponent.h"
 #include "Survival/BuzInventoryComponent.h"
 #include "Survival/BuzSleepComponent.h"
@@ -44,6 +47,16 @@ void ABuzuliyetCharacter::BeginPlay()
 	Inventory->Initialize(SurvivalSettings);
 	Interaction->Initialize(SurvivalSettings);
 	Sleep->Initialize(SurvivalSettings);
+
+	InitialTransform = GetActorTransform();
+	Vitals->OnDeath.AddDynamic(this, &ABuzuliyetCharacter::HandlePlayerDeath);
+	Sleep->OnSlept.AddDynamic(this, &ABuzuliyetCharacter::HandleSlept);
+
+	// Until the main menu exists every session starts a new game: write the first checkpoint now.
+	if (UBuzSaveSubsystem* Save = GetGameInstance()->GetSubsystem<UBuzSaveSubsystem>())
+	{
+		Save->SaveGame();
+	}
 }
 
 void ABuzuliyetCharacter::Tick(float DeltaSeconds)
@@ -134,4 +147,47 @@ void ABuzuliyetCharacter::InteractReleased()
 void ABuzuliyetCharacter::SecondaryInteractPressed()
 {
 	Interaction->BeginSecondaryInteract();
+}
+
+void ABuzuliyetCharacter::HandleSlept()
+{
+	if (UBuzSaveSubsystem* Save = GetGameInstance()->GetSubsystem<UBuzSaveSubsystem>())
+	{
+		Save->SaveGame();
+	}
+}
+
+void ABuzuliyetCharacter::HandlePlayerDeath()
+{
+	if (APlayerController* PC = Cast<APlayerController>(GetController()))
+	{
+		DisableInput(PC);
+		if (PC->PlayerCameraManager)
+		{
+			PC->PlayerCameraManager->StartCameraFade(0.f, 1.f, 1.5f, FLinearColor::Black, false, true);
+		}
+	}
+
+	const float Delay = SurvivalSettings ? SurvivalSettings->DeathRespawnDelaySeconds : 3.f;
+	GetWorldTimerManager().SetTimer(RespawnTimer, this, &ABuzuliyetCharacter::RespawnFromCheckpoint, FMath::Max(0.1f, Delay), false);
+}
+
+void ABuzuliyetCharacter::RespawnFromCheckpoint()
+{
+	UBuzSaveSubsystem* Save = GetGameInstance()->GetSubsystem<UBuzSaveSubsystem>();
+	if (!Save || !Save->LoadGame())
+	{
+		// No usable save: fall back to a fresh start at the original spawn.
+		Vitals->ResetMeters();
+		SetActorTransform(InitialTransform, false, nullptr, ETeleportType::TeleportPhysics);
+	}
+
+	if (APlayerController* PC = Cast<APlayerController>(GetController()))
+	{
+		EnableInput(PC);
+		if (PC->PlayerCameraManager)
+		{
+			PC->PlayerCameraManager->StartCameraFade(1.f, 0.f, 2.f, FLinearColor::Black, false, false);
+		}
+	}
 }

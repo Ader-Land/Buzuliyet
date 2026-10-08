@@ -42,6 +42,14 @@ protected:
 	void InteractReleased();
 	void SecondaryInteractPressed();
 
+	UFUNCTION()
+	void HandlePlayerDeath();
+
+	UFUNCTION()
+	void HandleSlept();
+
+	void RespawnFromCheckpoint();
+
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Camera")
 	TObjectPtr<UCameraComponent> FirstPersonCamera;
 
@@ -63,6 +71,9 @@ protected:
 	/** Tunable survival numbers (DA_SurvivalSettings). */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Survival")
 	TObjectPtr<UBuzSurvivalSettings> SurvivalSettings;
+
+	FTimerHandle RespawnTimer;
+	FTransform InitialTransform;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Input")
 	TObjectPtr<UInputMappingContext> DefaultMappingContext;

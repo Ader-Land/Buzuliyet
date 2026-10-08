@@ -5,6 +5,8 @@
 #include "Components/SphereComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
+#include "Kismet/GameplayStatics.h"
+#include "Save/BuzSaveSubsystem.h"
 #include "Survival/BuzIndoorVolume.h"
 #include "Survival/BuzInventoryComponent.h"
 #include "Survival/BuzItemDefinition.h"
@@ -351,6 +353,11 @@ void ABuzFireSource::Interact_Implementation(AActor* Interactor)
 
 bool ABuzFireSource::CanSecondaryInteract_Implementation(AActor* Interactor) const
 {
+	if (bIsSavePoint)
+	{
+		return bBurning;
+	}
+
 	UBuzInventoryComponent* Inventory = Interactor ? Interactor->FindComponentByClass<UBuzInventoryComponent>() : nullptr;
 	if (!PackedItem || !Inventory || bBurning || !Inventory->CanFit(PackedItem, 1))
 	{
@@ -362,14 +369,74 @@ bool ABuzFireSource::CanSecondaryInteract_Implementation(AActor* Interactor) con
 
 FText ABuzFireSource::GetSecondaryLabel_Implementation(AActor* Interactor) const
 {
+	if (bIsSavePoint)
+	{
+		return NSLOCTEXT("Buzuliyet", "FireSave", "Save game");
+	}
 	return FText::Format(NSLOCTEXT("Buzuliyet", "FirePackUp", "Pick up {0}"), PackedItem ? PackedItem->DisplayName : FText::GetEmpty());
 }
 
 void ABuzFireSource::SecondaryInteract_Implementation(AActor* Interactor)
 {
+	if (bIsSavePoint)
+	{
+		if (UGameInstance* GameInstance = GetGameInstance())
+		{
+			if (UBuzSaveSubsystem* Save = GameInstance->GetSubsystem<UBuzSaveSubsystem>())
+			{
+				Save->SaveGame();
+			}
+		}
+		return;
+	}
+
 	UBuzInventoryComponent* Inventory = Interactor ? Interactor->FindComponentByClass<UBuzInventoryComponent>() : nullptr;
 	if (Inventory && PackedItem && Inventory->AddItemWithCharges(PackedItem, FMath::RoundToInt(FuelSeconds)))
 	{
 		Destroy();
+	}
+}
+
+void ABuzFireSource::SerializeSaveState(FArchive& Ar)
+{
+	bool bWasBurning = bBurning;
+	float SavedFuel = FuelSeconds;
+	Ar << bWasBurning;
+	Ar << SavedFuel;
+
+	int32 SlotNum = CookSlots.Num();
+	Ar << SlotNum;
+	if (Ar.IsLoading())
+	{
+		CookSlots.Reset();
+		CookSlots.SetNum(FMath::Max(0, SlotNum));
+	}
+	for (int32 Index = 0; Index < SlotNum; ++Index)
+	{
+		UObject* Source = Ar.IsSaving() ? CookSlots[Index].Source.Get() : nullptr;
+		float Elapsed = Ar.IsSaving() ? CookSlots[Index].Elapsed : 0.f;
+		bool bDone = Ar.IsSaving() ? CookSlots[Index].bDone : false;
+		Ar << Source;
+		Ar << Elapsed;
+		Ar << bDone;
+		if (Ar.IsLoading())
+		{
+			CookSlots[Index].Source = Cast<UBuzItemDefinition>(Source);
+			CookSlots[Index].Elapsed = Elapsed;
+			CookSlots[Index].bDone = bDone;
+		}
+	}
+
+	if (Ar.IsLoading())
+	{
+		FuelSeconds = SavedFuel;
+		if (bWasBurning)
+		{
+			Ignite();
+		}
+		else
+		{
+			Extinguish();
+		}
 	}
 }

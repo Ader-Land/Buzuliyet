@@ -38,6 +38,14 @@ public:
 	UFUNCTION(Exec)
 	void BuzFire(int32 bOn);
 
+	/** BuzSave : write the save slot now. */
+	UFUNCTION(Exec)
+	void BuzSave();
+
+	/** BuzLoad : restore the save slot now. */
+	UFUNCTION(Exec)
+	void BuzLoad();
+
 private:
 	class UBuzVitalsComponent* GetVitals() const;
 	int32 FakeFireOverlaps = 0;

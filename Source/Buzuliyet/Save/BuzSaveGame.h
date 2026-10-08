@@ -1,0 +1,55 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/SaveGame.h"
+#include "BuzSaveGame.generated.h"
+
+USTRUCT()
+struct FBuzSavedSlot
+{
+	GENERATED_BODY()
+
+	UPROPERTY() FSoftObjectPath Item;
+	UPROPERTY() int32 Count = 0;
+	UPROPERTY() int32 Charges = 0;
+};
+
+USTRUCT()
+struct FBuzSavedActor
+{
+	GENERATED_BODY()
+
+	UPROPERTY() FString SaveId;
+	UPROPERTY() FSoftClassPath ActorClass;
+	UPROPERTY() FTransform Transform;
+	UPROPERTY() bool bRuntime = false;
+	UPROPERTY() TArray<uint8> Data;
+};
+
+/** The single save slot: player, world clock and every saveable actor. */
+UCLASS()
+class BUZULIYET_API UBuzSaveGame : public USaveGame
+{
+	GENERATED_BODY()
+
+public:
+	UPROPERTY() int32 Version = 1;
+
+	UPROPERTY() FTransform PlayerTransform;
+	UPROPERTY() FRotator ControlRotation = FRotator::ZeroRotator;
+
+	UPROPERTY() float Heat = 100.f;
+	UPROPERTY() float Hunger = 100.f;
+	UPROPERTY() float Thirst = 100.f;
+	UPROPERTY() float Fatigue = 100.f;
+
+	UPROPERTY() TArray<FBuzSavedSlot> Inventory;
+	/** One entry per clothing slot; an empty path means nothing worn. */
+	UPROPERTY() TArray<FSoftObjectPath> Worn;
+
+	UPROPERTY() float GameTimeHours = 8.f;
+	UPROPERTY() bool bIsNight = false;
+	UPROPERTY() float StormIntensity = 0.f;
+
+	UPROPERTY() TArray<FBuzSavedActor> Actors;
+};

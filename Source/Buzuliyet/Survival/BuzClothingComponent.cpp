@@ -77,6 +77,15 @@ bool UBuzClothingComponent::Unequip(EBuzClothingSlot Slot)
 	return true;
 }
 
+void UBuzClothingComponent::ImportWorn(const TArray<UBuzItemDefinition*>& NewWorn)
+{
+	for (int32 Index = 0; Index < Worn.Num(); ++Index)
+	{
+		Worn[Index] = NewWorn.IsValidIndex(Index) ? NewWorn[Index] : nullptr;
+	}
+	ApplyProtection();
+}
+
 void UBuzClothingComponent::ApplyProtection()
 {
 	if (UBuzVitalsComponent* Vitals = GetOwner() ? GetOwner()->FindComponentByClass<UBuzVitalsComponent>() : nullptr)

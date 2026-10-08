@@ -145,6 +145,15 @@ void UBuzVitalsComponent::TickComponent(float DeltaTime, ELevelTick TickType, FA
 	}
 }
 
+void UBuzVitalsComponent::RestoreMeters(float InHeat, float InHunger, float InThirst, float InFatigue)
+{
+	Heat = FMath::Clamp(InHeat, 0.f, 100.f);
+	Hunger = FMath::Clamp(InHunger, 0.f, 100.f);
+	Thirst = FMath::Clamp(InThirst, 0.f, 100.f);
+	Fatigue = FMath::Clamp(InFatigue, 0.f, 100.f);
+	bDead = Heat <= 0.f;
+}
+
 void UBuzVitalsComponent::ResetMeters()
 {
 	Heat = Hunger = Thirst = Fatigue = 100.f;

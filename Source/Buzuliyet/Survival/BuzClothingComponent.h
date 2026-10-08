@@ -32,6 +32,9 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Clothing")
 	float GetTotalProtection() const;
 
+	/** Replaces the worn items (used when loading a save); one entry per slot, null for empty. */
+	void ImportWorn(const TArray<UBuzItemDefinition*>& NewWorn);
+
 	UPROPERTY(BlueprintAssignable, Category = "Clothing")
 	FBuzOnClothingChanged OnClothingChanged;
 

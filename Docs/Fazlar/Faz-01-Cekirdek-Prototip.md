@@ -45,7 +45,13 @@ Kurallar: GDD "Ateş, yemek ve su kuralları (karar)". Üç alt adım:
 - [x] PIE testi (Claude): kurma (zemine oturur), yakıtın tüp ve toplama ile taşınması, korumasız yerde yanmama, rüzgar korumalı hacimde yanma, F ile toplama, uyku reddi (ısı yok) ve uyku (yorgunluk 100, açlık/susuzluk -10, saat +7, soba yakıtı azalır, girdi geri gelir). Testte iki hata bulunup düzeltildi: başlangıçta zaten kesişen oyuncu ateş/iç mekan hacmine sayılmıyordu; kurulan eşya yere gömülü doğuyordu.
 
 ### 1.D Kayıt ve ölüm
-- [ ] Kayıt (ateş noktası/yatak), ölüm ve son kayıttan devam
+Kurallar: GDD "Kayıt ve ölüm kuralları (karar)".
+- [x] Kayıt altyapısı: `IBuzSaveable`, `UBuzSaveGame`, `UBuzSaveSubsystem` (tek yuva; oyuncu, envanter, giysi, ölçerler, saat/hava, dünya aktörleri)
+- [x] Yerinde geri yükleme: kurulu eşyaları sil/yeniden kur, alınmış eşyaları kaldır, ateş ve pişirme durumunu geri getir
+- [x] Kayıt noktaları: yanan sabit sobada F ile Kaydet; uyku sonunda otomatik kayıt; yeni oyunda ilk kayıt
+- [x] Ölüm akışı: kararma, kısa bekleme, son kayda dönüş, girdinin geri gelmesi
+- [x] Test: kaydet → durumu boz → yükle; ölüm döngüsü; kurulu gaz ocağı ve alınmış eşya kalıcılığı
+- [x] PIE testi (Claude): ilk otomatik kayıt, F ile Kaydet, bozulan durumun tam geri yüklenmesi (envanter, giysi, ölçerler, konum, soba yakıtı/yanma, kurulu gaz ocağı yeniden kurulumu), kayıttan sonra alınan eşyanın geri gelmesi (iki tur), kayıttan önce alınanın gelmemesi, ölüm → kararma → son kayıt → girdi, uyku sonrası otomatik kayıt. Testte bulunup düzeltilen hata: kayıttan sonra yok edilen seviye eşyaları geri gelmiyordu (artık özgün kimlik etiketiyle yeniden doğuyor).
 
 ### 1.E Arayüz ve geri bildirim
 - [ ] HUD: dört çubuk, etkileşim istemi
@@ -68,6 +74,7 @@ Kurallar: GDD "Ateş, yemek ve su kuralları (karar)". Üç alt adım:
 
 ## Notlar
 
+- 2026-10-08: Kayıt geçici davranış: ana menü olmadığı için her oyun oturumu başında ilk kayıt yazılır ve eski kaydın üzerine yazar. Menü (Faz 9) "Devam"ı `UBuzSaveSubsystem::LoadGame()` ile bağlayacak. Geri yükleme yerinde yapılır (seviye yeniden yüklenmez); çok seviyeli yapıda (Faz 3 kararı) kayıt kimlikleri seviye bazlı genişletilmeli.
 - 2026-10-08: Tasarım notu: ateş etkileşimi bağlama göre tek E tuşuyla yürür (öncelik: al, yak, pişir, odun ekle). Oyuncunun elinde pişirilecek eşya varken boş yuva varsa "odun ekle" bir sonraki adıma kalır; yuvalar dolunca ya da eşya bitince açılır.
 - 2026-10-08: 1.B tamam. Varsayım: 4. giysi slotu "HatBoots" bere/botun birleşik tek slotu (GDD 4 slot ve %14 değerini böyle veriyor). Test eşyaları L_Sandbox'ta (`Pickup_*`), eşya varlıkları `Content/Buzuliyet/Survival/Items`.
 - 2026-10-08: 1.A derlendi ve varlıklar kuruldu (`DA_SurvivalSettings`, test odası + `IndoorVolume_Test` L_Sandbox'ta). Test komutları: BuzDebug, BuzClothing, BuzNight, BuzStorm, BuzMeter, BuzSimSpeed, BuzFire.

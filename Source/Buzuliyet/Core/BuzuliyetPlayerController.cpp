@@ -2,6 +2,7 @@
 
 #include "Core/BuzuliyetGameState.h"
 #include "Engine/World.h"
+#include "Save/BuzSaveSubsystem.h"
 #include "Survival/BuzVitalsComponent.h"
 
 UBuzVitalsComponent* ABuzuliyetPlayerController::GetVitals() const
@@ -59,6 +60,22 @@ void ABuzuliyetPlayerController::BuzSimSpeed(float Speed)
 	if (UBuzVitalsComponent* Vitals = GetVitals())
 	{
 		Vitals->SimulationSpeed = FMath::Max(0.f, Speed);
+	}
+}
+
+void ABuzuliyetPlayerController::BuzSave()
+{
+	if (UBuzSaveSubsystem* Save = GetGameInstance()->GetSubsystem<UBuzSaveSubsystem>())
+	{
+		Save->SaveGame();
+	}
+}
+
+void ABuzuliyetPlayerController::BuzLoad()
+{
+	if (UBuzSaveSubsystem* Save = GetGameInstance()->GetSubsystem<UBuzSaveSubsystem>())
+	{
+		Save->LoadGame();
 	}
 }
 

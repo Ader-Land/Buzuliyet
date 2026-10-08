@@ -1,6 +1,7 @@
 #include "Survival/BuzInventoryComponent.h"
 
 #include "Engine/World.h"
+#include "Save/BuzSaveable.h"
 #include "Survival/BuzClothingComponent.h"
 #include "Survival/BuzFireSource.h"
 #include "Survival/BuzItemDefinition.h"
@@ -152,6 +153,14 @@ int32 UBuzInventoryComponent::GetUsedSlotCount() const
 	return Used;
 }
 
+void UBuzInventoryComponent::ImportSlots(const TArray<FBuzInventorySlot>& NewSlots)
+{
+	const int32 SlotCount = Slots.Num();
+	Slots = NewSlots;
+	Slots.SetNum(SlotCount > 0 ? SlotCount : NewSlots.Num());
+	OnInventoryChanged.Broadcast();
+}
+
 int32 UBuzInventoryComponent::FindSlotWith(const UBuzItemDefinition* Item) const
 {
 	for (int32 Index = 0; Index < Slots.Num(); ++Index)
@@ -242,6 +251,7 @@ bool UBuzInventoryComponent::UseItem(int32 SlotIndex)
 		{
 			return false;
 		}
+		Deployed->Tags.AddUnique(IBuzSaveable::RuntimeTag);
 		// Actor origins are usually mid-body; lift it so its bottom rests on the floor.
 		if (const UPrimitiveComponent* Root = Cast<UPrimitiveComponent>(Deployed->GetRootComponent()))
 		{

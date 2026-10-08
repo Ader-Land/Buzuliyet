@@ -90,6 +90,9 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Survival")
 	FBuzHeatBreakdown ComputeHeatBreakdown() const;
 
+	/** Sets all four meters from a save and clears the dead flag. */
+	void RestoreMeters(float InHeat, float InHunger, float InThirst, float InFatigue);
+
 	/** Restores all meters to full and clears the dead flag (used by respawn). */
 	UFUNCTION(BlueprintCallable, Category = "Survival")
 	void ResetMeters();

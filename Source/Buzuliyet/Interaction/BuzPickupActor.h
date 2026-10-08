@@ -3,6 +3,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
 #include "Interaction/BuzInteractable.h"
+#include "Save/BuzSaveable.h"
 #include "BuzPickupActor.generated.h"
 
 class UBuzItemDefinition;
@@ -10,7 +11,7 @@ class UStaticMeshComponent;
 
 /** An item lying in the world. Interacting moves it into the player's inventory. */
 UCLASS()
-class BUZULIYET_API ABuzPickupActor : public AActor, public IBuzInteractable
+class BUZULIYET_API ABuzPickupActor : public AActor, public IBuzInteractable, public IBuzSaveable
 {
 	GENERATED_BODY()
 
@@ -23,6 +24,7 @@ public:
 	virtual FText GetInteractionLabel_Implementation(AActor* Interactor) const override;
 	virtual float GetHoldDuration_Implementation(AActor* Interactor) const override { return HoldSeconds; }
 	virtual void Interact_Implementation(AActor* Interactor) override;
+	virtual void SerializeSaveState(FArchive& Ar) override;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Pickup")
 	TObjectPtr<UBuzItemDefinition> Item;

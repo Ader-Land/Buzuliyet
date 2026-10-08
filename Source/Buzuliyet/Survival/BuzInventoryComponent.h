@@ -67,6 +67,9 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Inventory")
 	bool AddItemWithCharges(UBuzItemDefinition* Item, int32 Charges);
 
+	/** Replaces the whole inventory (used when loading a save). Pads or trims to the slot count. */
+	void ImportSlots(const TArray<FBuzInventorySlot>& NewSlots);
+
 	/** Index of the first slot holding this item, or INDEX_NONE. */
 	UFUNCTION(BlueprintPure, Category = "Inventory")
 	int32 FindSlotWith(const UBuzItemDefinition* Item) const;

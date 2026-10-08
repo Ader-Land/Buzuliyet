@@ -43,6 +43,11 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sleep")
 	float SleepFuelCostSeconds = 180.f;
 
+	// Death
+	/** Seconds between the screen going dark and the last save being restored. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Death")
+	float DeathRespawnDelaySeconds = 3.f;
+
 	// Heat (units per minute, meters range 0-100)
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Heat")
 	float OutdoorHeatLossPerMinute = 25.f;
