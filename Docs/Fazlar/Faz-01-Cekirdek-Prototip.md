@@ -64,13 +64,19 @@ Kararlar: WBP varlıkları (Monolith ui) + C++ taban sınıflar; HUD şimdilik y
 - [ ] Kullanıcı gözüyle görsel kontrol: HUD ve Tab ekranının görünümü (ekran görüntüsü UMG'yi yakalamıyor)
 
 ### 1.F Gri kutu test seviyesi
-- [ ] İç mekan + dış alan + soba + eşyalarla ısı döngüsü seviyesi
+Seviye: `/Game/Buzuliyet/Maps/L_SurvivalProto` (varsayılan harita). Ölçü standardına uygun blokaj (30 cm duvar, 90x210 kapı, 250 cm kat).
+- [x] Ev A (Araz'ın evi, 600x500): başlangıçta soğuk, soba (kayıt noktası), yatak, iç mekandaki kar pervazı, dolap eşyaları (mont, pantolon, eldiven, bere/bot), çakmak, odun, konserve, kap
+- [x] Ev B (350 m doğuda, 400x400): soba (kayıt noktası), odun, konserve, kalın mont, gaz ocağı ve tüpler, rüzgar korumalı kapı girintisi
+- [x] Aralarında açık arazi (yürüme ~2,5 m/s ile 140 sn): giysisiz/mont/tam set için farklı ısı kayıpları
+- [x] Duman testi (Claude): başlangıç evin içinde (içeride -1,5/dk), eşyaları al ve giy (%64), sobayı yak (+20/dk), kar kabı + konserve pişirme, dışarıda tam set (-9/dk), ev B kapı girintisinde gaz ocağı kurma/yakma (oyuncu iç mekan sayılmıyor ama ısınıyor), ev B sobası, uzakta ölüm → ilk kayıt (ev A), dünyanın geri yüklenmesi
+- [x] Testte bulunup düzeltilen hata: hacmin içinde doğan oyuncu "iç mekan" sayılmıyordu (overlap olayı kaçırıyordu); iç mekan ve ateş yarıçapı artık konum sorgusuyla belirleniyor
 
 ## Çıkış kriterleri
 
-- Gri kutu bir odada ve dışarıda ısı döngüsü (giy → çık → üşü → ateşe dön → ısın) oynanabiliyor ve GDD'deki 5-8 dakikalık güvenli aralığı veriyor.
-- Kayıt, ölüm ve devam akışı hatasız çalışıyor.
-- Tüm oranlar kod içinde sabitlenmeden veri varlığından ayarlanabiliyor.
+- [x] Gri kutu seviyede ısı döngüsü (giy → çık → üşü → ateşe dön → ısın) oynanabiliyor ve GDD'nin 5-8 dakikalık güvenli aralığını veriyor: tam set -9/dk ile 100→25 yaklaşık 8,3 dk, yalnız mont -18,75/dk ile yaklaşık 4 dk (GDD tablosuyla uyumlu; oranlar PIE'de doğrulandı).
+- [x] Kayıt, ölüm ve devam akışı hatasız çalışıyor.
+- [x] Tüm oranlar `DA_SurvivalSettings` ve eşya varlıklarından ayarlanıyor; kodda sabit yok.
+- [ ] Kullanıcı onayı: gerçek klavye (E, F, Tab) ve HUD/Tab ekranı görünümü elle denenecek. Bu madde kullanıcıdadır; Faz 1 bunun ardından kapanır.
 
 ## Riskler
 

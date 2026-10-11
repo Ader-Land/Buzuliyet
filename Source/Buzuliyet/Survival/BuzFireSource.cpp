@@ -30,10 +30,8 @@ ABuzFireSource::ABuzFireSource()
 
 	HeatSphere = CreateDefaultSubobject<USphereComponent>(TEXT("HeatSphere"));
 	HeatSphere->SetupAttachment(Mesh);
-	HeatSphere->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
-	HeatSphere->SetCollisionResponseToAllChannels(ECR_Ignore);
-	HeatSphere->SetCollisionResponseToChannel(ECC_Pawn, ECR_Overlap);
-	HeatSphere->SetGenerateOverlapEvents(true);
+	// Only a visual aid in the editor: warming is decided by distance in UpdateWarmed.
+	HeatSphere->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	HeatSphere->SetHiddenInGame(true);
 
 	FlameLight = CreateDefaultSubobject<UPointLightComponent>(TEXT("FlameLight"));
@@ -54,25 +52,8 @@ void ABuzFireSource::BeginPlay()
 	CookSlots.SetNum(FMath::Max(0, CookSlotCount));
 
 	// The sphere is parented to a scaled mesh, so size it in world units.
-	HeatSphere->OnComponentBeginOverlap.AddDynamic(this, &ABuzFireSource::OnHeatBeginOverlap);
-	HeatSphere->OnComponentEndOverlap.AddDynamic(this, &ABuzFireSource::OnHeatEndOverlap);
-
 	const FVector Scale = Mesh->GetComponentScale();
 	HeatSphere->SetSphereRadius(HeatRadius / FMath::Max(Scale.GetMin(), 0.01f));
-
-	// Players that were already inside when this fire appeared never get a begin-overlap event.
-	TArray<UPrimitiveComponent*> Overlapping;
-	HeatSphere->GetOverlappingComponents(Overlapping);
-	for (UPrimitiveComponent* Comp : Overlapping)
-	{
-		if (Cast<UCapsuleComponent>(Comp) && Comp->GetOwner())
-		{
-			if (UBuzVitalsComponent* Vitals = Comp->GetOwner()->FindComponentByClass<UBuzVitalsComponent>())
-			{
-				Warmed.Add(Vitals);
-			}
-		}
-	}
 }
 
 void ABuzFireSource::EndPlay(const EEndPlayReason::Type EndPlayReason)
@@ -96,6 +77,8 @@ void ABuzFireSource::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
 
+	UpdateWarmed();
+
 	if (!bBurning)
 	{
 		return;
@@ -114,6 +97,35 @@ void ABuzFireSource::Tick(float DeltaSeconds)
 	{
 		FuelSeconds = 0.f;
 		Extinguish();
+	}
+}
+
+void ABuzFireSource::UpdateWarmed()
+{
+	const APawn* Pawn = UGameplayStatics::GetPlayerPawn(this, 0);
+	UBuzVitalsComponent* Vitals = Pawn ? Pawn->FindComponentByClass<UBuzVitalsComponent>() : nullptr;
+	if (!Vitals)
+	{
+		return;
+	}
+
+	const bool bInside = FVector::DistSquared(GetActorLocation(), Pawn->GetActorLocation()) <= FMath::Square(HeatRadius);
+	const bool bTracked = Warmed.Contains(Vitals);
+	if (bInside && !bTracked)
+	{
+		Warmed.Add(Vitals);
+		if (bBurning)
+		{
+			Vitals->AddFireOverlap();
+		}
+	}
+	else if (!bInside && bTracked)
+	{
+		Warmed.Remove(Vitals);
+		if (bBurning)
+		{
+			Vitals->RemoveFireOverlap();
+		}
 	}
 }
 
@@ -166,38 +178,6 @@ void ABuzFireSource::SetBurning(bool bNewBurning)
 		if (UBuzVitalsComponent* V = Vitals.Get())
 		{
 			bBurning ? V->AddFireOverlap() : V->RemoveFireOverlap();
-		}
-	}
-}
-
-void ABuzFireSource::OnHeatBeginOverlap(UPrimitiveComponent*, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32, bool, const FHitResult&)
-{
-	if (!OtherActor || !Cast<UCapsuleComponent>(OtherComp))
-	{
-		return;
-	}
-	if (UBuzVitalsComponent* Vitals = OtherActor->FindComponentByClass<UBuzVitalsComponent>())
-	{
-		bool bAlreadyIn = false;
-		Warmed.Add(Vitals, &bAlreadyIn);
-		if (!bAlreadyIn && bBurning)
-		{
-			Vitals->AddFireOverlap();
-		}
-	}
-}
-
-void ABuzFireSource::OnHeatEndOverlap(UPrimitiveComponent*, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32)
-{
-	if (!OtherActor || !Cast<UCapsuleComponent>(OtherComp))
-	{
-		return;
-	}
-	if (UBuzVitalsComponent* Vitals = OtherActor->FindComponentByClass<UBuzVitalsComponent>())
-	{
-		if (Warmed.Remove(Vitals) > 0 && bBurning)
-		{
-			Vitals->RemoveFireOverlap();
 		}
 	}
 }

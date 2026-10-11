@@ -1,23 +1,28 @@
 #include "Survival/BuzIndoorVolume.h"
 
 #include "Components/BoxComponent.h"
-#include "Components/CapsuleComponent.h"
 #include "EngineUtils.h"
-#include "Survival/BuzVitalsComponent.h"
+#include "GameFramework/Pawn.h"
+#include "Kismet/GameplayStatics.h"
 
 ABuzIndoorVolume::ABuzIndoorVolume()
 {
-	PrimaryActorTick.bCanEverTick = false;
+	PrimaryActorTick.bCanEverTick = true;
+	PrimaryActorTick.TickInterval = 0.1f;
 
 	Box = CreateDefaultSubobject<UBoxComponent>(TEXT("Box"));
 	Box->SetBoxExtent(FVector(200.f, 200.f, 125.f));
-	// Trigger-only: ignore everything (including Visibility traces) except overlapping pawns.
-	Box->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
-	Box->SetCollisionResponseToAllChannels(ECR_Ignore);
-	Box->SetCollisionResponseToChannel(ECC_Pawn, ECR_Overlap);
-	Box->SetGenerateOverlapEvents(true);
+	// Pure trigger shape for the editor: it must never block traces or movement.
+	Box->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	Box->SetHiddenInGame(true);
 	RootComponent = Box;
+}
+
+bool ABuzIndoorVolume::Contains(const FVector& Point) const
+{
+	const FVector Local = Box->GetComponentTransform().InverseTransformPosition(Point);
+	const FVector Extent = Box->GetUnscaledBoxExtent();
+	return FMath::Abs(Local.X) <= Extent.X && FMath::Abs(Local.Y) <= Extent.Y && FMath::Abs(Local.Z) <= Extent.Z;
 }
 
 bool ABuzIndoorVolume::IsPointSheltered(const UWorld* World, const FVector& Point, bool bIndoorOnly)
@@ -32,10 +37,7 @@ bool ABuzIndoorVolume::IsPointSheltered(const UWorld* World, const FVector& Poin
 		{
 			continue;
 		}
-		const FVector Local = It->Box->GetComponentTransform().InverseTransformPosition(Point);
-		if (FMath::Abs(Local.X) <= It->Box->GetUnscaledBoxExtent().X
-			&& FMath::Abs(Local.Y) <= It->Box->GetUnscaledBoxExtent().Y
-			&& FMath::Abs(Local.Z) <= It->Box->GetUnscaledBoxExtent().Z)
+		if (It->Contains(Point))
 		{
 			return true;
 		}
@@ -43,47 +45,46 @@ bool ABuzIndoorVolume::IsPointSheltered(const UWorld* World, const FVector& Poin
 	return false;
 }
 
-void ABuzIndoorVolume::BeginPlay()
+void ABuzIndoorVolume::Tick(float DeltaSeconds)
 {
-	Super::BeginPlay();
-	Box->OnComponentBeginOverlap.AddDynamic(this, &ABuzIndoorVolume::OnBeginOverlap);
-	Box->OnComponentEndOverlap.AddDynamic(this, &ABuzIndoorVolume::OnEndOverlap);
+	Super::Tick(DeltaSeconds);
 
-	// A player that starts inside the volume gets no begin-overlap event.
-	TArray<UPrimitiveComponent*> Overlapping;
-	Box->GetOverlappingComponents(Overlapping);
-	for (UPrimitiveComponent* Comp : Overlapping)
+	if (!bAffectsPlayerHeat)
 	{
-		OnBeginOverlap(Box, Comp ? Comp->GetOwner() : nullptr, Comp, 0, false, FHitResult());
+		return;
+	}
+
+	const APawn* Pawn = UGameplayStatics::GetPlayerPawn(this, 0);
+	UBuzVitalsComponent* Vitals = Pawn ? Pawn->FindComponentByClass<UBuzVitalsComponent>() : nullptr;
+	if (!Vitals)
+	{
+		return;
+	}
+
+	const bool bInside = Contains(Pawn->GetActorLocation());
+	const bool bTracked = Occupants.Contains(Vitals);
+	if (bInside && !bTracked)
+	{
+		Occupants.Add(Vitals);
+		Vitals->AddIndoorOverlap();
+	}
+	else if (!bInside && bTracked)
+	{
+		Occupants.Remove(Vitals);
+		Vitals->RemoveIndoorOverlap();
 	}
 }
 
-void ABuzIndoorVolume::OnBeginOverlap(UPrimitiveComponent*, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32, bool, const FHitResult&)
+void ABuzIndoorVolume::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
-	if (bAffectsPlayerHeat && OtherActor && Cast<UCapsuleComponent>(OtherComp))
+	// Release anyone still counted as inside so the indoor count never leaks.
+	for (const TWeakObjectPtr<UBuzVitalsComponent>& Vitals : Occupants)
 	{
-		if (UBuzVitalsComponent* Vitals = OtherActor->FindComponentByClass<UBuzVitalsComponent>())
+		if (UBuzVitalsComponent* V = Vitals.Get())
 		{
-			bool bAlreadyIn = false;
-			Occupants.Add(Vitals, &bAlreadyIn);
-			if (!bAlreadyIn)
-			{
-				Vitals->AddIndoorOverlap();
-			}
+			V->RemoveIndoorOverlap();
 		}
 	}
-}
-
-void ABuzIndoorVolume::OnEndOverlap(UPrimitiveComponent*, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32)
-{
-	if (bAffectsPlayerHeat && OtherActor && Cast<UCapsuleComponent>(OtherComp))
-	{
-		if (UBuzVitalsComponent* Vitals = OtherActor->FindComponentByClass<UBuzVitalsComponent>())
-		{
-			if (Occupants.Remove(Vitals) > 0)
-			{
-				Vitals->RemoveIndoorOverlap();
-			}
-		}
-	}
+	Occupants.Reset();
+	Super::EndPlay(EndPlayReason);
 }

@@ -146,20 +146,13 @@ protected:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Fire")
 	TArray<FBuzCookSlot> CookSlots;
 
-	UFUNCTION()
-	void OnHeatBeginOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp,
-		int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult);
-
-	UFUNCTION()
-	void OnHeatEndOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp,
-		int32 OtherBodyIndex);
-
 	virtual void BeginPlay() override;
 
 private:
 	EBuzFireAction DetermineAction(AActor* Interactor, UBuzItemDefinition** OutItem = nullptr) const;
 	void SetBurning(bool bNewBurning);
 	void TickCooking(float DeltaSeconds);
+	void UpdateWarmed();
 
 	bool bBurning = false;
 	TSet<TWeakObjectPtr<UBuzVitalsComponent>> Warmed;
