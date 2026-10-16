@@ -47,9 +47,9 @@ public:
 	/** One entry per clothing slot; an empty path means nothing worn. */
 	UPROPERTY() TArray<FSoftObjectPath> Worn;
 
-	UPROPERTY() float GameTimeHours = 8.f;
-	UPROPERTY() bool bIsNight = false;
-	UPROPERTY() float StormIntensity = 0.f;
+	UPROPERTY() float GameTimeHours = 7.f;
+	UPROPERTY() float StormClockSeconds = 0.f;
+	UPROPERTY() float NextStormStartSeconds = 900.f;
 
 	UPROPERTY() TArray<FBuzSavedActor> Actors;
 };

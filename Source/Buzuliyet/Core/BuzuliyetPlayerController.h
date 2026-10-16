@@ -41,13 +41,29 @@ public:
 	UFUNCTION(Exec)
 	void BuzClothing(float Protection01);
 
-	/** BuzNight 1 / BuzNight 0 */
+	/** BuzTime 13.5 : set the in-game clock (0-24). */
 	UFUNCTION(Exec)
-	void BuzNight(int32 bNight);
+	void BuzTime(float Hour);
 
-	/** BuzStorm 0.0 - 1.0 */
+	/** BuzTimeSpeed 10 : run the clock and the storm timer faster. */
+	UFUNCTION(Exec)
+	void BuzTimeSpeed(float Scale);
+
+	/** BuzStorm 0.0 - 1.0 holds the storm at that intensity; a negative value returns to the schedule. */
 	UFUNCTION(Exec)
 	void BuzStorm(float Intensity01);
+
+	/** BuzStormNow : start a storm immediately. */
+	UFUNCTION(Exec)
+	void BuzStormNow();
+
+	/** BuzStormEnd : end the current storm. */
+	UFUNCTION(Exec)
+	void BuzStormEnd();
+
+	/** BuzWeather : toggle the on-screen time and storm readout. */
+	UFUNCTION(Exec)
+	void BuzWeather();
 
 	/** BuzMeter Heat|Hunger|Thirst|Fatigue 0-100 */
 	UFUNCTION(Exec)

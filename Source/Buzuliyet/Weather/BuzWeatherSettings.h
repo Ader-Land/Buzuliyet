@@ -1,0 +1,150 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Engine/DataAsset.h"
+#include "Engine/DataTable.h"
+#include "BuzWeatherSettings.generated.h"
+
+/**
+ * One keyframe of the daily lighting table (DT_Weather). Rows are interpolated by Hour; the table wraps at 24.
+ * Storm blending is not stored here: it is applied on top by ABuzWeatherActor using UBuzWeatherSettings.
+ */
+USTRUCT(BlueprintType)
+struct FBuzWeatherRow : public FTableRowBase
+{
+	GENERATED_BODY()
+
+	/** In-game hour, 0-24. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float Hour = 12.f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float SunIntensity = 8.f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	FLinearColor SunColor = FLinearColor::White;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float MoonIntensity = 0.f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	FLinearColor MoonColor = FLinearColor(0.55f, 0.65f, 1.f);
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float SkyLightIntensity = 1.f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float FogDensity = 0.02f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	FLinearColor FogColor = FLinearColor(0.45f, 0.55f, 0.7f);
+
+	/** 0 = clear, 1 = overcast. Drives the cloud material parameter. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float CloudCoverage = 0.5f;
+};
+
+/**
+ * Tunable time and weather numbers. Defaults mirror the GDD "Sayisal baslangic degerleri" table.
+ * Edit DA_WeatherSettings, never hard-code these values elsewhere.
+ */
+UCLASS(BlueprintType)
+class BUZULIYET_API UBuzWeatherSettings : public UDataAsset
+{
+	GENERATED_BODY()
+
+public:
+	// ---- Clock (GDD: 20 minute cycle, about 13 minutes of day and 7 of night, game starts in the morning)
+	/** Real seconds for one full 24 hour cycle. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Clock", meta = (ClampMin = "10.0"))
+	float DayLengthSeconds = 1200.f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Clock", meta = (ClampMin = "0.0", ClampMax = "24.0"))
+	float StartHour = 7.f;
+
+	/** Night ends and day begins at this hour. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Clock", meta = (ClampMin = "0.0", ClampMax = "24.0"))
+	float DayStartHour = 6.f;
+
+	/** Day ends and night begins at this hour (GDD: about 13 of 20 minutes are day, so 21.6). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Clock", meta = (ClampMin = "0.0", ClampMax = "24.0"))
+	float DayEndHour = 21.6f;
+
+	/** Heading of the sun's light in degrees; 180 makes the sun rise in the east (+X) and set in the west. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Clock")
+	float SunYawDegrees = 180.f;
+
+	/** Daily lighting keyframes (row struct FBuzWeatherRow). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Clock")
+	TObjectPtr<UDataTable> WeatherTable;
+
+	// ---- Storm schedule (playtime seconds; the clock stops while sleeping)
+	/** GDD: the first storm arrives about 15 minutes into the game. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Storm", meta = (ClampMin = "0.0"))
+	float FirstStormSeconds = 900.f;
+
+	/** Seconds between the starts of two storms (GDD: about 12 minutes). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Storm", meta = (ClampMin = "1.0"))
+	float StormIntervalSeconds = 720.f;
+
+	/** GDD: a storm lasts 2 minutes, including the ramp up and the fade out. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Storm", meta = (ClampMin = "1.0"))
+	float StormDurationSeconds = 120.f;
+
+	/** GDD: wind and radio warn 30 seconds before the storm. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Storm", meta = (ClampMin = "0.0"))
+	float StormWarningSeconds = 30.f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Storm", meta = (ClampMin = "0.1"))
+	float StormRampUpSeconds = 20.f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Storm", meta = (ClampMin = "0.1"))
+	float StormRampDownSeconds = 15.f;
+
+	// ---- Storm effects (all scaled by the single storm intensity, 0-1)
+	/** Fully blown storm: visibility in centimeters (GDD: about 8 m). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Storm Effects", meta = (ClampMin = "100.0"))
+	float WhiteoutVisibilityCm = 800.f;
+
+	/** Walking speed factor outdoors at full storm (GDD: 30 percent slowdown). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Storm Effects", meta = (ClampMin = "0.1", ClampMax = "1.0"))
+	float StormWalkSpeedMultiplier = 0.7f;
+
+	/** Wind push as a fraction of max walking speed at full storm. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Storm Effects", meta = (ClampMin = "0.0", ClampMax = "1.0"))
+	float StormWindPushFraction = 0.15f;
+
+	/** Direction the wind blows toward (GDD: west to east; +X is east). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Storm Effects")
+	FVector WindDirection = FVector(1.f, 0.f, 0.f);
+
+	/** Radio volume reduction at full storm (GDD: about 60 percent). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Storm Effects", meta = (ClampMin = "0.0", ClampMax = "1.0"))
+	float StormRadioVolumeReduction = 0.6f;
+
+	/** Footstep volume reduction at full storm. Placeholder until the audio phase tunes it. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Storm Effects", meta = (ClampMin = "0.0", ClampMax = "1.0"))
+	float StormFootstepVolumeReduction = 0.7f;
+
+	/** Fires that are not in a closed room go out once the storm intensity reaches this value. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Storm Effects", meta = (ClampMin = "0.0", ClampMax = "1.0"))
+	float OpenFireExtinguishThreshold = 0.3f;
+
+	/** Sun and sky light are scaled down by this fraction at full storm. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Storm Effects", meta = (ClampMin = "0.0", ClampMax = "1.0"))
+	float StormLightReduction = 0.6f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Storm Effects")
+	FLinearColor StormFogColor = FLinearColor(0.72f, 0.76f, 0.82f);
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Storm Effects", meta = (ClampMin = "0.0", ClampMax = "1.0"))
+	float StormCloudCoverage = 1.f;
+
+	// ---- Snow
+	/** Snow particle spawn rate when calm and at full storm. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Snow", meta = (ClampMin = "0.0"))
+	float CalmSnowSpawnRate = 250.f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Snow", meta = (ClampMin = "0.0"))
+	float StormSnowSpawnRate = 2500.f;
+};

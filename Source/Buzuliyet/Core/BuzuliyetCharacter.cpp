@@ -8,6 +8,7 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "InputActionValue.h"
 #include "Camera/PlayerCameraManager.h"
+#include "Core/BuzuliyetGameState.h"
 #include "Interaction/BuzInteractionComponent.h"
 #include "Save/BuzSaveSubsystem.h"
 #include "TimerManager.h"
@@ -18,6 +19,7 @@
 #include "Survival/BuzSleepComponent.h"
 #include "Survival/BuzSurvivalSettings.h"
 #include "Survival/BuzVitalsComponent.h"
+#include "Weather/BuzWeatherSettings.h"
 
 ABuzuliyetCharacter::ABuzuliyetCharacter()
 {
@@ -70,7 +72,19 @@ void ABuzuliyetCharacter::Tick(float DeltaSeconds)
 	Super::Tick(DeltaSeconds);
 
 	const float BaseSpeed = SurvivalSettings ? SurvivalSettings->BaseWalkSpeed : 250.f;
-	GetCharacterMovement()->MaxWalkSpeed = BaseSpeed * Vitals->GetSpeedMultiplier();
+	float StormSpeed = 1.f;
+
+	// Walls shelter from the storm, so slowdown and wind push only apply outdoors.
+	const ABuzuliyetGameState* GameState = GetWorld()->GetGameState<ABuzuliyetGameState>();
+	if (GameState && GameState->WeatherSettings && !Vitals->IsIndoors() && GameState->StormIntensity > 0.f)
+	{
+		const UBuzWeatherSettings& Weather = *GameState->WeatherSettings;
+		const float Storm = GameState->StormIntensity;
+		StormSpeed = FMath::Lerp(1.f, Weather.StormWalkSpeedMultiplier, Storm);
+		// Input is a fraction of max speed, so the push scales with the storm like the slowdown does.
+		AddMovementInput(Weather.WindDirection.GetSafeNormal(), Weather.StormWindPushFraction * Storm);
+	}
+	GetCharacterMovement()->MaxWalkSpeed = BaseSpeed * Vitals->GetSpeedMultiplier() * StormSpeed;
 }
 
 void ABuzuliyetCharacter::PawnClientRestart()

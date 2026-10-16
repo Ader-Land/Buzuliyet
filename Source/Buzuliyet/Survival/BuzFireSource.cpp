@@ -1,6 +1,7 @@
 #include "Survival/BuzFireSource.h"
 
 #include "Components/CapsuleComponent.h"
+#include "Core/BuzuliyetGameState.h"
 #include "Components/PointLightComponent.h"
 #include "Components/SphereComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -12,6 +13,7 @@
 #include "Survival/BuzItemDefinition.h"
 #include "Survival/BuzVitalsComponent.h"
 #include "UI/BuzText.h"
+#include "Weather/BuzWeatherSettings.h"
 #include "UObject/ConstructorHelpers.h"
 
 ABuzFireSource::ABuzFireSource()
@@ -65,6 +67,16 @@ void ABuzFireSource::EndPlay(const EEndPlayReason::Type EndPlayReason)
 
 bool ABuzFireSource::IsSheltered() const
 {
+	// Only a closed room protects a flame from a storm; an alcove still stops the ordinary wind.
+	if (ShelterRule != EBuzFireShelterRule::RequiresIndoors)
+	{
+		const ABuzuliyetGameState* GameState = GetWorld() ? GetWorld()->GetGameState<ABuzuliyetGameState>() : nullptr;
+		if (GameState && GameState->WeatherSettings && GameState->StormIntensity >= GameState->WeatherSettings->OpenFireExtinguishThreshold
+			&& !ABuzIndoorVolume::IsPointSheltered(GetWorld(), GetActorLocation(), true))
+		{
+			return false;
+		}
+	}
 	return ABuzIndoorVolume::IsPointSheltered(GetWorld(), GetActorLocation(), ShelterRule == EBuzFireShelterRule::RequiresIndoors);
 }
 

@@ -94,8 +94,8 @@ bool UBuzSaveSubsystem::SaveGame()
 	if (const ABuzuliyetGameState* GameState = World->GetGameState<ABuzuliyetGameState>())
 	{
 		Data->GameTimeHours = GameState->GameTimeHours;
-		Data->bIsNight = GameState->bIsNight;
-		Data->StormIntensity = GameState->StormIntensity;
+		Data->StormClockSeconds = GameState->StormClockSeconds;
+		Data->NextStormStartSeconds = GameState->NextStormStartSeconds;
 	}
 
 	for (TActorIterator<AActor> It(World); It; ++It)
@@ -208,8 +208,8 @@ bool UBuzSaveSubsystem::LoadGame()
 	if (ABuzuliyetGameState* GameState = World->GetGameState<ABuzuliyetGameState>())
 	{
 		GameState->GameTimeHours = Data->GameTimeHours;
-		GameState->bIsNight = Data->bIsNight;
-		GameState->StormIntensity = Data->StormIntensity;
+		GameState->StormClockSeconds = Data->StormClockSeconds;
+		GameState->NextStormStartSeconds = Data->NextStormStartSeconds;
 	}
 
 	// 4. Player.

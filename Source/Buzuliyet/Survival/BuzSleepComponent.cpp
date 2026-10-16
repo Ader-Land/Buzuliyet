@@ -36,6 +36,10 @@ bool UBuzSleepComponent::TrySleep()
 	}
 
 	bSleeping = true;
+	if (ABuzuliyetGameState* GameState = GetWorld()->GetGameState<ABuzuliyetGameState>())
+	{
+		GameState->SetWeatherPaused(true);
+	}
 	if (UBuzVitalsComponent* Vitals = Pawn->FindComponentByClass<UBuzVitalsComponent>())
 	{
 		Vitals->bSimulationPaused = true;
@@ -83,6 +87,7 @@ void UBuzSleepComponent::FinishSleep()
 	if (ABuzuliyetGameState* GameState = GetWorld()->GetGameState<ABuzuliyetGameState>())
 	{
 		GameState->AdvanceGameTime(Settings->SleepGameHours);
+		GameState->SetWeatherPaused(false);
 	}
 
 	if (APlayerController* PC = Cast<APlayerController>(Pawn->GetController()))

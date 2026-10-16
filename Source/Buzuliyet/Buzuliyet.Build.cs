@@ -17,7 +17,8 @@ public class Buzuliyet : ModuleRules
 			"EnhancedInput",
 			"UMG",
 			"Slate",
-			"SlateCore"
+			"SlateCore",
+			"Niagara"
 		});
 	}
 }

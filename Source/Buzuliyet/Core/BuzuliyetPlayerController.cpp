@@ -2,6 +2,8 @@
 
 #include "Core/BuzuliyetGameState.h"
 #include "Engine/World.h"
+#include "EngineUtils.h"
+#include "Weather/BuzWeatherActor.h"
 #include "Save/BuzSaveSubsystem.h"
 #include "Blueprint/UserWidget.h"
 #include "Survival/BuzVitalsComponent.h"
@@ -94,11 +96,19 @@ void ABuzuliyetPlayerController::BuzClothing(float Protection01)
 	}
 }
 
-void ABuzuliyetPlayerController::BuzNight(int32 bNight)
+void ABuzuliyetPlayerController::BuzTime(float Hour)
 {
 	if (ABuzuliyetGameState* GameState = GetWorld()->GetGameState<ABuzuliyetGameState>())
 	{
-		GameState->bIsNight = bNight != 0;
+		GameState->SetGameTime(Hour);
+	}
+}
+
+void ABuzuliyetPlayerController::BuzTimeSpeed(float Scale)
+{
+	if (ABuzuliyetGameState* GameState = GetWorld()->GetGameState<ABuzuliyetGameState>())
+	{
+		GameState->SetTimeScale(Scale);
 	}
 }
 
@@ -106,7 +116,31 @@ void ABuzuliyetPlayerController::BuzStorm(float Intensity01)
 {
 	if (ABuzuliyetGameState* GameState = GetWorld()->GetGameState<ABuzuliyetGameState>())
 	{
-		GameState->StormIntensity = FMath::Clamp(Intensity01, 0.f, 1.f);
+		GameState->SetStormOverride(Intensity01);
+	}
+}
+
+void ABuzuliyetPlayerController::BuzStormNow()
+{
+	if (ABuzuliyetGameState* GameState = GetWorld()->GetGameState<ABuzuliyetGameState>())
+	{
+		GameState->ForceStormStart();
+	}
+}
+
+void ABuzuliyetPlayerController::BuzStormEnd()
+{
+	if (ABuzuliyetGameState* GameState = GetWorld()->GetGameState<ABuzuliyetGameState>())
+	{
+		GameState->ForceStormEnd();
+	}
+}
+
+void ABuzuliyetPlayerController::BuzWeather()
+{
+	for (TActorIterator<ABuzWeatherActor> It(GetWorld()); It; ++It)
+	{
+		It->ToggleDebug();
 	}
 }
 
