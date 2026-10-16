@@ -20,6 +20,14 @@
 - [ ] Teknik kalite çıtası belgesi: poly bütçesi, doku çözünürlüğü, ışık yaklaşımı (CLAUDE.md'ye özetlenir)
 - [ ] Öğretimin ekran yazısı olmadan çalıştığının doğrulanması (iç ses, çevre, doğal engel)
 
+## Faz 3'ten devredilenler
+
+- [ ] Kaya ve ağaç kiti (kar kaplı), kasaba çevresi için
+- [ ] Terk edilmiş araçlar ve sığınak noktaları (Araz'ın evi çevresinden başlayarak)
+- [ ] Türkçe tabela seti (metinler `ST_UI` ya da ayrı String Table'da, anahtar adları İngilizce)
+- [ ] İnce (15 cm) iç duvar parçası; kapı kanadı (`SM_Kit_Door_90`) yerleştirme ve açılma mantığı
+- [ ] Gündüz/gece/donmuş kasaba görünümünün kullanıcı gözüyle onayı
+
 ## Çıkış kriterleri
 
 - Yeni bir oyuncu hiçbir ekran yazısı olmadan ilk 10 dakikayı tamamlayıp aile evi kapısına ulaşabiliyor.

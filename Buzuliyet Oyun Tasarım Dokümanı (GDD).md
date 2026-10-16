@@ -75,6 +75,8 @@ Kasaba kompakttır (yaklaşık 400-600 metre): merkezde bir meydan vardır; mark
 | Tamirhane/sanayi | Güneydoğu, çıkışa yakın | yaklaşık 4-5 dk | Atölye sobası |
 | Kasaba çıkışı | Güney uç | yaklaşık 6 dk | Yok |
 
+**Blokout ölçümü (2026-10-16, `L_Town`).** 250 cm/sn yürüme hızıyla ve gerçek sokak güzergahlarıyla (kapıdan kapıya) ölçülen yürüme süreleri: meydan 1,4 dk (216 m), market kapısı 1,8 dk, hastane kapısı 2,2 dk, aile evi 3,1 dk (470 m), tamirhane 4,6 dk (685 m), çıkış (buz duvarı önü) 6,6 dk (995 m). Tablodaki aralıklarla uyumludur; çıkış süresi 6 yerine 6-7 dk olarak okunur. Kasaba yaklaşık 600 x 600 m'lik bir havzadır (+X doğu, +Y güney): Araz'ın evi x=-225 m, meydan 0, market kuzeyde (y=-62 m), hastane güneyde (y=+126 m), aile evi x=+266 m, tamirhane (+309, +170) m, çıkış yolu (+250, +480) m ve ötesi.
+
 Bu süreler ve konumlar taslaktır; prototipte ısı ölçerinin 5-8 dakikalık güvenli aralığına göre ayarlanacaktır. Tamirhane ve çıkış yolu başta buz yığınıyla kapalıdır; orta noktadan sonra babanın kazmasıyla açılır.
 
 ## Karakterler
