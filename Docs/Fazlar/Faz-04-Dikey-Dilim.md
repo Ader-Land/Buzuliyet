@@ -24,7 +24,7 @@
 
 - [ ] Kaya ve ağaç kiti (kar kaplı), kasaba çevresi için
 - [ ] Terk edilmiş araçlar ve sığınak noktaları (Araz'ın evi çevresinden başlayarak)
-- [ ] Türkçe tabela seti (metinler `ST_UI` ya da ayrı String Table'da, anahtar adları İngilizce)
+- [x] Türkçe tabela seti (ilk dilim): `ABuzSign` + `ST_UI` `Sign_*` anahtarları (BAKKAL, SAĞLIK OCAĞI, TAMİRHANE, ÇAY OCAĞI). Motor yazı yazısı bileşeni Ğ/İ harflerini çizmediği için yazılar Blender'da Arial Bold ile şeffaf PNG'ye basılıyor (`Source_Art/Environment/Signs/render_signs.py`, `signs.json` ST_UI'dan dışa aktarılır); PIE'de okunuyor ve ters değil. Sokak/durak/tehlike tabelaları ve bina cephe detayları sonra.
 - [x] Kapı kanadı yerleştirme ve açılma mantığı: `ABuzDoor` (menteşe, E ile açılır, açana göre ters yöne döner, `bLocked` ile kilit, kayıtlı), `place_doors.py` ile 129 kanat (tekli/çift) bina kapılarına asıldı; etiketler `ST_UI` (DoorOpen, DoorClose, DoorLocked). Kapalı kapı oyuncuyu durduruyor, açıkken geçiliyor (PIE'de doğrulandı). Donmuş/anahtarlı kapı bulmacaları bölge fazlarında `SetLocked` ile sürülecek.
 - [ ] İnce (15 cm) iç duvar parçası (kapı gövdeleri için gerekmedi, iç bölmeler şimdilik 15 cm kutu)
 - [ ] Gündüz/gece/donmuş kasaba görünümünün kullanıcı gözüyle onayı
