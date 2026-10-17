@@ -1,0 +1,116 @@
+{
+ "SM_B_Cottage_01": {
+  "W": 9.0,
+  "D": 6.0,
+  "door_u": 3.15,
+  "front": "-Y"
+ },
+ "SM_B_Cottage_02": {
+  "W": 8.0,
+  "D": 5.5,
+  "door_u": 4.96,
+  "front": "-Y"
+ },
+ "SM_B_Cottage_03": {
+  "W": 10.0,
+  "D": 6.0,
+  "door_u": 3.5,
+  "front": "-Y"
+ },
+ "SM_B_Cottage_04": {
+  "W": 7.5,
+  "D": 5.5,
+  "door_u": 3.75,
+  "front": "-Y"
+ },
+ "SM_B_Cottage_05": {
+  "W": 9.5,
+  "D": 6.5,
+  "door_u": 3.3249999999999997,
+  "front": "-Y"
+ },
+ "SM_B_House2F_01": {
+  "W": 8.0,
+  "D": 7.0,
+  "door_u": 2.4,
+  "front": "-Y",
+  "floors": 2
+ },
+ "SM_B_House2F_02": {
+  "W": 9.0,
+  "D": 7.0,
+  "door_u": 2.6999999999999997,
+  "front": "-Y",
+  "floors": 2
+ },
+ "SM_B_House2F_03": {
+  "W": 7.5,
+  "D": 6.5,
+  "door_u": 2.25,
+  "front": "-Y",
+  "floors": 2
+ },
+ "SM_B_Apartment_01": {
+  "W": 14.0,
+  "D": 10.0,
+  "door_u": 7.0,
+  "front": "-Y",
+  "floors": 3
+ },
+ "SM_B_Apartment_02": {
+  "W": 16.0,
+  "D": 10.0,
+  "door_u": 8.0,
+  "front": "-Y",
+  "floors": 4
+ },
+ "SM_B_Shop_01": {
+  "W": 12.0,
+  "D": 9.0,
+  "door_u": 4.6,
+  "front": "-Y",
+  "floors": 1
+ },
+ "SM_B_Hospital_01": {
+  "W": 20.0,
+  "D": 12.0,
+  "door_u": 10.0,
+  "front": "-Y",
+  "floors": 2
+ },
+ "SM_B_Workshop_01": {
+  "W": 18.0,
+  "D": 12.0,
+  "door_u": 4.0,
+  "front": "-Y",
+  "floors": 1
+ },
+ "SM_B_TeaHouse_01": {
+  "W": 7.5,
+  "D": 6.0,
+  "door_u": 2.25,
+  "front": "-Y",
+  "floors": 1
+ },
+ "SM_B_Shed_01": {
+  "W": 6.0,
+  "D": 4.5,
+  "door_u": 2.0999999999999996,
+  "front": "-Y",
+  "floors": 1
+ },
+ "SM_B_Shed_02": {
+  "W": 5.0,
+  "D": 4.0,
+  "door_u": 1.75,
+  "front": "-Y",
+  "floors": 1
+ },
+ "SM_B_Mosque_01": {
+  "W": 13.0,
+  "D": 13.0,
+  "door_u": 6.5,
+  "front": "-Y",
+  "floors": 1
+ }
+}

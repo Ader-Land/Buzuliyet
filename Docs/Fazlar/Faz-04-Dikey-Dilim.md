@@ -41,3 +41,16 @@
 ## Notlar
 
 -
+
+## Harita çalışması: durum notu (2026-10-17, oturum arası)
+
+Kullanıcı "AAA kalitesinde harita" istedi; kasaba `L_Town` baştan kuruldu. **Commit atılmadı** (kullanıcı isterse). Yapılanlar:
+- Dokular: `Source_Art/Textures/gen_textures.py` (Blender'da numpy ile üretilen taş, sıva, ahşap, metal/kiremit çatı, kar, kaya, zemin, yol, beton PBR setleri) -> `/Game/Buzuliyet/Environment/Textures/`. `M_Surface` (dokulu ana malzeme, kar/buz MPC'ye bağlı) ve `MI_S_*` örnekleri.
+- Binalar: `Source_Art/Environment/Buildings/` (building_lib.py + build_buildings.py + archetypes_more.py): 17 bina (5 kulübe, 3 iki katlı, 2 apartman, dükkan, hastane, tamirhane, çay ocağı, 2 kulübe/ahır, cami) iç mekanlı ve ince duvarlı, `meta.json` ile kapı konumu.
+- Kasaba planı: `Source_Art/Environment/Town/layout.py` -> `layout.json` (eğri sokaklar, meydan, dere, 138 bina), `build_terrain3.py` (Blender: havza + dağlar + uzak dağlar + dere buzu; son sürüm), `place_town.py`, `place_nature.py` (editörde çalışır). `L_Town` yerleştirilmiş: bina, arazi, uzak dağ, ladin/çınar/kaya (HISM, `ABuzInstanceActor`), hava aktörleri.
+- Hava tablosu (DT_Weather) parlaklaştırıldı.
+- Props (2026-10-17): 18 FBX Unreal'a alındı (`/Game/Buzuliyet/Environment/Props/`), `place_props.py` ile yerleştirildi: direk/lamba, meydanda çeşme-anıt-bank-otobüs durağı, terk edilmiş araçlar (çıkış yolunda araç sıkışıklığı), yard çit/odun/varil, su kulesi.
+- Araz'ın evi: `place_araz_house.py` ile yeni bina içinde soba (kayıt noktası), yatak, kar pervazı, dolap eşyaları ve iki dolgu ışığı; oyuncu yatak odası kapısında doğuyor. Cam yarı saydam.
+- `L_Town` artık varsayılan harita (`DefaultEngine.ini`). `_Test` haritaları temizlendi.
+- Yürüme testi (PIE, `walk_test_town.py`): süreler GDD'de güncellendi. Arabalar yol kenarında; dere donmuş ve yürünebilir (köprü yok).
+- Kalan: kapı kanatları ve açılma mantığı, tabela seti, bina içi eşya (ev, market, hastane, tamirhane, aile evi), Ev B (eski prototip) yerine aile evinde soba/gaz ocağı yerleşimi, hava/ışık/gece görünümünün kullanıcı gözüyle onayı, süre-GDD uyumu kararı, performans profili (14.500 ağaç + Nanite), eski `L_SurvivalProto` (prototip haritası) saklanıyor.

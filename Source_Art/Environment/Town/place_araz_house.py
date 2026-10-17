@@ -1,0 +1,53 @@
+"""Furnishes Araz's house on L_Town with the Phase 1 survival actors (stove, bed, snow sill, wardrobe items)."""
+import unreal, math, json, os
+
+HERE = r"C:\Users\Windows\Documents\Unreal Projects\Buzuliyet\Source_Art\Environment\Town"
+L = json.load(open(os.path.join(HERE, 'layout_final.json')))
+B = next(b for b in L['buildings'] if b['tag'] == 'ArazHouse')
+les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
+eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+les.load_level('/Game/Buzuliyet/Maps/L_Town')
+FOLDER = 'Town/ArazHouse'
+for a in list(eas.get_all_level_actors()):
+    if a.get_folder_path() == FOLDER and a.get_class().get_name() != 'StaticMeshActor' and 'Indoor' not in a.get_actor_label() and a.get_actor_label() != 'PlayerStart':
+        eas.destroy_actor(a)
+
+ang = math.radians(B['yaw'])
+ca, sa = math.cos(ang), math.sin(ang)
+V = unreal.Vector
+ITEMS = '/Game/Buzuliyet/Survival/Items/'
+I = lambda n: unreal.load_asset(ITEMS + n)
+wood, lighter = I('DA_Item_Wood'), I('DA_Item_Lighter')
+
+
+def world(lx, ly, lz=0.0):
+    return V((B['x'] + lx * ca - ly * sa) * 100, (B['y'] + lx * sa + ly * ca) * 100, (B['z'] + lz) * 100)
+
+
+def spawn(cls_path, label, lx, ly, lz, yaw_off=0.0, **props):
+    a = eas.spawn_actor_from_class(unreal.load_class(None, cls_path), world(lx, ly, lz), unreal.Rotator(roll=0, pitch=0, yaw=B['yaw'] + yaw_off))
+    a.set_actor_label(label)
+    a.set_folder_path(FOLDER)
+    for k, v in props.items():
+        a.set_editor_property(k, v)
+    return a
+
+
+# main room is lx -1.6..4.2, bedroom lx -4.2..-1.8; the back wall is ly = -3, the door side ly = +3
+spawn('/Script/Buzuliyet.BuzFireSource', 'ArazHouse_Stove', 3.4, -2.3, 0.45, accepted_fuel=[wood], lighter_item=lighter, is_save_point=True)
+spawn('/Script/Buzuliyet.BuzBed', 'ArazHouse_Bed', -3.2, -1.7, 0.2, 90.0)
+spawn('/Script/Buzuliyet.BuzSnowSource', 'ArazHouse_SnowSill', 4.1, 0.6, 1.0,
+      empty_container=I('DA_Item_CupEmpty'), filled_container=I('DA_Item_CupSnow'))
+for k, (nm, itm) in enumerate([('Coat', 'DA_Item_Coat'), ('Pants', 'DA_Item_Pants'), ('Gloves', 'DA_Item_Gloves'), ('HatBoots', 'DA_Item_HatBoots')]):
+    spawn('/Script/Buzuliyet.BuzPickupActor', 'ArazHouse_Pickup_' + nm, -3.9, 0.2 + k * 0.5 - 1.0, 0.3, item=I(itm), count=1)
+for nm, itm, cnt, lx, ly in (('Lighter', 'DA_Item_Lighter', 1, 0.2, -2.5), ('Wood', 'DA_Item_Wood', 6, 1.4, -2.6),
+                             ('Cans', 'DA_Item_CannedFood', 3, 0.6, -2.6), ('Cup', 'DA_Item_CupEmpty', 1, 2.2, -2.6)):
+    spawn('/Script/Buzuliyet.BuzPickupActor', 'ArazHouse_Pickup_' + nm, lx, ly, 0.3, item=I(itm), count=cnt)
+
+# the player starts in the bedroom doorway
+for a in eas.get_all_level_actors():
+    if isinstance(a, unreal.PlayerStart):
+        a.set_actor_location(world(-1.0, -0.6, 1.0), False, False)
+        a.set_actor_rotation(unreal.Rotator(roll=0, pitch=0, yaw=B['yaw'] + 90), False)
+les.save_current_level()
+print('araz house furnished')
