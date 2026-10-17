@@ -25,7 +25,8 @@
 - [ ] Kaya ve ağaç kiti (kar kaplı), kasaba çevresi için
 - [ ] Terk edilmiş araçlar ve sığınak noktaları (Araz'ın evi çevresinden başlayarak)
 - [ ] Türkçe tabela seti (metinler `ST_UI` ya da ayrı String Table'da, anahtar adları İngilizce)
-- [ ] İnce (15 cm) iç duvar parçası; kapı kanadı (`SM_Kit_Door_90`) yerleştirme ve açılma mantığı
+- [x] Kapı kanadı yerleştirme ve açılma mantığı: `ABuzDoor` (menteşe, E ile açılır, açana göre ters yöne döner, `bLocked` ile kilit, kayıtlı), `place_doors.py` ile 129 kanat (tekli/çift) bina kapılarına asıldı; etiketler `ST_UI` (DoorOpen, DoorClose, DoorLocked). Kapalı kapı oyuncuyu durduruyor, açıkken geçiliyor (PIE'de doğrulandı). Donmuş/anahtarlı kapı bulmacaları bölge fazlarında `SetLocked` ile sürülecek.
+- [ ] İnce (15 cm) iç duvar parçası (kapı gövdeleri için gerekmedi, iç bölmeler şimdilik 15 cm kutu)
 - [ ] Gündüz/gece/donmuş kasaba görünümünün kullanıcı gözüyle onayı
 
 ## Çıkış kriterleri
