@@ -3,52 +3,72 @@
   "W": 9.0,
   "D": 6.0,
   "door_u": 3.15,
-  "front": "-Y"
+  "front": "-Y",
+  "part_x": 1.6199999999999999
  },
  "SM_B_Cottage_02": {
   "W": 8.0,
   "D": 5.5,
   "door_u": 4.96,
-  "front": "-Y"
+  "front": "-Y",
+  "part_x": -1.44
  },
  "SM_B_Cottage_03": {
   "W": 10.0,
   "D": 6.0,
   "door_u": 3.5,
-  "front": "-Y"
+  "front": "-Y",
+  "part_x": 1.7999999999999998
  },
  "SM_B_Cottage_04": {
   "W": 7.5,
   "D": 5.5,
   "door_u": 3.75,
-  "front": "-Y"
+  "front": "-Y",
+  "part_x": -2.6
  },
  "SM_B_Cottage_05": {
   "W": 9.5,
   "D": 6.5,
   "door_u": 3.3249999999999997,
-  "front": "-Y"
+  "front": "-Y",
+  "part_x": 1.71
  },
  "SM_B_House2F_01": {
   "W": 8.0,
   "D": 7.0,
   "door_u": 2.4,
   "front": "-Y",
-  "floors": 2
+  "floors": 2,
+  "part_x": 1.0,
+  "stair_x0": 2.35,
+  "stair_x1": 3.5500000000000003,
+  "stair_y0": -3.0,
+  "stair_y1": 0.7800000000000002
  },
  "SM_B_House2F_02": {
   "W": 9.0,
   "D": 7.0,
   "door_u": 2.6999999999999997,
   "front": "-Y",
-  "floors": 2
+  "floors": 2,
+  "part_x": 0.7999999999999998,
+  "stair_x0": 2.85,
+  "stair_x1": 4.05,
+  "stair_y0": -3.0,
+  "stair_y1": 0.7800000000000002
  },
  "SM_B_House2F_03": {
   "W": 7.5,
   "D": 6.5,
   "door_u": 2.25,
   "front": "-Y",
-  "floors": 2
+  "floors": 2,
+  "part_x": 1.1,
+  "stair_x0": 2.1,
+  "stair_x1": 3.3000000000000003,
+  "stair_y0": -2.75,
+  "stair_y1": 1.0300000000000002
  },
  "SM_B_Apartment_01": {
   "W": 14.0,

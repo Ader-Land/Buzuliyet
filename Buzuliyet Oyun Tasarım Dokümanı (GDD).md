@@ -68,14 +68,14 @@ Kasaba kompakttır (yaklaşık 400-600 metre): merkezde bir meydan vardır; mark
 | Yer | Konum | Yürüme süresi (Araz'ın evinden) | Sığınak ve ısı |
 | --- | --- | --- | --- |
 | Araz'ın evi | Batı kenar | 0 dk | Soba, yatak, ilk kayıt noktası |
-| Meydan | Merkez | yaklaşık 1,5 dk | Ara sığınak noktası |
-| Market/bakkal | Meydanın kuzeyi | yaklaşık 2 dk | Sabit ateş noktası yok; gaz ocakla geçici sığınma |
-| Hastane/sağlık ocağı | Meydanın güneyi | yaklaşık 2,5 dk | Jeneratör çalışınca ısınma, yataklar |
-| Aile evi | Doğu kenar | yaklaşık 3-4 dk | Soba, yatak; orta noktadan sonra yeni üs |
-| Tamirhane/sanayi | Güneydoğu, çıkışa yakın | yaklaşık 4-5 dk | Atölye sobası |
-| Kasaba çıkışı | Güney uç | yaklaşık 6 dk | Yok |
+| Meydan | Merkez | yaklaşık 1,4 dk | Ara sığınak noktası |
+| Market/bakkal | Meydanın kuzeyi | yaklaşık 1,4 dk | Sabit ateş noktası yok; gaz ocakla geçici sığınma |
+| Hastane/sağlık ocağı | Meydanın güneyi | yaklaşık 1,5 dk | Jeneratör çalışınca ısınma, yataklar |
+| Aile evi | Doğu kenar | yaklaşık 3,1 dk | Soba, yatak; orta noktadan sonra yeni üs |
+| Tamirhane/sanayi | Güneydoğu, çıkışa yakın | yaklaşık 3,6 dk | Atölye sobası |
+| Kasaba çıkışı | Güney uç | yaklaşık 4,4 dk | Yok |
 
-**Kasaba ölçümü (2026-10-17, `L_Town` gerçek sokak planı).** 250 cm/sn yürüme hızıyla sokak güzergahından (kapıdan kapıya) ölçülen süreler: meydan 1,4 dk, market 1,4 dk, hastane 1,5 dk, çay ocağı 1,7 dk, aile evi 3,1 dk (461 m), tamirhane 3,6 dk (533 m), çıkış yolu sonu 4,4 dk (660 m). Aile evi ve tamirhane tablodaki aralığa yakın, meydan çevresindeki bölgeler (market, hastane) ve çıkış tablodan kısa. Karar bekleyen nokta: süreleri tabloya yaklaştırmak için Araz'ın evi daha batıya mı alınsın ya da yürüme hızı mı düşürülsün (Faz 4'te kullanıcıyla netleştirilecek). Kasaba yaklaşık 500 x 650 m'lik bir vadidir (+X doğu, +Y güney): Araz'ın evi x=-214 m, meydan 0, market kuzeyde, hastane güneyde, aile evi x=+256 m, tamirhane (+299, +178) m, çıkış yolu (+250, +480) m ve ötesi; dere (donmuş) batıdan kasabanın ortasından geçer.
+**Kasaba ölçümü (2026-10-17, `L_Town` gerçek sokak planı).** 250 cm/sn yürüme hızıyla sokak güzergahından (kapıdan kapıya) ölçülen süreler: meydan 1,4 dk, market 1,4 dk, hastane 1,5 dk, çay ocağı 1,7 dk, aile evi 3,1 dk (461 m), tamirhane 3,6 dk (533 m), çıkış yolu sonu 4,4 dk (660 m). Karar (2026-10-17): ölçülen süreler kabul edildi; tablo bu değerlere göre güncellendi, harita ve yürüme hızı değişmez. Ara sığınak noktaları olarak meydandaki durağa ek yol boyunca 4 otobüs durağı (odun yığını ve varille) vardır; ısınma ve ateş işlevleri Faz 4'te eklenir. Kasaba yaklaşık 500 x 650 m'lik bir vadidir (+X doğu, +Y güney): Araz'ın evi x=-214 m, meydan 0, market kuzeyde, hastane güneyde, aile evi x=+256 m, tamirhane (+299, +178) m, çıkış yolu (+250, +480) m ve ötesi; dere (donmuş) batıdan kasabanın ortasından geçer.
 
 Bu süreler ve konumlar taslaktır; prototipte ısı ölçerinin 5-8 dakikalık güvenli aralığına göre ayarlanacaktır. Tamirhane ve çıkış yolu başta buz yığınıyla kapalıdır; orta noktadan sonra babanın kazmasıyla açılır.
 

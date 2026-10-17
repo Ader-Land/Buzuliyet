@@ -12,6 +12,7 @@ STRINGS = {
     'Sign_Clinic': 'SA\u011eLIK OCA\u011eI',
     'Sign_Workshop': 'TAM\u0130RHANE',
     'Sign_TeaHouse': '\u00c7AY OCA\u011eI',
+    'Sign_BusStop': 'DURAK',
 }
 st = unreal.load_asset('/Game/Buzuliyet/UI/ST_UI')
 for k, v in STRINGS.items():
@@ -38,11 +39,12 @@ for a in list(eas.get_all_level_actors()):
         eas.destroy_actor(a)
 cls = unreal.load_class(None, '/Script/Buzuliyet.BuzSign')
 mat = unreal.load_asset('/Game/Buzuliyet/Environment/M_SignText')
+BOARD_MAT = unreal.load_asset('/Game/Buzuliyet/Environment/Materials/MI_S_PlasterCream')
 
 # tag -> (key, u centre m, z centre m, lettering width cm, board (w, h) cm or None, outward offset m)
 SPEC = {
-    'Market': ('Sign_Grocery', 6.0, 3.55, 260.0, None, 0.14),
-    'Hospital': ('Sign_Clinic', 10.0, 3.75, 240.0, None, 0.14),
+    'Market': ('Sign_Grocery', 6.0, 3.45, 340.0, (390.0, 62.0), 0.16),
+    'Hospital': ('Sign_Clinic', 10.0, 3.65, 400.0, (450.0, 66.0), 0.16),
     'Workshop': ('Sign_Workshop', 9.0, 4.15, 520.0, (600.0, 90.0), 0.06),
     'TeaHouse': ('Sign_TeaHouse', 3.75, 2.35, 260.0, (300.0, 54.0), 0.06),
 }
@@ -64,6 +66,10 @@ for b in L['buildings']:
     if board:
         s.set_editor_property('draw_board', True)
         s.set_editor_property('board_size', unreal.Vector2D(board[0], board[1]))
+        # Pale board: the lettering is near black and vanishes on the dark default cube material.
+        for c in s.get_components_by_class(unreal.StaticMeshComponent):
+            if c.get_name() == 'Board':
+                c.set_material(0, BOARD_MAT)
     s.set_actor_label('Sign_' + b['tag'])
     s.set_folder_path('Town/Signs')
     n += 1

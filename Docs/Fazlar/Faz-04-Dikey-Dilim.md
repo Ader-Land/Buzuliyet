@@ -22,12 +22,17 @@
 
 ## Faz 3'ten devredilenler
 
-- [ ] Kaya ve ağaç kiti (kar kaplı), kasaba çevresi için
-- [ ] Terk edilmiş araçlar ve sığınak noktaları (Araz'ın evi çevresinden başlayarak)
+- [x] Kaya ve ağaç kiti (kar kaplı), kasaba çevresi için (orman, kayalar, çıplak meydan ağaçları; `Source_Art/Environment/Nature`)
+- [x] Terk edilmiş araçlar ve sığınak noktaları: araçlar sokaklara dağıtıldı; yol boyunca 4 otobüs durağı (odun yığını, varil, DURAK tabelası) + meydandaki durak `place_shelters.py` ile yerleştirildi. Yalnızca görsel; ısınma/ateş işlevi Faz 4'te
 - [x] Türkçe tabela seti (ilk dilim): `ABuzSign` + `ST_UI` `Sign_*` anahtarları (BAKKAL, SAĞLIK OCAĞI, TAMİRHANE, ÇAY OCAĞI). Motor yazı yazısı bileşeni Ğ/İ harflerini çizmediği için yazılar Blender'da Arial Bold ile şeffaf PNG'ye basılıyor (`Source_Art/Environment/Signs/render_signs.py`, `signs.json` ST_UI'dan dışa aktarılır); PIE'de okunuyor ve ters değil. Sokak/durak/tehlike tabelaları ve bina cephe detayları sonra.
 - [x] Kapı kanadı yerleştirme ve açılma mantığı: `ABuzDoor` (menteşe, E ile açılır, açana göre ters yöne döner, `bLocked` ile kilit, kayıtlı), `place_doors.py` ile 129 kanat (tekli/çift) bina kapılarına asıldı; etiketler `ST_UI` (DoorOpen, DoorClose, DoorLocked). Kapalı kapı oyuncuyu durduruyor, açıkken geçiliyor (PIE'de doğrulandı). Donmuş/anahtarlı kapı bulmacaları bölge fazlarında `SetLocked` ile sürülecek.
 - [ ] İnce (15 cm) iç duvar parçası (kapı gövdeleri için gerekmedi, iç bölmeler şimdilik 15 cm kutu)
+- [x] Bina içi eşyalar: 17 bina tipinin tamamı `furnish_interiors.py` ile döşendi (`Source_Art/Environment/Interiors`, 34 parça `SM_I_*`; ev, market, sağlık ocağı, tamirhane, çay ocağı, cami halıları, baraka, apartman katları). Araz'ın evinde işlevsel nesneler tezgâh ve sandığın üstüne taşındı. Parçalar kar tepkisi kapalı `MI_I_*` malzemeleriyle gelir; atölyenin beton zemini kar aldığı için üstüne `FloorSlab` serilir
+- [x] Aile evi penceresinde gaz lambası (`place_family_lamp.py`): sıcak, hafif titreyen ışık (ışık fonksiyonu malzemesi `M_LF_Flicker`). Kapı ve içerik Faz 4'te
+- [x] Arazi çarpışması düzeltildi: `SM_Terrain_Town` Nanite açıkken çarpışma kaba yedek ağdan geliyor ve görünen araziden ±0,5 m sapıyordu (binaların yarısında zemin arazinin altında kalıyordu). Nanite kapatıldı; çarpışma yükseklik dosyasıyla birebir. Sağlık ocağı +0,38 m, tamirhane +0,15 m yükseltildi (yol ucu ve eğim)
+- [x] Yürüme süreleri kararı: ölçülen süreler kabul edildi, GDD tablosu güncellendi
 - [ ] Gündüz/gece/donmuş kasaba görünümünün kullanıcı gözüyle onayı
+- [ ] Hedef donanımda iç mekân aydınlatma ve performans ölçümü (geliştirme makinesinde iç mekânlar öğlen bile karanlık: düşük ölçeklenebilirlik + yazılım Lumen; karar: hedef PC'de ölç)
 
 ## Çıkış kriterleri
 

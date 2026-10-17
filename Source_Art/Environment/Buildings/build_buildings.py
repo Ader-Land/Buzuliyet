@@ -53,6 +53,7 @@ def cottage(name, W=9.0, D=6.0, seed=1, roof='Roof', ang=30.0, stove=True, chim=
         zroof = roof_height_at(py, r, H1, ang) + 0.18
         stovepipe(m, px, py, H1 + 0.15, zroof + 0.95)
     porch(m, r, 'front', du, width=porch_w)
+    part_x = None
     if plan == 'two_room':
         px = rng.choice((-1, 1)) * W * 0.18
         door_x = -W / 2 + du
@@ -61,8 +62,9 @@ def cottage(name, W=9.0, D=6.0, seed=1, roof='Roof', ang=30.0, stove=True, chim=
         if abs(px - door_x) < 2.4:
             px = door_x + (2.6 if door_x < 0 else -2.6)
         partition(m, 'x', px, r, 0.0, H1, [(-0.5, 0.45)])
+        part_x = px
     m.finish(OUT)
-    META[name] = dict(W=W, D=D, door_u=du, front='-Y')
+    META[name] = dict(W=W, D=D, door_u=du, front='-Y', part_x=part_x)
 
 
 exec(open(os.path.join(HERE, "archetypes_more.py"), encoding="utf-8").read())

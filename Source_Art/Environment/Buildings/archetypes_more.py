@@ -59,7 +59,7 @@ def house2f(name, W=8.0, D=7.0, seed=1, roof='RoofTile', ang=32.0, overhang=0.55
     partition(m, 'x', px, r1, 0.0, H1, [(-0.4, 0.5)])
     partition(m, 'x', px, r2, H1, z1, [(-0.4, 0.5)])
     m.finish(OUT)
-    META[name] = dict(W=W, D=D, door_u=du, front='-Y', floors=2)
+    META[name] = dict(W=W, D=D, door_u=du, front='-Y', floors=2, part_x=px, stair_x0=hole[0], stair_x1=hole[1], stair_y0=hole[2], stair_y1=hole[3])
 
 
 def apartment(name, W=14.0, D=10.0, floors=3, seed=1):

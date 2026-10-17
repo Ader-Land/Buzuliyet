@@ -39,10 +39,12 @@ spawn('/Script/Buzuliyet.BuzBed', 'ArazHouse_Bed', 3.1, -1.7, 0.2, 90.0)
 spawn('/Script/Buzuliyet.BuzSnowSource', 'ArazHouse_SnowSill', -4.0, 0.6, 1.0,
       empty_container=I('DA_Item_CupEmpty'), filled_container=I('DA_Item_CupSnow'))
 for k, (nm, itm) in enumerate([('Coat', 'DA_Item_Coat'), ('Pants', 'DA_Item_Pants'), ('Gloves', 'DA_Item_Gloves'), ('HatBoots', 'DA_Item_HatBoots')]):
-    spawn('/Script/Buzuliyet.BuzPickupActor', 'ArazHouse_Pickup_' + nm, 3.9, 0.2 + k * 0.5 - 1.0, 0.3, item=I(itm), count=1)
-for nm, itm, cnt, lx, ly in (('Lighter', 'DA_Item_Lighter', 1, -1.0, -2.6), ('Wood', 'DA_Item_Wood', 6, 0.2, -2.6),
-                             ('Cans', 'DA_Item_CannedFood', 3, -0.4, -2.6), ('Cup', 'DA_Item_CupEmpty', 1, 0.9, -2.6)):
-    spawn('/Script/Buzuliyet.BuzPickupActor', 'ArazHouse_Pickup_' + nm, lx, ly, 0.3, item=I(itm), count=cnt)
+    # the clothes lie on the low chest that furnish_interiors.py puts against the bedroom's outer wall (top at 0.94 m)
+    spawn('/Script/Buzuliyet.BuzPickupActor', 'ArazHouse_Pickup_' + nm, 3.87, 0.2 + k * 0.5 - 1.0, 1.0, item=I(itm), count=1)
+# supplies lie on the kitchen counter along the back wall (top at 0.94 m)
+for nm, itm, cnt, lx, ly in (('Lighter', 'DA_Item_Lighter', 1, -0.9, -2.4), ('Wood', 'DA_Item_Wood', 6, 0.1, -2.4),
+                             ('Cans', 'DA_Item_CannedFood', 3, -0.4, -2.4), ('Cup', 'DA_Item_CupEmpty', 1, 0.5, -2.4)):
+    spawn('/Script/Buzuliyet.BuzPickupActor', 'ArazHouse_Pickup_' + nm, lx, ly, 1.0, item=I(itm), count=cnt)
 
 # the player starts in the bedroom doorway
 for a in eas.get_all_level_actors():
