@@ -33,8 +33,7 @@ def cottage(name, W=9.0, D=6.0, seed=1, roof='Roof', ang=30.0, stove=True, chim=
         front.append(O('window', u))
     back = [O('window', u) for u in (W * 0.22, W * 0.5, W * 0.78)][:rng.choice((2, 3))]
     if rng.random() < 0.5:
-        back.append(O('door', W * 0.9, w=0.95))
-        back = [o for o in back if o['kind'] == 'door' or abs(o['u'] - W * 0.9) > 1.5]
+        pass  # a back door used to be added here; houses now have a single entrance
     left = [O('smallwindow', D * 0.5)] if rng.random() < 0.6 else []
     right = [O('window', D * 0.35), O('window', D * 0.7)] if rng.random() < 0.7 else [O('window', D * 0.5)]
     ops = dict(front=front, back=back, left=left, right=right)
@@ -48,14 +47,19 @@ def cottage(name, W=9.0, D=6.0, seed=1, roof='Roof', ang=30.0, stove=True, chim=
     # a stone chimney on the gable side and, sometimes, a stovepipe through the roof
     if chim:
         cx = r[1] - 1.0 if rng.random() < 0.5 else r[0] + 1.0
-        chimney(m, cx, 0.0, H1 - 0.2, zr + 0.95)
+        chimney(m, cx, 0.0, H1 + 0.15, zr + 0.95)
     if stove:
         px, py = rng.uniform(-W * 0.2, W * 0.2), rng.choice((-1, 1)) * D * 0.18
         zroof = roof_height_at(py, r, H1, ang) + 0.18
-        stovepipe(m, px, py, H1 - 0.6, zroof + 0.95)
+        stovepipe(m, px, py, H1 + 0.15, zroof + 0.95)
     porch(m, r, 'front', du, width=porch_w)
     if plan == 'two_room':
         px = rng.choice((-1, 1)) * W * 0.18
+        door_x = -W / 2 + du
+        if abs(px - door_x) < 2.4:
+            px = -px
+        if abs(px - door_x) < 2.4:
+            px = door_x + (2.6 if door_x < 0 else -2.6)
         partition(m, 'x', px, r, 0.0, H1, [(-0.5, 0.45)])
     m.finish(OUT)
     META[name] = dict(W=W, D=D, door_u=du, front='-Y')

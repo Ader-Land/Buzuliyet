@@ -33,21 +33,21 @@ def spawn(cls_path, label, lx, ly, lz, yaw_off=0.0, **props):
     return a
 
 
-# main room is lx -1.6..4.2, bedroom lx -4.2..-1.8; the back wall is ly = -3, the door side ly = +3
-spawn('/Script/Buzuliyet.BuzFireSource', 'ArazHouse_Stove', 3.4, -2.3, 0.45, accepted_fuel=[wood], lighter_item=lighter, is_save_point=True)
-spawn('/Script/Buzuliyet.BuzBed', 'ArazHouse_Bed', -3.2, -1.7, 0.2, 90.0)
-spawn('/Script/Buzuliyet.BuzSnowSource', 'ArazHouse_SnowSill', 4.1, 0.6, 1.0,
+# main room is lx -4.2..1.4 (door at lx -1.4 on the ly=+3 side), bedroom lx 1.8..4.2; the back wall is ly = -3
+spawn('/Script/Buzuliyet.BuzFireSource', 'ArazHouse_Stove', -3.0, -2.3, 0.45, accepted_fuel=[wood], lighter_item=lighter, is_save_point=True)
+spawn('/Script/Buzuliyet.BuzBed', 'ArazHouse_Bed', 3.1, -1.7, 0.2, 90.0)
+spawn('/Script/Buzuliyet.BuzSnowSource', 'ArazHouse_SnowSill', -4.0, 0.6, 1.0,
       empty_container=I('DA_Item_CupEmpty'), filled_container=I('DA_Item_CupSnow'))
 for k, (nm, itm) in enumerate([('Coat', 'DA_Item_Coat'), ('Pants', 'DA_Item_Pants'), ('Gloves', 'DA_Item_Gloves'), ('HatBoots', 'DA_Item_HatBoots')]):
-    spawn('/Script/Buzuliyet.BuzPickupActor', 'ArazHouse_Pickup_' + nm, -3.9, 0.2 + k * 0.5 - 1.0, 0.3, item=I(itm), count=1)
-for nm, itm, cnt, lx, ly in (('Lighter', 'DA_Item_Lighter', 1, 0.2, -2.5), ('Wood', 'DA_Item_Wood', 6, 1.4, -2.6),
-                             ('Cans', 'DA_Item_CannedFood', 3, 0.6, -2.6), ('Cup', 'DA_Item_CupEmpty', 1, 2.2, -2.6)):
+    spawn('/Script/Buzuliyet.BuzPickupActor', 'ArazHouse_Pickup_' + nm, 3.9, 0.2 + k * 0.5 - 1.0, 0.3, item=I(itm), count=1)
+for nm, itm, cnt, lx, ly in (('Lighter', 'DA_Item_Lighter', 1, -1.0, -2.6), ('Wood', 'DA_Item_Wood', 6, 0.2, -2.6),
+                             ('Cans', 'DA_Item_CannedFood', 3, -0.4, -2.6), ('Cup', 'DA_Item_CupEmpty', 1, 0.9, -2.6)):
     spawn('/Script/Buzuliyet.BuzPickupActor', 'ArazHouse_Pickup_' + nm, lx, ly, 0.3, item=I(itm), count=cnt)
 
 # the player starts in the bedroom doorway
 for a in eas.get_all_level_actors():
     if isinstance(a, unreal.PlayerStart):
-        a.set_actor_location(world(-1.0, -0.6, 1.0), False, False)
+        a.set_actor_location(world(1.2, -0.6, 1.0), False, False)
         a.set_actor_rotation(unreal.Rotator(roll=0, pitch=0, yaw=B['yaw'] + 90), False)
 les.save_current_level()
 print('araz house furnished')

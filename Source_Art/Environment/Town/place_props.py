@@ -66,7 +66,9 @@ def road_samples(name, step, off, side):
         tdx, tdy = (b[0] - a[0]) / Lg, (b[1] - a[1]) / Lg
         while acc < Lg:
             o = L['roads'][name]['w'] / 2 + off
-            out.append((a[0] + tdx * acc - tdy * side * o, a[1] + tdy * acc + tdx * side * o, math.degrees(math.atan2(tdy, tdx))))
+            # (x, y, road heading, outward normal angle): the normal points from the road towards this side
+            out.append((a[0] + tdx * acc - tdy * side * o, a[1] + tdy * acc + tdx * side * o, math.degrees(math.atan2(tdy, tdx)),
+                        math.degrees(math.atan2(tdx * side, -tdy * side))))
             acc += step
         acc -= Lg
     return out
@@ -74,14 +76,20 @@ def road_samples(name, step, off, side):
 
 # ---- utility poles and street lamps along the main streets
 n = {'pole': 0, 'lamp': 0}
+pole_runs = []
 for name in ('main_west', 'main_east', 'south', 'north', 'to_workshop'):
-    for (x, y, yaw) in road_samples(name, 38.0, 1.4, 1):
+    run = []
+    for (x, y, yaw, nang) in road_samples(name, 38.0, 1.4, 1):
         if not inside_building(x, y) and math.hypot(x, y) > 30:
-            put('SM_P_UtilityPole', x, y, yaw + 90, dz=-0.05)
+            put('SM_P_UtilityPole', x, y, nang, dz=-0.05)       # the cross arm lies across the road
             n['pole'] += 1
-    for (x, y, yaw) in road_samples(name, 26.0, 1.0, -1):
+            run.append((x, y, tz(x, y) - 0.05, nang))
+        else:
+            run.append(None)
+    pole_runs.append(run)
+    for (x, y, yaw, nang) in road_samples(name, 26.0, 1.0, -1):
         if not inside_building(x, y) and math.hypot(x, y) > 30 and name != 'to_workshop':
-            put('SM_P_StreetLamp', x, y, yaw - 90 if R.random() < 0.5 else yaw + 90)
+            put('SM_P_StreetLamp', x, y, nang + 180)            # the lamp arm (+X) reaches over the road
             n['lamp'] += 1
 # square: fountain, monument, benches, lamps, bus shelter
 put('SM_P_Fountain', 0, 0, 0)
@@ -99,7 +107,7 @@ put('SM_P_TrashBin', -13, 15, 0)
 # ---- abandoned vehicles: on the roads, slightly askew, some half-buried
 cars = 0
 for name in ('main_west', 'main_east', 'south', 'north', 'to_workshop', 'to_exit', 'back_north_w', 'back_south_w', 'back_north_e', 'back_south_e'):
-    for (x, y, yaw) in road_samples(name, R.uniform(55, 90), R.uniform(-0.8, 1.4), R.choice((-1, 1))):
+    for (x, y, yaw, _n) in road_samples(name, R.uniform(55, 90), R.uniform(-0.8, 1.4), R.choice((-1, 1))):
         if inside_building(x, y, 2.0) or math.hypot(x, y) < 28:
             continue
         kind = R.choices(['SM_P_Car_Sedan', 'SM_P_Pickup', 'SM_P_Minibus', 'SM_P_Tractor'], [0.5, 0.25, 0.15, 0.1])[0]
@@ -157,6 +165,43 @@ put('SM_P_WaterTower', -170, -62, 0)
 for k in range(6):
     put(R.choice(['SM_P_Barrel', 'SM_P_Crate']), 280 + R.uniform(-4, 4), 160 + R.uniform(-4, 4), R.uniform(0, 360))
 put('SM_P_Tractor', 284, 188, 20)
+
+# ---- wires: sagging catenary segments between consecutive poles of one road (cube instances)
+WIRE = []
+HP = 9.0
+for run in pole_runs:
+    for p0, p1 in zip(run[:-1], run[1:]):
+        if not p0 or not p1 or math.hypot(p1[0] - p0[0], p1[1] - p0[1]) > 60:
+            continue
+        for zi in (HP - 0.2, HP - 1.0):
+            for lx in (-0.85, -0.3, 0.3, 0.85):
+                pts = []
+                for p in (p0, p1):
+                    a = math.radians(p[3])
+                    pts.append((p[0] + lx * math.cos(a), p[1] + lx * math.sin(a), p[2] + zi))
+                SEG = 6
+                prev = None
+                for k in range(SEG + 1):
+                    t = k / SEG
+                    x = pts[0][0] + (pts[1][0] - pts[0][0]) * t
+                    y = pts[0][1] + (pts[1][1] - pts[0][1]) * t
+                    z = pts[0][2] + (pts[1][2] - pts[0][2]) * t - 0.7 * 4 * t * (1 - t)
+                    if prev:
+                        dx, dy, dz = x - prev[0], y - prev[1], z - prev[2]
+                        ln = math.sqrt(dx * dx + dy * dy + dz * dz)
+                        WIRE.append(unreal.Transform(unreal.Vector((x + prev[0]) / 2 * M, (y + prev[1]) / 2 * M, (z + prev[2]) / 2 * M),
+                                                     unreal.Rotator(roll=0, pitch=math.degrees(math.atan2(dz, math.hypot(dx, dy))), yaw=math.degrees(math.atan2(dy, dx))),
+                                                     unreal.Vector(ln * M / 100.0 * 1.02, 0.012, 0.012)))
+                    prev = (x, y, z)
+if WIRE:
+    wa = eas.spawn_actor_from_class(inst_cls, unreal.Vector(0, 0, 0))
+    wa.set_actor_label('Props_Wires')
+    wa.set_folder_path('Town/Props')
+    wa.set_mesh(unreal.load_asset('/Engine/BasicShapes/Cube'))
+    wa.add_instances_from_transforms(WIRE)
+    wa.set_collision_enabled_for_instances(False)
+    wa.get_component_by_class(unreal.HierarchicalInstancedStaticMeshComponent).set_material(0, unreal.load_asset('/Game/Buzuliyet/Environment/Materials/MI_S_Rubber'))
+    print('wire segments', len(WIRE))
 
 for mesh, tr in bins.items():
     a = eas.spawn_actor_from_class(inst_cls, unreal.Vector(0, 0, 0))

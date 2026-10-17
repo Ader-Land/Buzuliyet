@@ -14,7 +14,7 @@ def house2f(name, W=8.0, D=7.0, seed=1, roof='RoofTile', ang=32.0, overhang=0.55
     r2 = (-W / 2 - 0.0, W / 2, -D / 2 - overhang, D / 2)
     du = W * rng.choice((0.3, 0.5, 0.7))
     g_front = [O('door', du)] + [O('window', u) for u in (W * 0.17, W * 0.83, W * 0.5) if abs(u - du) > 1.7][:2]
-    g_back = [O('window', W * 0.25), O('window', W * 0.7), O('door', W * 0.9, w=0.95)]
+    g_back = [O('window', W * 0.25), O('window', W * 0.5), O('window', W * 0.75)]
     g_left = [O('window', D * 0.5)]
     g_right = [O('window', D * 0.35), O('window', D * 0.7)]
     foundation(m, r1)
@@ -49,11 +49,15 @@ def house2f(name, W=8.0, D=7.0, seed=1, roof='RoofTile', ang=32.0, overhang=0.55
         m.rbox(bx0 - 0.1, bx1 + 0.1, -0.1, 0.9 / math.cos(math.radians(20)), 0.0, 0.07, br[2], z1 - 0.2, 20, +1, 'Roof')
     zr = gable_roof(m, r2, z1, ang=ang, mat=roof, over_front=0.5, over_side=0.4)
     # chimney on the ridge, stovepipe
-    chimney(m, r1[1] - 1.2, 0.0, z1 - 0.3, zr + 1.0)
+    chimney(m, r1[1] - 1.2, 0.0, z1 + 0.15, zr + 1.0)
     stairs(m, hole[0], hole[2], +1, 1.2, H1, 14)
     porch(m, r1, 'front', du, width=1.8, roof=False)
-    partition(m, 'x', -W * 0.1, r1, 0.0, H1, [(-0.4, 0.5)])
-    partition(m, 'x', -W * 0.1, r2, H1, z1, [(-0.4, 0.5)])
+    door_x = -W / 2 + du
+    px = -W * 0.1
+    if abs(px - door_x) < 2.4:
+        px = door_x + 2.6 if door_x + 2.6 < W / 2 - 2.6 else door_x - 2.6
+    partition(m, 'x', px, r1, 0.0, H1, [(-0.4, 0.5)])
+    partition(m, 'x', px, r2, H1, z1, [(-0.4, 0.5)])
     m.finish(OUT)
     META[name] = dict(W=W, D=D, door_u=du, front='-Y', floors=2)
 
@@ -99,7 +103,7 @@ def shop(name, W=12.0, D=9.0, seed=1):
     SH = 3.3
     foundation(m, r)
     front = [O('shopfront', 2.0, w=2.6), O('doubledoor', 4.6, w=1.9, h=2.4), O('shopfront', 7.2, w=2.6), O('window', 10.4, h=1.3, sill=1.0)]
-    back = [O('door', 3.0, w=1.0), O('window', 6.5, h=1.0, sill=1.5), O('window', 9.5, h=1.0, sill=1.5)]
+    back = [O('window', 3.0, h=1.0, sill=1.5), O('window', 6.5, h=1.0, sill=1.5), O('window', 9.5, h=1.0, sill=1.5)]
     side = [O('window', D * 0.5, h=1.0, sill=1.6)]
     walls_all(m, r, 0.0, SH, dict(front=front, back=back, left=side, right=side), True, rng, plinth=False, shutters=False)
     floor_slab(m, r, 0.0)
@@ -164,8 +168,8 @@ def workshop(name, W=18.0, D=12.0, seed=1):
     walls_all(m, r, 0.0, WH, dict(front=front, back=back, left=side, right=side), True, rng, wall_mat='Concrete', plinth=True, shutters=False)
     floor_slab(m, r, 0.0, mat='Concrete')
     zr = gable_roof(m, r, WH, ang=16.0, mat='Roof', over_front=0.5, over_side=0.3)
-    chimney(m, r[1] - 2.0, r[3] - 1.0, WH - 0.4, zr + 0.5, w=0.45)
-    stovepipe(m, r[0] + 3.0, r[3] - 1.2, WH - 0.6, zr + 0.7)
+    chimney(m, r[1] - 2.0, r[3] - 1.0, WH + 0.15, zr + 0.5, w=0.45)
+    stovepipe(m, r[0] + 3.0, r[3] - 1.2, WH + 0.15, zr + 0.7)
     partition(m, 'y', r[3] - 3.0, r, 0.0, WH, [(r[0] + 1.0, r[0] + 2.2)], 'Concrete')
     # a lean-to for stored parts on the right gable
     m.box(r[1] + 0.05, r[1] + 3.2, r[2] + 1.0, r[2] + 6.5, -0.2, 0.0, 'Concrete', True)
@@ -190,7 +194,7 @@ def teahouse(name, W=7.5, D=6.0, seed=1):
         xx = r[0] + 0.3 + i * (W - 0.6) / 3
         m.box(xx - 0.08, xx + 0.08, r[2] - 2.0, r[2] - 1.84, 0.1, H1 - 0.05, 'WoodDark', True)
     m.box(r[0], r[1], r[2] - 2.2, r[2] - 0.03, -0.1, 0.1, 'Stone', True)
-    chimney(m, r[1] - 0.9, 0.5, H1 - 0.2, zr + 0.9)
+    chimney(m, r[1] - 0.9, 0.5, H1 + 0.15, zr + 0.9)
     m.finish(OUT)
     META[name] = dict(W=W, D=D, door_u=W * 0.3, front='-Y', floors=1)
 

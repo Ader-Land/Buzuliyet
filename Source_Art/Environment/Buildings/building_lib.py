@@ -393,7 +393,7 @@ def mono_roof(m, r, z_top, ang=12.0, mat='Roof', over=0.4, thick=0.12):
 
 
 def chimney(m, x, y, z0, z1, w=0.55):
-    m.box(x - w / 2, x + w / 2, y - w / 2, y + w / 2, z0, z1, 'Stone', True)
+    m.box(x - w / 2, x + w / 2, y - w / 2, y + w / 2, max(z0, 0.0), z1, 'Stone', True)
     m.box(x - w / 2 - 0.06, x + w / 2 + 0.06, y - w / 2 - 0.06, y + w / 2 + 0.06, z1, z1 + 0.1, 'Concrete')
     m.box(x - w / 2 + 0.05, x + w / 2 - 0.05, y - w / 2 + 0.05, y + w / 2 - 0.05, z1 + 0.1, z1 + 0.14, 'WoodDark')
 
@@ -405,19 +405,23 @@ def stovepipe(m, x, y, z0, z1):
 
 
 def porch(m, r, side, u_center, width=2.0, depth=1.4, roof=True):
-    """Stone landing with two steps and an optional small pent roof on posts, on the front or back wall."""
+    """Flush stone landing with three shallow steps (each at most 19 cm) and an optional pent roof on two posts.
+    The steps reach far below the floor so they never float on sloping ground; the lower ones are buried when the ground is higher."""
     x0, x1, y0, y1 = r
     u0, u1 = u_center - width / 2, u_center + width / 2
     if side == 'front':
-        m.box(x0 + u0, x0 + u1, y0 - depth, y0 - 0.04, -0.05, 0.18, 'Stone', True)
-        m.box(x0 + u0 - 0.2, x0 + u1 + 0.2, y0 - depth - 0.4, y0 - depth, -0.05, 0.10, 'Stone', True)
+        m.box(x0 + u0, x0 + u1, y0 - depth, y0 - 0.04, -1.4, 0.0, 'Stone', True)
+        for i in range(3):
+            ya, yb = y0 - depth - 0.36 * (i + 1), y0 - depth - 0.36 * i
+            m.box(x0 + u0 - 0.1 * (i + 1), x0 + u1 + 0.1 * (i + 1), ya, yb, -1.4, -0.19 * (i + 1), 'Stone', True)
         if roof:
             for ux in (u0 + 0.05, u1 - 0.05):
-                m.box(x0 + ux - 0.06, x0 + ux + 0.06, y0 - depth + 0.1, y0 - depth + 0.22, 0.18, 2.55, 'WoodDark', True)
-            m.rbox(x0 + u0 - 0.3, x0 + u1 + 0.3, -0.05, depth / math.cos(math.radians(14)) + 0.3, 0.0, 0.08, y0 - depth - 0.05, 2.62, 14, -1, 'Roof')
+                m.box(x0 + ux - 0.06, x0 + ux + 0.06, y0 - depth + 0.1, y0 - depth + 0.22, 0.0, 2.3, 'WoodDark', True)
+            ang = 10
+            m.rbox(x0 + u0 - 0.3, x0 + u1 + 0.3, -0.1, (depth + 0.05) / math.cos(math.radians(ang)) + 0.2, 0.0, 0.08, y0 - depth - 0.1, 2.32, ang, +1, 'Roof')
     elif side == 'back':
-        m.box(x0 + u0, x0 + u1, y1 + 0.04, y1 + depth, -0.05, 0.18, 'Stone', True)
-        m.box(x0 + u0 - 0.2, x0 + u1 + 0.2, y1 + depth, y1 + depth + 0.4, -0.05, 0.10, 'Stone', True)
+        m.box(x0 + u0, x0 + u1, y1 + 0.04, y1 + depth, -1.4, 0.0, 'Stone', True)
+        m.box(x0 + u0 - 0.2, x0 + u1 + 0.2, y1 + depth, y1 + depth + 0.4, -1.4, -0.19, 'Stone', True)
 
 
 def balcony(m, r, side, u0, u1, z, depth=1.2, rail=1.0):
