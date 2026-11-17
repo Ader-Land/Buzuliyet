@@ -32,7 +32,8 @@
 - [x] Arazi çarpışması düzeltildi: `SM_Terrain_Town` Nanite açıkken çarpışma kaba yedek ağdan geliyor ve görünen araziden ±0,5 m sapıyordu (binaların yarısında zemin arazinin altında kalıyordu). Nanite kapatıldı; çarpışma yükseklik dosyasıyla birebir. Sağlık ocağı +0,38 m, tamirhane +0,15 m yükseltildi (yol ucu ve eğim)
 - [x] Yürüme süreleri kararı: ölçülen süreler kabul edildi, GDD tablosu güncellendi
 - [ ] Gündüz/gece/donmuş kasaba görünümünün kullanıcı gözüyle onayı
-- [ ] Hedef donanımda iç mekân aydınlatma ve performans ölçümü (geliştirme makinesinde iç mekânlar öğlen bile karanlık: düşük ölçeklenebilirlik + yazılım Lumen; karar: hedef PC'de ölç)
+- [x] Buz engelleri gerçekten kapatıyor (2026-11-17): havza kenarı ve iki geçit dik kaya duvarı oldu; atölye yolu ve çıkış 16 m'lik boşluklardan geçer, engeller boşluğu doldurur (atölye engeli Blender'da üretilen `SM_IceBarrier_Road`, çıkış duvarı gri-kutu M_Ice). Çıkış duvarının nihai modeli finalde üretilecek; kaya duvarları ~10.000 çarpışmasız kaya parçasıyla kaplandı (`place_cliff_rocks.py`), atölye binası yoldan 9 m doğuya ve 8 m güneye çekildi, kaya şeridi güneye kaydırıldı (üç bina kayaların içinde kalıyordu) (kapı artık yol kenarında, ön avlu açık); görsel onay açık.
+- [ ] Hedef donanımda iç mekân aydınlatma ve performans ölçümü (2026-11-17 performans kısmı yapıldı: tüm ölçülen noktalar 60 FPS üstü, VRAM %92, ayrıntı `Docs/Perf/Perf-2026-11-17.md`; açık: iç mekân aydınlatmasının gözle kontrolü, atölye ve pazar içi ölçümü) (geliştirme makinesinde iç mekânlar öğlen bile karanlık: düşük ölçeklenebilirlik + yazılım Lumen; karar: hedef PC'de ölç)
 
 ## Çıkış kriterleri
 

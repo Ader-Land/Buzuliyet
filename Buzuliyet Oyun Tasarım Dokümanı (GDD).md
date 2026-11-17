@@ -228,7 +228,7 @@ Proje kapsamı bilinçli olarak küçük tutulmuştur; en büyük riskler foto-g
 - **Varlıklar:** Varlıklar mümkün olduğunca Blender'da sıfırdan üretilir; Fab ve Megascans hazır varlıkları tamamlayıcı olarak kullanılır. Türkçe tabelalar, iç mekan detayları ve malzemeler özelleştirilir. Fab'de Türk mimarisine özel içerik sınırlıdır.
 - **İnsanlar:** MetaHuman ile yalnızca üç ana karakter; kalabalık uzak plan ve siluet.
 - **Final sürüş:** Tam fizikli sürüş yerine kısa, kontrollü, yarı senaryolu sekans.
-- **Performans:** Foto-gerçekçi tarz güçlü PC hedefler; Lumen ve Nanite ile optimizasyon için zaman ayrılmalıdır.
+- **Performans:** Foto-gerçekçi tarz güçlü PC hedefler; Lumen ve Nanite ile optimizasyon için zaman ayrılmalıdır. İlk ölçüm (2026-11-17, RTX 3070 Ti 8 GB, i5-14400F, 1080p, Epic, yazılım Lumen, PIE): kasaba haritası tüm ölçülen noktalarda 60 FPS'in üstünde (73,5 - 112,4 FPS; en ağır nokta aile evi çevresi), takılma yok. Maliyetin büyük kısmı Lumen GI ve Nanite'tan gelir (aile evi: Epic 73,5 FPS, High 112,4 FPS). VRAM Epic'te %92 (7538 / 8192 MiB), yani yeni büyük doku ve varlık eklemeden önce yeniden ölçülmelidir. Ölçülmeyenler: atölye ve pazar iç mekanı (gerçek iç mekan kamerasıyla), ilk yükleme ve shader derleme takılmaları, görsel hata taraması. Ayrıntı: `Docs/Perf/Perf-2026-11-17.md`.
 - **Kapsam ilkesi:** Önce bitmiş, cilalı bir 1-2 saatlik deneyim; ekstra içerik sonraki sürüme bırakılır.
 - **Ses ve müzik:** Sessizlik ağırlıklıdır; rüzgar, çatırdayan buz ve nefes sesi öne çıkar. Müzik yalnızca kritik anlarda (açılış sinematiği, boş ev, final) girer.
 - **Araçlar:** Claude Code ile Unreal MCP (Monolith) ve Blender MCP bağlıdır; ses (ElevenLabs), görsel (fal.ai) ve ek 3D üretim (Meshy) araçları ihtiyaç olunca eklenir.

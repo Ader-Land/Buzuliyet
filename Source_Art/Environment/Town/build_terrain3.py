@@ -65,8 +65,13 @@ def bilerp(arr, x, y):
 
 
 # ------------------------------------------------------------------ analytic shape (same function for the core grid and the far mountains)
-BASIN = [(-300, -110), (-100, -175), (150, -165), (330, -110), (400, -20), (400, 220), (350, 360), (330, 520), (320, 740),
-         (185, 740), (185, 520), (150, 520), (60, 470), (-60, 330), (-150, 180), (-230, 90), (-300, 40)]
+# The playable basin is closed by steep rock walls (RIM) so the two ice barriers cannot be walked around.
+# Two thin outside strips cut it into three parts joined by 16 m gaps: the town, the workshop pocket (gap at the
+# workshop road, x 286..302 at y 163..173) and the exit corridor (gap at x 242..258 at y 491..503). The barriers fill the gaps.
+BASIN = [(-300, -110), (-100, -175), (150, -165), (330, -110), (400, -20), (400, 163), (302, 163), (302, 172), (400, 172),
+         (345, 230), (335, 360), (332, 491), (258, 491), (258, 503), (322, 503), (320, 740), (185, 740), (185, 503),
+         (242, 503), (242, 491), (190, 491), (205, 330), (228, 173), (286, 173), (286, 163), (-150, 163), (-230, 90), (-300, 40)]
+RIM_H, RIM_W = 45.0, 7.0
 
 
 def base_height(GXa, GYa):
@@ -92,10 +97,13 @@ def base_height(GXa, GYa):
     foot = smooth01((d - 25.0) / 140.0) * (1.0 - 0.55 * smooth01((d - 450.0) / 600.0)) * (18.0 + 70.0 * fbm(GXa, GYa, 260.0, 4, 1))
     mount = smooth01((d - 260.0) / 1500.0) ** 1.35 * peaks
     valley = -0.03 * GYa + 3.0 * fbm(GXa, GYa, 160.0, 3, 3) - 1.5
-    return (valley + foot + mount).astype(np.float32)
+    rimw = RIM_W * (0.8 + 0.5 * fbm(GXa, GYa, 35.0, 2, 2))
+    rim = RIM_H * (0.85 + 0.3 * fbm(GXa, GYa, 40.0, 3, 1)) * smooth01(np.where(inside, 0.0, dist) / rimw)
+    # rock wall right at the basin edge (nearly vertical, rough top); kept separate so pads and roads ignore it
+    return (valley + foot + mount).astype(np.float32), rim.astype(np.float32)
 
 
-base = base_height(GX, GY)
+base, RIM = base_height(GX, GY)
 base_orig = base.copy()
 
 H = base.copy()
@@ -189,6 +197,7 @@ road_mask = np.maximum(road_mask, 1 - smooth01((sd - sqr) / 1.5))
 print('roads', round(time.time() - t0, 1))
 
 # ------------------------------------------------------------------ creek channel
+L['creek']['pts'] = [p for p in L['creek']['pts'] if p[1] < 152.0 and p[1] > -146.0]   # starts and ends inside the walls
 cp = resample(L['creek']['pts'], 1.5)
 cz = np.array([bilerp(H, x, y) for x, y in cp], np.float32)
 cz = smooth_profile(smooth_profile(cz, 25), 15)
@@ -204,6 +213,14 @@ for (x, y), z in zip(cp, bed):
     H[iy0:iy1, ix0:ix1] = np.minimum(sub, carve)
     creek_mask[iy0:iy1, ix0:ix1] = np.maximum(creek_mask[iy0:iy1, ix0:ix1], 1 - smooth01((d - half) / 3.0))
 print('creek', round(time.time() - t0, 1))
+
+# ------------------------------------------------------------------ rock walls around the basin (after pads, roads and creek)
+H = H + RIM
+RAISE = {'Hospital': 0.38, 'Workshop': 0.15}      # floors lifted above the terrain pad (terrain poked through the floor)
+for b in L['buildings']:
+    if b['tag'] in RAISE:
+        b['z'] += RAISE[b['tag']]
+        b['z_raised'] = RAISE[b['tag']]
 
 # ------------------------------------------------------------------ export height field for placement scripts
 H = H.astype(np.float32)
@@ -290,7 +307,8 @@ FX0, FX1, FY0, FY1, FC = -4200.0, 4600.0, -4200.0, 4600.0, 30.0
 fnx = int(round((FX1 - FX0) / FC)) + 1
 fny = int(round((FY1 - FY0) / FC)) + 1
 FGX, FGY = np.meshgrid((FX0 + np.arange(fnx) * FC).astype(np.float32), (FY0 + np.arange(fny) * FC).astype(np.float32))
-ZF = base_height(FGX, FGY)
+ZF, ZR = base_height(FGX, FGY)
+ZF = ZF + ZR
 incore = (FGX > X0 + 9) & (FGX < X1 - 9) & (FGY > Y0 + 9) & (FGY < Y1 - 9)
 ZF = np.where(incore, ZF - 8.0, ZF)          # sink the far mesh under the detailed core so they never z-fight
 fv = np.empty((fny * fnx, 3), np.float32)

@@ -163,7 +163,7 @@ for b in L['buildings']:
 # ---- landmarks
 put('SM_P_WaterTower', -170, -62, 0)
 for k in range(6):
-    put(R.choice(['SM_P_Barrel', 'SM_P_Crate']), 280 + R.uniform(-4, 4), 160 + R.uniform(-4, 4), R.uniform(0, 360))
+    put(R.choice(['SM_P_Barrel', 'SM_P_Crate']), 280 + R.uniform(-4, 4), 183 + R.uniform(-1.5, 1.5), R.uniform(0, 360))
 put('SM_P_Tractor', 284, 188, 20)
 
 # ---- wires: sagging catenary segments between consecutive poles of one road (cube instances)

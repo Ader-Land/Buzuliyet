@@ -140,7 +140,7 @@ place_by_door('SM_B_Hospital_01', (0, 99), (0, -1), 'White', 'Gray', 'Hospital')
 place_by_door('SM_B_TeaHouse_01', (33, -12), (-1, 0), 'Ochre', 'Red', 'TeaHouse')
 place_by_door('SM_B_Mosque_01', (40, -42), (-0.55, 0.83), 'White', 'Gray', 'Mosque')
 place_by_door('SM_B_House2F_02', (253, 3), (-1, 0), 'Cream', 'Red', 'FamilyHouse')
-place_by_door('SM_B_Workshop_01', (293, 172.5), (-1, 0), 'Gray', 'Gray', 'Workshop')
+place_by_door('SM_B_Workshop_01', (302, 180.5), (-1, 0), 'Gray', 'Gray', 'Workshop')
 
 # --- lots along the streets
 LOTS = ['SM_B_Cottage_02', 'SM_B_Cottage_03', 'SM_B_Cottage_04', 'SM_B_Cottage_05', 'SM_B_Cottage_01']
