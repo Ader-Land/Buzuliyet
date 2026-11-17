@@ -13,6 +13,8 @@
 #include "Save/BuzSaveSubsystem.h"
 #include "TimerManager.h"
 #include "Survival/BuzClothingComponent.h"
+#include "Narration/BuzNarrationComponent.h"
+#include "Survival/BuzBreathComponent.h"
 #include "Survival/BuzFeedbackComponent.h"
 #include "Survival/BuzHintComponent.h"
 #include "Survival/BuzInventoryComponent.h"
@@ -39,6 +41,8 @@ ABuzuliyetCharacter::ABuzuliyetCharacter()
 	Sleep = CreateDefaultSubobject<UBuzSleepComponent>(TEXT("Sleep"));
 	Hints = CreateDefaultSubobject<UBuzHintComponent>(TEXT("Hints"));
 	Feedback = CreateDefaultSubobject<UBuzFeedbackComponent>(TEXT("Feedback"));
+	Narration = CreateDefaultSubobject<UBuzNarrationComponent>(TEXT("Narration"));
+	Breath = CreateDefaultSubobject<UBuzBreathComponent>(TEXT("Breath"));
 
 	PrimaryActorTick.bCanEverTick = true;
 
@@ -55,6 +59,7 @@ void ABuzuliyetCharacter::BeginPlay()
 	Sleep->Initialize(SurvivalSettings);
 	Hints->Initialize(SurvivalSettings);
 	Feedback->Initialize(SurvivalSettings, FirstPersonCamera, Vitals);
+	Breath->Initialize(FirstPersonCamera, Vitals);
 
 	InitialTransform = GetActorTransform();
 	Vitals->OnDeath.AddDynamic(this, &ABuzuliyetCharacter::HandlePlayerDeath);

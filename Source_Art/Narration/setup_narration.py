@@ -1,0 +1,67 @@
+"""Creates the Phase 4 narration content in the editor (idempotent): radio static sound, ST_UI strings, DT_VoiceLines, DA_Item_Radio.
+Voice lines are DRAFT wording (GDD only gives a few examples for the inner voice); radio texts come from the GDD broadcast table."""
+import unreal
+
+HERE = r"C:\Users\Windows\Documents\Unreal Projects\Buzuliyet\Source_Art"
+tools = unreal.AssetToolsHelpers.get_asset_tools()
+lib = unreal.EditorAssetLibrary
+
+# ---- radio static (placeholder crackle, looping)
+t = unreal.AssetImportTask()
+t.set_editor_property('filename', HERE + r"\Audio\RadioStatic.wav")
+t.set_editor_property('destination_path', '/Game/Buzuliyet/Audio')
+t.set_editor_property('destination_name', 'SW_RadioStatic')
+t.set_editor_property('automated', True)
+t.set_editor_property('replace_existing', True)
+t.set_editor_property('save', False)
+tools.import_asset_tasks([t])
+wave = unreal.load_asset('/Game/Buzuliyet/Audio/SW_RadioStatic')
+wave.set_editor_property('looping', True)
+lib.save_asset('/Game/Buzuliyet/Audio/SW_RadioStatic')
+
+# ---- lines: id -> (kind, seconds, gap, Turkish text)
+LINES = {
+    'Wake_WhereIsEveryone': ('InnerVoice', 2.8, 1.2, 'Herkes nerede?'),
+    'Cold_Feeling': ('InnerVoice', 2.6, 0.5, '\u00dc\u015f\u00fcyorum.'),
+    'Door_Stuck': ('InnerVoice', 3.0, 0.5, 'Bu kap\u0131 neden a\u00e7\u0131lm\u0131yor?'),
+    'FamilyDoor_Stuck': ('InnerVoice', 4.2, 0.5, 'Bu buz sıcak suyla çözülmez. Daha güçlü bir ısı lazım.'),
+    'Radio_Missing': ('InnerVoice', 3.2, 0.5, 'Radyoyu almadan \u00e7\u0131kmamal\u0131y\u0131m.'),
+    'Radio_B1_1': ('Radio', 3.4, 0.6, 'Bu bir acil durum yay\u0131n\u0131d\u0131r.'),
+    'Radio_B1_2': ('Radio', 4.0, 0.6, 'S\u0131cakl\u0131klar d\u00fcnya genelinde h\u0131zla d\u00fc\u015f\u00fcyor.'),
+    'Radio_B1_3': ('Radio', 4.4, 0.8, 'S\u0131\u011f\u0131nabilecek durumdaysan\u0131z i\u00e7eride kal\u0131n.'),
+    'Radio_B2_1': ('Radio', 8.0, 0.6, 'Bilim insanlar\u0131 y\u0131llard\u0131r, \u0131s\u0131nan iklimle birlikte Atlantik\'teki b\u00fcy\u00fck okyanus ak\u0131nt\u0131 sisteminin zay\u0131flayaca\u011f\u0131n\u0131 s\u00f6yl\u00fcyordu.'),
+    'Radio_B2_2': ('Radio', 4.4, 0.8, 'Ama bu h\u0131zda bir k\u0131r\u0131lmay\u0131 kimse beklemiyordu.'),
+}
+st = unreal.load_asset('/Game/Buzuliyet/UI/ST_UI')
+for k, (_kind, _s, _g, text) in LINES.items():
+    unreal.BuzTextTools.set_string_table_entry(st, 'Voice_' + k, text)
+unreal.BuzTextTools.set_string_table_entry(st, 'Subtitle_Radio', 'Radyo: {0}')
+unreal.BuzTextTools.set_string_table_entry(st, 'Item_Radio', 'El radyosu')
+lib.save_loaded_asset(st)
+
+# ---- DT_VoiceLines
+DT = '/Game/Buzuliyet/Narration/DT_VoiceLines'
+if not lib.does_asset_exist(DT):
+    f = unreal.DataTableFactory()
+    f.set_editor_property('struct', unreal.BuzVoiceLineRow.static_struct())
+    tools.create_asset('DT_VoiceLines', '/Game/Buzuliyet/Narration', unreal.DataTable, f)
+dt = unreal.load_asset(DT)
+csv = 'Name,TextKey,Kind,Seconds,GapAfter,Sound\n' + '\n'.join(
+    '%s,Voice_%s,%s,%s,%s,' % (k, k, kind, s, g) for k, (kind, s, g, _t) in LINES.items())
+ok = unreal.DataTableFunctionLibrary.fill_data_table_from_csv_string(dt, csv)
+print('csv ok', ok, [str(n) for n in dt.get_row_names()])
+lib.save_asset(DT)
+
+# ---- DA_Item_Radio
+IT = '/Game/Buzuliyet/Survival/Items/DA_Item_Radio'
+if not lib.does_asset_exist(IT):
+    tools.create_asset('DA_Item_Radio', '/Game/Buzuliyet/Survival/Items', unreal.BuzItemDefinition, unreal.DataAssetFactory())
+item = unreal.load_asset(IT)
+item.set_editor_property('name_key', 'Item_Radio')
+item.set_editor_property('item_type', unreal.BuzItemType.GENERIC)
+item.set_editor_property('max_stack', 1)
+mesh = '/Game/Buzuliyet/Environment/Interiors/SM_I_HandRadio'
+if lib.does_asset_exist(mesh):
+    item.set_editor_property('world_mesh', unreal.load_asset(mesh))
+lib.save_asset(IT)
+print('narration content ready')

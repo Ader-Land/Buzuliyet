@@ -294,7 +294,10 @@ def layout_workshop(W, D, meta, rng):
 def layout_teahouse(W, D, meta, rng):
     xa, xb, ya, yb = -W / 2 + T, W / 2 - T, -D / 2 + T, D / 2 - T
     door_x = -W / 2 + meta['door_u']
-    r = Room(xa, xb, ya, yb, 0.0, [(door_x - 0.85, door_x + 0.85, ya, ya + 1.3)])
+    # keep-out for the stove that place_shelter_stove.py turns into a fire source (front-right corner, Blender frame)
+    r = Room(xa, xb, ya, yb, 0.0, [(door_x - 0.85, door_x + 0.85, ya, ya + 1.3), (xb - 1.1, xb, ya, ya + 1.2)])
+    r.add('Stove', xb - 0.55, ya + 0.6, 90, free=True)
+    r.add('Pipe2m', xb - 0.55, ya + 0.6, 0, z=0.9, scale=(1, 1, 1.15), ontop=True)
     r.add('Counter', 1.5, yb - 0.5, 270)
     r.add('Samovar', 2.2, yb - 0.5, 0, z=1.0, ontop=True)
     for x in (0.6, 1.5, 2.4):

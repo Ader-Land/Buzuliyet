@@ -51,5 +51,8 @@ public:
 	UPROPERTY() float StormClockSeconds = 0.f;
 	UPROPERTY() float NextStormStartSeconds = 900.f;
 
+	/** Voice lines already played, so the wake-up and one-shot thoughts never repeat after loading. */
+	UPROPERTY() TArray<FName> PlayedVoiceLines;
+
 	UPROPERTY() TArray<FBuzSavedActor> Actors;
 };

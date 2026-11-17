@@ -4,6 +4,7 @@
 #include "Components/TextBlock.h"
 #include "Core/BuzuliyetCharacter.h"
 #include "Interaction/BuzInteractionComponent.h"
+#include "Narration/BuzNarrationComponent.h"
 #include "Survival/BuzHintComponent.h"
 #include "Survival/BuzVitalsComponent.h"
 #include "UI/BuzText.h"
@@ -41,6 +42,13 @@ void UBuzHudWidget::NativeTick(const FGeometry& MyGeometry, float InDeltaTime)
 	if (const UBuzHintComponent* Hints = Character->GetHints())
 	{
 		HintText->SetText(Hints->GetActiveHint());
+	}
+
+	if (const UBuzNarrationComponent* Narration = Character->GetNarration())
+	{
+		SubtitleText->SetText(Narration->GetSubtitle());
+		// Radio lines are cooler in tone than the inner voice (placeholder colours until the art pass).
+		SubtitleText->SetColorAndOpacity(FSlateColor(Narration->GetSubtitleKind() == EBuzVoiceKind::Radio ? FLinearColor(0.75f, 0.88f, 1.f) : FLinearColor::White));
 	}
 
 	if (const UBuzInteractionComponent* Interaction = Character->GetInteraction())

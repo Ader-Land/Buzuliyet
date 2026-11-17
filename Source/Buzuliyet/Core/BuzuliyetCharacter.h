@@ -4,11 +4,13 @@
 #include "GameFramework/Character.h"
 #include "BuzuliyetCharacter.generated.h"
 
+class UBuzBreathComponent;
 class UBuzClothingComponent;
 class UBuzFeedbackComponent;
 class UBuzHintComponent;
 class UBuzInteractionComponent;
 class UBuzInventoryComponent;
+class UBuzNarrationComponent;
 class UBuzSleepComponent;
 class UBuzSurvivalSettings;
 class UBuzVitalsComponent;
@@ -33,6 +35,7 @@ public:
 	UBuzSleepComponent* GetSleep() const { return Sleep; }
 	UBuzHintComponent* GetHints() const { return Hints; }
 	UBuzFeedbackComponent* GetFeedback() const { return Feedback; }
+	UBuzNarrationComponent* GetNarration() const { return Narration; }
 
 protected:
 	virtual void BeginPlay() override;
@@ -77,6 +80,12 @@ protected:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Survival")
 	TObjectPtr<UBuzFeedbackComponent> Feedback;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Survival")
+	TObjectPtr<UBuzBreathComponent> Breath;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Narration")
+	TObjectPtr<UBuzNarrationComponent> Narration;
 
 	/** Tunable survival numbers (DA_SurvivalSettings). */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Survival")

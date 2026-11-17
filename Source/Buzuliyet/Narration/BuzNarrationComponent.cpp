@@ -1,0 +1,203 @@
+#include "Narration/BuzNarrationComponent.h"
+
+#include "Buzuliyet.h"
+#include "Components/AudioComponent.h"
+#include "Engine/DataTable.h"
+#include "Camera/PlayerCameraManager.h"
+#include "Kismet/GameplayStatics.h"
+#include "Sound/SoundBase.h"
+#include "UI/BuzText.h"
+
+UBuzNarrationComponent::UBuzNarrationComponent()
+{
+	PrimaryComponentTick.bCanEverTick = true;
+
+	// GDD "Ilk 10 dakika": radio wakes Araz, the first thought is "where is everyone?", then the rest of broadcast 1.
+	WakeSequence = { TEXT("Radio_B1_1"), TEXT("Wake_WhereIsEveryone"), TEXT("Radio_B1_2"), TEXT("Radio_B1_3") };
+	ColdLine = TEXT("Cold_Feeling");
+}
+
+void UBuzNarrationComponent::BeginPlay()
+{
+	Super::BeginPlay();
+
+	// Assets are looked up by path so the component also works before they exist (no startup error).
+	if (!VoiceLines)
+	{
+		VoiceLines = LoadObject<UDataTable>(nullptr, TEXT("/Game/Buzuliyet/Narration/DT_VoiceLines.DT_VoiceLines"), nullptr, LOAD_NoWarn);
+	}
+	if (!RadioStaticSound)
+	{
+		RadioStaticSound = LoadObject<USoundBase>(nullptr, TEXT("/Game/Buzuliyet/Audio/SW_RadioStatic.SW_RadioStatic"), nullptr, LOAD_NoWarn);
+	}
+	if (!VoiceLines)
+	{
+		UE_LOG(LogBuzuliyet, Warning, TEXT("Narration: DT_VoiceLines not found, no lines will play."));
+	}
+
+	// Waking up: the world fades in from black like opening eyes (only on a fresh start, before the wake-up has played).
+	if (WakeFadeSeconds > 0.f && WakeSequence.Num() > 0 && !Played.Contains(WakeSequence[0]))
+	{
+		if (APlayerCameraManager* Camera = UGameplayStatics::GetPlayerCameraManager(this, 0))
+		{
+			Camera->StartCameraFade(1.f, 0.f, WakeFadeSeconds, FLinearColor::Black, false, true);
+		}
+	}
+}
+
+void UBuzNarrationComponent::SetPlayedLines(const TArray<FName>& Lines)
+{
+	Played.Empty();
+	Played.Append(Lines);
+	ClearAll();
+}
+
+void UBuzNarrationComponent::QueueLine(FName LineId, bool bOnce)
+{
+	if (LineId.IsNone() || (bOnce && Played.Contains(LineId)))
+	{
+		return;
+	}
+	Queue.Add({ LineId, bOnce });
+}
+
+void UBuzNarrationComponent::QueueLines(const TArray<FName>& LineIds, bool bOnce)
+{
+	for (const FName& Id : LineIds)
+	{
+		QueueLine(Id, bOnce);
+	}
+}
+
+void UBuzNarrationComponent::ClearAll()
+{
+	Queue.Empty();
+	bSpeaking = false;
+	LineRemaining = 0.f;
+	GapRemaining = 0.f;
+	CurrentText = FText::GetEmpty();
+	if (StaticLoop)
+	{
+		StaticLoop->Stop();
+		StaticLoop = nullptr;
+	}
+	if (VoiceAudio)
+	{
+		VoiceAudio->Stop();
+		VoiceAudio = nullptr;
+	}
+}
+
+FText UBuzNarrationComponent::GetSubtitle() const
+{
+	return bSpeaking ? CurrentText : FText::GetEmpty();
+}
+
+void UBuzNarrationComponent::StartNext()
+{
+	while (Queue.Num() > 0)
+	{
+		const FQueued Next = Queue[0];
+		Queue.RemoveAt(0);
+		if (Next.bOnce && Played.Contains(Next.Id))
+		{
+			continue;
+		}
+
+		const FBuzVoiceLineRow* Row = VoiceLines ? VoiceLines->FindRow<FBuzVoiceLineRow>(Next.Id, TEXT("Narration")) : nullptr;
+		if (!Row)
+		{
+			UE_LOG(LogBuzuliyet, Warning, TEXT("Narration: no voice line row '%s'."), *Next.Id.ToString());
+			continue;
+		}
+
+		FText Text = BuzText::Get(*Row->TextKey.ToString());
+		CurrentKind = Row->Kind;
+		if (Row->Kind == EBuzVoiceKind::Radio)
+		{
+			Text = BuzText::Format(TEXT("Subtitle_Radio"), Text);
+			if (RadioStaticSound && !StaticLoop)
+			{
+				StaticLoop = UGameplayStatics::SpawnSound2D(this, RadioStaticSound, RadioStaticVolume, 1.f, 0.f, nullptr, false, false);
+			}
+		}
+		if (USoundBase* Voice = Row->Sound.LoadSynchronous())
+		{
+			VoiceAudio = UGameplayStatics::SpawnSound2D(this, Voice);
+		}
+
+		CurrentLine = Next.Id;
+		CurrentText = Text;
+		LineRemaining = Row->Seconds;
+		PendingGap = Row->GapAfter;
+		bSpeaking = true;
+		Played.Add(Next.Id);
+		OnLineStarted.Broadcast(Next.Id);
+		return;
+	}
+}
+
+void UBuzNarrationComponent::FinishCurrent()
+{
+	const FName Finished = CurrentLine;
+	bSpeaking = false;
+	CurrentText = FText::GetEmpty();
+	GapRemaining = PendingGap;
+
+	// Keep the static running only when another radio line follows right away.
+	bool bRadioNext = false;
+	if (Queue.Num() > 0 && VoiceLines)
+	{
+		if (const FBuzVoiceLineRow* NextRow = VoiceLines->FindRow<FBuzVoiceLineRow>(Queue[0].Id, TEXT("Narration")))
+		{
+			bRadioNext = NextRow->Kind == EBuzVoiceKind::Radio;
+		}
+	}
+	if (StaticLoop && !bRadioNext)
+	{
+		StaticLoop->FadeOut(0.5f, 0.f);
+		StaticLoop = nullptr;
+	}
+	OnLineFinished.Broadcast(Finished);
+}
+
+void UBuzNarrationComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
+{
+	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
+
+	if (!bWakeQueued)
+	{
+		WakeTimer += DeltaTime;
+		if (WakeTimer >= WakeDelaySeconds)
+		{
+			bWakeQueued = true;
+			QueueLines(WakeSequence, true);
+		}
+	}
+	else if (!bColdQueued && !ColdLine.IsNone())
+	{
+		AwakeSeconds += DeltaTime;
+		if (AwakeSeconds >= ColdLineAfterSeconds)
+		{
+			bColdQueued = true;
+			QueueLine(ColdLine, true);
+		}
+	}
+
+	if (bSpeaking)
+	{
+		LineRemaining -= DeltaTime;
+		if (LineRemaining <= 0.f)
+		{
+			FinishCurrent();
+		}
+	}
+	else if (GapRemaining > 0.f)
+	{
+		GapRemaining -= DeltaTime;
+	}
+	else if (Queue.Num() > 0)
+	{
+		StartNext();
+	}
+}

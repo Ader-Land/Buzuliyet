@@ -12,6 +12,7 @@
 #include "Serialization/MemoryReader.h"
 #include "Serialization/MemoryWriter.h"
 #include "Serialization/ObjectAndNameAsStringProxyArchive.h"
+#include "Narration/BuzNarrationComponent.h"
 #include "Survival/BuzClothingComponent.h"
 #include "Survival/BuzInventoryComponent.h"
 #include "Survival/BuzItemDefinition.h"
@@ -71,6 +72,11 @@ bool UBuzSaveSubsystem::SaveGame()
 		Data->Hunger = Vitals->GetMeter(EBuzMeter::Hunger);
 		Data->Thirst = Vitals->GetMeter(EBuzMeter::Thirst);
 		Data->Fatigue = Vitals->GetMeter(EBuzMeter::Fatigue);
+	}
+
+	if (const UBuzNarrationComponent* Narration = Pawn->GetNarration())
+	{
+		Data->PlayedVoiceLines = Narration->GetPlayedLines();
 	}
 
 	for (const FBuzInventorySlot& Slot : Pawn->GetInventory()->GetSlots())
@@ -237,6 +243,11 @@ bool UBuzSaveSubsystem::LoadGame()
 	if (UBuzVitalsComponent* Vitals = Pawn->GetVitals())
 	{
 		Vitals->RestoreMeters(Data->Heat, Data->Hunger, Data->Thirst, Data->Fatigue);
+	}
+
+	if (UBuzNarrationComponent* Narration = Pawn->GetNarration())
+	{
+		Narration->SetPlayedLines(Data->PlayedVoiceLines);
 	}
 
 	Pawn->GetCharacterMovement()->StopMovementImmediately();

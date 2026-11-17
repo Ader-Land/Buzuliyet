@@ -28,4 +28,6 @@ protected:
 	UPROPERTY(meta = (BindWidget)) TObjectPtr<UTextBlock> SecondaryPromptText;
 	UPROPERTY(meta = (BindWidget)) TObjectPtr<UProgressBar> HoldBar;
 	UPROPERTY(meta = (BindWidget)) TObjectPtr<UTextBlock> HintText;
+	/** Inner-voice and radio subtitles (bottom centre, above the prompt). */
+	UPROPERTY(meta = (BindWidget)) TObjectPtr<UTextBlock> SubtitleText;
 };

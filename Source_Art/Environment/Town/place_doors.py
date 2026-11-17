@@ -13,6 +13,8 @@ for a in list(eas.get_all_level_actors()):
 
 LEAF = unreal.load_asset('/Game/Buzuliyet/Environment/Kit/SM_Kit_Door_90')
 DOOR_CLS = unreal.load_class(None, '/Script/Buzuliyet.BuzDoor')
+FROZEN_CLS = unreal.load_class(None, '/Script/Buzuliyet.BuzFrozenDoor')
+ITEMS = '/Game/Buzuliyet/Survival/Items/'
 LEAF_W, LEAF_H = 0.88, 2.08
 
 # (type prefix) -> list of (u from the left corner or None for door_u, opening width, opening height, double)
@@ -28,7 +30,7 @@ SPEC = {
 }
 
 
-def hang(b, u, w, h, hinge_on_left, sign, label):
+def hang(b, u, w, h, hinge_on_left, sign, label, frozen=False):
     m = META[b['type']]
     a = math.radians(b['yaw'])
     ca, sa = math.cos(a), math.sin(a)
@@ -37,11 +39,19 @@ def hang(b, u, w, h, hinge_on_left, sign, label):
     x = b['x'] + lx * ca - ly * sa
     y = b['y'] + lx * sa + ly * ca
     leaf_w = w - 0.04
-    d = eas.spawn_actor_from_class(DOOR_CLS, unreal.Vector(x * 100, y * 100, (b['z'] + 0.04) * 100),
+    d = eas.spawn_actor_from_class(FROZEN_CLS if frozen else DOOR_CLS, unreal.Vector(x * 100, y * 100, (b['z'] + 0.04) * 100),
                                    unreal.Rotator(roll=0, pitch=0, yaw=b['yaw'] + (0 if hinge_on_left else 180)))
     d.set_actor_scale3d(unreal.Vector(leaf_w / LEAF_W, 1.0, (h - 0.03) / LEAF_H))
     d.get_component_by_class(unreal.StaticMeshComponent).set_static_mesh(LEAF)
     d.set_editor_property('default_swing_sign', sign)
+    if frozen == 'family':
+        # the family house door: ice too thick for hot water; stays shut until the market's heat source (Phase 5)
+        d.set_editor_property('stuck_line', 'FamilyDoor_Stuck')
+    elif frozen:
+        # Araz's own door: jammed by ice from outside. Hot water (the melted-snow cup) frees it; the hand radio must be in the pocket first.
+        d.set_editor_property('thaw_item', unreal.load_asset(ITEMS + 'DA_Item_CupWater'))
+        d.set_editor_property('required_item', unreal.load_asset(ITEMS + 'DA_Item_Radio'))
+        d.set_editor_property('lines_after_open', ['Radio_B2_1', 'Radio_B2_2'])
     d.set_actor_label(label)
     d.set_folder_path('Town/Doors')
     return d
@@ -61,7 +71,7 @@ for b in L['buildings']:
             hang(b, u - w / 2 + 0.02, half, h, True, 1.0, '%s_DoorL_%d' % (tag, count))
             hang(b, u + w / 2 - 0.02, half, h, False, 1.0, '%s_DoorR_%d' % (tag, count))
         else:
-            hang(b, u - w / 2 + 0.02, w, h, True, 1.0, '%s_Door_%d' % (tag, count))
+            hang(b, u - w / 2 + 0.02, w, h, True, 1.0, '%s_Door_%d' % (tag, count), frozen={'ArazHouse': True, 'FamilyHouse': 'family'}.get(b['tag'], False))
         count += 1
 les.save_current_level()
 print('doors hung for', count, 'openings;', len([a for a in eas.get_all_level_actors() if a.get_folder_path() == 'Town/Doors']), 'leaves')

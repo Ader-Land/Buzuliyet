@@ -8,14 +8,14 @@
 
 - [ ] Araz'ın evi iç mekanı: yatak odası, soba odası, giriş; foto-gerçekçi malzeme, ışık, dekor
 - [ ] Araz'ın evi dış cephesi ve sokak (kapıda ailenin donmuş el izleri)
-- [ ] Uyanış sekansı: radyo sesi, nefes buharı, ilk iç ses, ısı düşüşü
-- [ ] Dolaptan giysi, el radyosu alma (radyo olmadan çıkış engeli)
+- [ ] Uyanış sekansı: radyo sesi, nefes buharı, ilk iç ses, ısı düşüşü. Yapıldı: karartmadan açılma (3,5 sn), Yayın 1 + "Herkes nerede?" + ilk üşüme satırı, `UBuzBreathComponent` nefes bulutları (dışarıda güçlü, evde hafif, ateş yanında yok; yer tutucu küre görünümü, Niagara sürümü efekt turunda). Açık: gözle kontrol (nefes bulutu ve iç mekân karanlığı), ısı düşüşü ayarı tempo testinde
+- [ ] Dolaptan giysi, el radyosu alma (radyo olmadan çıkış engeli). Yapıldı: `DA_Item_Radio` + `SM_I_HandRadio`, yatak odasındaki sandığın ucunda (E ile alınır, PIE'de doğrulandı). Açık: radyo olmadan çıkış engeli (kapı adımında, `Voice_Radio_Missing`)
 - [ ] Soba yakma, kar eritme, konserve ısıtma akışı (FPS kolları animasyonlarıyla)
-- [ ] Araz'ın kapısının buzla sıkışması: sıcak su dökme ve kapı açılışı
-- [ ] Dışarı çıkış anı: donmuş kasaba, ayak izleri (meydan → aile evi), ısı baskısı başlar
-- [ ] Meydan ve aile evine giden yolun ilk cilalı geçişi; meydandaki çay ocağı sobası (ara sığınak ve kayıt noktası)
-- [ ] Yayın 1 (uyanış) ve Yayın 2 (evden ilk çıkış) ile iç ses satırları, yer tutucu sesle (Faz 7'de son hali)
-- [ ] Aile evi dış cephesi: donmuş kapı, pencerede yanan gaz lambası
+- [ ] Araz'ın kapısının buzla sıkışması: sıcak su dökme ve kapı açılışı. Yapıldı: `ABuzFrozenDoor` (kapı kenarında buz şeritleri, radyo yoksa "Radyoyu almadan…", suyu yoksa "Bu kapı neden açılmıyor?", sıcak su kabı 2,5 sn basılı tutulunca dökülür, buz 4 sn'de erir, kapı açılır, Yayın 2 çalar); PIE'de zincir doğrulandı. Açık: basılı tutma ve görsel kullanıcı gözüyle
+- [ ] Dışarı çıkış anı: donmuş kasaba, ayak izleri (meydan → aile evi), ısı baskısı başlar. Yapıldı (`place_exit_scene.py`): Araz'ın kapısında ve yanındaki duvarda 8 donmuş el izi, kapıdan meydana ve aile evi kapısına ~630 net bot izi (`T_Handprint`, `T_Footprint`, `M_Marks`). Açık: gözle kontrol (boyut, görünürlük)
+- [ ] Meydan ve aile evine giden yolun ilk cilalı geçişi; meydandaki çay ocağı sobası (ara sığınak ve kayıt noktası). Yapıldı: çay ocağına soba (`SM_I_Stove`) + `ABuzFireSource` kayıt noktası + 6 odun; odun ekle, yak, kaydet akışı PIE'de çalıştı. Açık: yolun cilalı geçişi, yanma görünümü
+- [ ] Yayın 1 (uyanış) ve Yayın 2 (evden ilk çıkış) ile iç ses satırları, yer tutucu sesle (Faz 7'de son hali). Yapıldı: `UBuzNarrationComponent` + `DT_VoiceLines` + HUD `SubtitleText` + üretilen cızırtı `SW_RadioStatic` (`Source_Art/Audio/make_radio_static.py`); Yayın 1 + "Herkes nerede?" + ilk üşüme PIE'de sırayla çalıştı, oynanan satırlar kayda girer. Açık: Yayın 2 tetikleyicisi (dış kapı), satır metinleri taslak (kullanıcı onayı)
+- [ ] Aile evi dış cephesi: donmuş kapı, pencerede yanan gaz lambası. Yapıldı: kapı `ABuzFrozenDoor` (sıcak suyla açılmaz; deneyince "Bu buz sıcak suyla çözülmez…" taslak iç ses); eritme Faz 5'te (market gaz ocağı). Lamba önceden vardı
 - [ ] 10 dakikalık tempo testi; tablodaki zamanlarla karşılaştırma ve ayar
 - [ ] Teknik kalite çıtası belgesi: poly bütçesi, doku çözünürlüğü, ışık yaklaşımı (CLAUDE.md'ye özetlenir)
 - [ ] Öğretimin ekran yazısı olmadan çalıştığının doğrulanması (iç ses, çevre, doğal engel)
