@@ -1,0 +1,101 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Blueprint/UserWidget.h"
+#include "Engine/DataAsset.h"
+#include "Fonts/SlateFontInfo.h"
+#include "Styling/SlateBrush.h"
+#include "BuzUIStyle.generated.h"
+
+class UFont;
+class UMaterialInterface;
+class UTexture2D;
+class UUserWidget;
+
+/**
+ * The look of every screen ("ice and ember"): colours, fonts, icons and the HUD visibility rules, in one data asset
+ * (DA_UIStyle) so the art pass never touches code. Widgets read it through Get().
+ */
+UCLASS(BlueprintType)
+class BUZULIYET_API UBuzUIStyle : public UPrimaryDataAsset
+{
+	GENERATED_BODY()
+
+public:
+	UBuzUIStyle();
+
+	/** DA_UIStyle, or built-in defaults when the asset is missing. */
+	static const UBuzUIStyle* Get();
+
+	/** Rounded panel/tile brush: fill, 1-2 px outline, corner radius in px. */
+	static FSlateBrush RoundedBrush(const FLinearColor& Fill, const FLinearColor& Outline, float OutlineWidth, float Radius);
+
+	/** Display name of the keyboard key bound to an input action (falls back to the first key), for on-screen key caps. */
+	static FText KeyLabel(const class APlayerController* PC, const class UInputAction* Action);
+
+	FSlateFontInfo DisplayFontInfo(int32 Size, FName Typeface = TEXT("Regular")) const;
+	FSlateFontInfo BodyFontInfo(int32 Size, FName Typeface = TEXT("Regular")) const;
+
+	// ---- colours
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Colour") FLinearColor Panel;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Colour") FLinearColor Text;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Colour") FLinearColor Secondary;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Colour") FLinearColor Muted;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Colour") FLinearColor Warm;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Colour") FLinearColor Danger;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Colour") FLinearColor HeatColor;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Colour") FLinearColor HungerColor;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Colour") FLinearColor ThirstColor;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Colour") FLinearColor FatigueColor;
+	/** Unfilled part of a meter ring. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Colour") FLinearColor RingTrack;
+
+	// ---- fonts (OFL: Oswald for headings and labels, Barlow for running text)
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Font") TObjectPtr<UFont> DisplayFont;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Font") TObjectPtr<UFont> BodyFont;
+
+	// ---- materials
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Material") TObjectPtr<UMaterialInterface> RingMaterial;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Material") TObjectPtr<UMaterialInterface> ScrimMaterial;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Material") TObjectPtr<UMaterialInterface> FrostMaterial;
+
+	// ---- screens
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Screen") TSoftClassPtr<UUserWidget> MainMenuClass;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Screen") TSoftClassPtr<UUserWidget> PauseMenuClass;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Screen") TSoftClassPtr<UUserWidget> SettingsClass;
+
+	// ---- icons (game-icons.net, CC BY 3.0)
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Icon") TObjectPtr<UTexture2D> HeatIcon;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Icon") TObjectPtr<UTexture2D> HungerIcon;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Icon") TObjectPtr<UTexture2D> ThirstIcon;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Icon") TObjectPtr<UTexture2D> FatigueIcon;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Icon") TObjectPtr<UTexture2D> RadioIcon;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Icon") TObjectPtr<UTexture2D> SaveIcon;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Icon") TObjectPtr<UTexture2D> TrendUpIcon;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Icon") TObjectPtr<UTexture2D> TrendDownIcon;
+
+	// ---- HUD rules (GDD "Arayuz": meters fade away while full and steady)
+	/** A meter stays visible while its value (0-1) is below this. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "HUD", meta = (ClampMin = "0.0", ClampMax = "1.0")) float VitalVisibleBelow = 0.6f;
+	/** A meter shows while it changes faster than this many points per minute. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "HUD", meta = (ClampMin = "0.0")) float VitalShowRatePerMinute = 3.f;
+	/** Below this the ring turns to the danger colour and pulses. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "HUD", meta = (ClampMin = "0.0", ClampMax = "1.0")) float VitalCriticalBelow = 0.25f;
+	/** Seconds a meter lingers after the reason to show it is gone. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "HUD", meta = (ClampMin = "0.0")) float VitalLingerSeconds = 4.f;
+	/** Seconds all meters show after the game starts. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "HUD", meta = (ClampMin = "0.0")) float VitalStartupSeconds = 6.f;
+	/** Heat change (points per minute) that shows the warming/cooling arrow. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "HUD", meta = (ClampMin = "0.0")) float HeatTrendRatePerMinute = 1.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "HUD", meta = (ClampMin = "0.01")) float FadeSeconds = 0.4f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "HUD", meta = (ClampMin = "0.01")) float SubtitleFadeSeconds = 0.25f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "HUD", meta = (ClampMin = "0.1")) float SaveToastSeconds = 2.5f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "HUD") int32 PromptFontSize = 18;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "HUD") int32 KeyFontSize = 14;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "HUD") int32 SubtitleFontSize = 24;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "HUD") int32 ToastFontSize = 15;
+
+	/** Edge frost on screen at full cold (0-1 of the post-process amount). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Screen", meta = (ClampMin = "0.0", ClampMax = "1.0")) float FrostAtFullCold = 1.f;
+};

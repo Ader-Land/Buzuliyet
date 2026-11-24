@@ -8,7 +8,8 @@ namespace BuzText
 
 	FText Get(const TCHAR* Key)
 	{
-		return FText::FromStringTable(TableId, Key);
+		// fully load on first use: formatted texts read the entry at once and would keep the missing-entry marker
+		return FText::FromStringTable(TableId, Key, EStringTableLoadingPolicy::FindOrFullyLoad);
 	}
 
 	FText Format(const TCHAR* Key, const FText& Arg0)

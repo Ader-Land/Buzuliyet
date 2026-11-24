@@ -8,7 +8,7 @@
 
 - [ ] Performans: hedef güçlü PC üzerinde profil; Lumen/Nanite/VSM, volumetrik bulut ve kar efektleri için bütçe ve ayar
 - [ ] Ölçeklenebilirlik ayarları (grafik seçenekleri) ve kare hızı hedefi kararı
-- [ ] Ana menü: yeni oyun, devam, ayarlar (ses, grafik, fare hassasiyeti), çıkış; Türkçe ses ve altyazı
+- [ ] Ana menü: yeni oyun, devam, ayarlar (ses, grafik, fare hassasiyeti), çıkış; Türkçe ses ve altyazı. (2026-11-24: menü, duraklatma ve ayarlar Faz 4 UI elden geçirmede yapıldı; burada kalan: son cila, ses kategorileri, gamepad testi)
 - [ ] Gamepad ve klavye-fare tam test (gamepad Faz 0'da donanım olmadığı için hiç denenmedi)
 - [ ] Kayıt sisteminin dayanıklılık testi (bozuk kayıt, çıkış anı, uyku otomatik kaydı)
 - [ ] Soft-lock ve kenar durum testleri (envanter dolu, kaynak tükenmiş, sıra dışı bölge gezimi)

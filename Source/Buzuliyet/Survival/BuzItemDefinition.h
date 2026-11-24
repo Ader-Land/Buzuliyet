@@ -6,6 +6,7 @@
 #include "BuzItemDefinition.generated.h"
 
 class UStaticMesh;
+class UTexture2D;
 
 /** Static description of an item type. One DA_Item_* asset per item. */
 UCLASS(BlueprintType)
@@ -33,6 +34,14 @@ public:
 	/** Items per inventory slot. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Item", meta = (ClampMin = "1"))
 	int32 MaxStack = 1;
+
+	/** Inventory icon (white on transparent; tinted by the UI). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Item")
+	TObjectPtr<UTexture2D> Icon;
+
+	/** Key of a one-line description in ST_UI (Araz's own words), shown in the inventory detail panel. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Item")
+	FName DescriptionKey;
 
 	/** Mesh used when the item lies in the world. A gray-box cube is used when empty. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Item")

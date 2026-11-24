@@ -140,7 +140,7 @@ Hayatta kalma orta derinliktedir: dört ölçer, basit hazırlık mekanikleri ve
 | Ölüm ve kayıt | Donarak ölürse son kayıt noktasından devam edilir; kayıt noktaları ateş ve sığınak yerleridir |
 | İç ses | Araz durumunu ve duygusunu söyler ("Üşüyorum"); yönlendirme yalnızca oyuncu uzun süre takılırsa devreye girer |
 
-Isı oyunun baskın ölçeridir ve en hızlı düşen değerdir; açlık, susuzluk ve yorgunluk daha yavaş işler ve ısıyı destekler (örneğin su, kar eritmek için ateş ister; yorgunluk yatakta uyuyarak giderilir). Ölçerler klasik çubuklarla gösterilir; kritik eşiğe yaklaşınca ekran efektleri devreye girer (bkz. Arayüz).
+Isı oyunun baskın ölçeridir ve en hızlı düşen değerdir; açlık, susuzluk ve yorgunluk daha yavaş işler ve ısıyı destekler (örneğin su, kar eritmek için ateş ister; yorgunluk yatakta uyuyarak giderilir). Ölçerler bağlama duyarlı simgeli halkalarla gösterilir; kritik eşiğe yaklaşınca ekran efektleri devreye girer (bkz. Arayüz).
 
 **Isı zorluğu ve kaynaklar.** Isı dengeli ayarlıdır: dışarıda 5-8 dakikalık güvenli bir aralık, bina içinde yavaş düşüş, ateş yanında hızlı toparlanma; her çıkış planlı bir sefer gibi hissedilir. Kaynaklar orta kıtlıktadır: her bölgede yeterli yiyecek ve yakıt bulunur ama taşıma kapasitesi (10-12 slotluk envanter, her eşya bir slot) ve yakıt sınırlıdır. Ateş sabit noktalarda (soba, şömine) yakılır ve kayıt noktasıdır; küçük bir taşınabilir gaz ocakla geçici sığınma yapılabilir. Rüzgar korunmasız ateşi söndürür.
 
@@ -183,13 +183,14 @@ Anlatım iki katmana ayrılır: iç ses oynanışı, radyo dünyayı ve mesajı 
 
 ## Arayüz ve geri bildirim
 
-Ölçerler klasik çubuklarla gösterilir; eşik yaklaştıkça aynı değerleri okuyan ekran efektleri oyuncuyu uyarır.
+Arayüz minimal ve bağlama duyarlıdır (karar, 2026-11-24): HUD çoğu zaman görünmez, tehlike önce ekran kenarında ve iç seste hissedilir. Ölçerler simgeli halkalarla gösterilir; eşik yaklaştıkça aynı değerleri okuyan ekran efektleri oyuncuyu uyarır.
 
-- **HUD:** Isı, açlık, susuzluk ve yorgunluk için net çubuklar; en anlaşılır ve yapımı en kolay çözüm.
-- **Eşik efektleri:** Isı düşerken nefes buharı, titreme ve kenarlardan buzlanan görüntü; açlık ve susuzlukta bulanıklık ve mide guruldaması, yorgunlukta göz kapaklarının düşmesi ve mikro uyku gibi ses ve görüntü geri bildirimleri.
-- **İç ses:** Kritik eşiklerde Araz sesli uyarır; çubuk ve efektle birlikte üçlü geri bildirim oluşur.
-- **Envanter ve giysi:** Slot tabanlı sınırlı envanter (10-12 slot), her eşya bir slot; menüde sade, dört slotlu giysi ekranı.
-- **Menü ve ayarlar:** Ana menü (yeni oyun, devam, ayarlar, çıkış); ses, grafik ve fare hassasiyeti ayarları; Türkçe ses ve altyazı. Kapsam bilinçli olarak minimumda tutulur.
+- **Görsel dil ("buz ve kor"):** Koyu arduvaz panel `#0E141B` (%70, arkası bulanık), kırağı beyazı metin `#E8F1F7`, buz mavisi ikincil `#9CC3DA`, kor turuncusu sıcaklık ve seçim `#E8A25A`, tehlike `#D9583B` (yalnızca kritikte). Ölçer renkleri doygunluğu düşük: açlık `#C9A66B`, susuzluk `#7FB2D9`, yorgunluk `#A79BC4`. İnce kırağı kenar, 4-8 px köşe, yavaş solmalar (0,25-0,4 sn), zıplama ve sallanma yok. Yazı tipleri: başlıklar Oswald, gövde Barlow (ikisi de OFL, Türkçe harfler tam). Simgeler game-icons.net (CC BY 3.0, jenerikte atıf). Tüm değerler `DA_UIStyle`'dan okunur.
+- **HUD:** Sol altta dört simgeli halka (ısı, açlık, susuzluk, yorgunluk). Bir ölçer dolu ve sabitse solar; eşiğin (%60) altına inince, hızlı değişince ya da oturumun ilk saniyelerinde görünür; %25 altında halka tehlike renginde yavaşça nabız atar. Isı halkasının yanında ısınma/soğuma oku. Ortada küçük nokta nişangâh; etkileşimli bir şeye bakınca büyür, altında tuş kapağı ve eylem adı çıkar; basılı tutma nişangâh çevresinde halka olarak dolar. Altyazı alt ortada yumuşak bir şeritte: iç ses italik, radyo satırı radyo simgesi ve buz mavisi tonla (önek yok). Kayıt bildirimi sağ altta simge ve "Kaydedildi" (2,5 sn).
+- **Eşik efektleri:** Isı düşerken nefes buharı, titreme ve kenarlardan içeri buzlanan görüntü (`M_PP_Frost`); açlık ve susuzlukta bulanıklık ve mide guruldaması, yorgunlukta göz kapaklarının düşmesi ve mikro uyku gibi ses ve görüntü geri bildirimleri.
+- **İç ses:** Kritik eşiklerde Araz sesli uyarır; halka ve efektle birlikte üçlü geri bildirim oluşur. Soğukta uyumak reddedilince "Burada uyursam donarım." satırı gelir.
+- **Envanter ve giysi:** Tek ekranda üç panel, arkada bulanık dünya: solda siluet etrafında dört giysi yuvası ve toplam koruma, ortada 10 yuvalı çanta (simge, yığın sayısı, şarj şeridi), sağda seçili eşyanın büyük simgesi, adı, kısa açıklaması (Araz'ın sesiyle, çözüm öğretmez), değerleri ve tuş ipuçlu eylem butonu. Fare, klavye (yön/WASD, E/Enter) ve gamepad ile gezilir.
+- **Menü ve ayarlar:** Ana menü ayrı haritada (`L_MainMenu`): donmuş kasabanın gece görüntüsü üstünde yavaş kayan kamera; oyun adı, slogan ve Devam (kayıt varsa) / Yeni oyun / Ayarlar / Çıkış. Esc duraklatma menüsü oyunu durdurur: Oyuna dön / Ayarlar / Son kayda dön / Ana menü / Çıkış (envanter oyunu durdurmaz). Ayarlar: grafik kalitesi, ekran modu, dikey eşitleme, ses düzeyi, fare hassasiyeti, dikey bakışı ters çevirme, altyazı boyutu (`GameUserSettings.ini`). Ses kategorileri (müzik/efekt/diyalog) ses sistemi gelince eklenir. Türkçe ses ve altyazı. Kapsam bilinçli olarak minimumda tutulur.
 
 ## Açılış sinematiği
 
@@ -254,6 +255,7 @@ Bu değerler prototipte ayarlanmak üzere ilk tahminlerdir. Ölçerler 0-100 ara
 | Gün/gece döngüsü | 20 dakika (yaklaşık 13 dakika gündüz, 7 dakika gece); oyun sabah başlar |
 | Fırtınalar | Yaklaşık 12 dakikada bir, 2 dakika sürer, 30 saniye önceden rüzgar ve radyo uyarısı; whiteout görüş mesafesi yaklaşık 8 metre, yürümede %30 yavaşlama |
 | Ölüm ve kayıt | Isı 0'da ölüm; son kayıt noktasından devam; kayıt ateş noktasına etkileşimle ya da yatakta uyuyunca otomatik |
+| HUD görünürlüğü | Ölçer halkası 60'ın altında ya da 3/dk'dan hızlı değişirken görünür; dolu ve sabitken 4 sn sonra 0,4 sn'de solar; oturumun ilk 6 sn'si hepsi görünür; 25'in altında kritik (tehlike rengi, nabız); ısı oku 1/dk'dan hızlı değişimde; kayıt bildirimi 2,5 sn |
 
 **Yorgunluk ve uyku değerleri (taslak).** Yorgunluk gündüz yaklaşık -1,2/dk, gece yaklaşık -2/dk düşer. 40'ın altında yürüme hızı %10 azalır ve ekran kenarları bulanıklaşır; 20'nin altında yürüme hızı %20 azalır ve ısı kaybı x1,3 olur; 0'da mikro uykular başlar (yaklaşık 3 saniyelik kontrol kaybı, tekrarlar). Uyku yorgunluğu 100'e getirir, yaklaşık 6-8 oyun saati ilerletir (gerçekte 20-30 saniyelik karartma), açlığı ve susuzluğu yaklaşık 10'ar puan düşürür ve bir soba odunu tüketir.
 
@@ -312,7 +314,7 @@ Bu değerler prototipte ayarlanmak üzere ilk tahminlerdir. Ölçerler 0-100 ara
 | Ses | Ortam (rüzgar, buz çatırtısı, yüzeylere göre adımlar), ateş, kapı/kepenk, jeneratör, araç motoru, radyo cızırtısı, nefes ve titreme |
 | Ses, replikler | İç ses (yaklaşık 30-40), radyo (6), kasaba halkı kayıtları (5), ailenin mesajı (5 satır), epilog anlatıcısı (yaklaşık 9 cümle) |
 | Müzik | 3 parça: açılış sinematiği, boş ev, final |
-| Arayüz | Ölçer çubukları, envanter, giysi ekranı, menü, altyazı, krediler ve kaynak listesi |
+| Arayüz | Ölçer halkaları, envanter, giysi ekranı, ana menü, duraklatma, ayarlar, altyazı, krediler ve kaynak listesi |
 
 ## Metin taslakları
 

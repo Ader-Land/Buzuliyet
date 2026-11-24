@@ -47,29 +47,39 @@ ang = math.radians(araz['yaw'])
 out = (-math.sin(ang), math.cos(ang))                 # building front = outside direction
 side = (math.cos(ang), math.sin(ang))                 # along the front wall
 door = next(a for a in eas.get_all_level_actors() if a.get_actor_label() == 'ArazHouse_Door_0')
+leaf = next(c for c in door.get_components_by_class(unreal.StaticMeshComponent) if c.get_name() == 'Leaf')
 dp = door.get_actor_location()
 door_x, door_y = dp.x / M, dp.y / M
 fz = araz['z']
+# the leaf runs from the hinge (door actor origin) along the door's forward axis for 0.9 m; measure along that, not the
+# building's yaw (that sign put the "door" prints on the wall and two "wall" prints in the open doorway)
+fwd = door.get_actor_forward_vector()
+side = (fwd.x, fwd.y)
 # (offset along the wall from the hinge in metres, height above the floor, tilt degrees, on the door leaf?)
-HANDS = [(-0.25, 1.05, -8, True), (-0.55, 1.42, 6, True), (-0.38, 1.7, -14, True), (-0.70, 0.95, 12, True),
-         (0.55, 1.25, 5, False), (0.85, 1.55, -10, False), (-1.55, 1.3, 9, False), (-1.85, 1.0, -7, False)]
+HANDS = [(0.25, 1.05, -8, True), (0.55, 1.42, 6, True), (0.38, 1.7, -14, True), (0.70, 0.95, 12, True),
+         (-0.35, 1.25, 5, False), (-0.65, 1.55, -10, False), (1.30, 1.3, 9, False), (1.60, 1.0, -7, False)]
 hands = 0
 for (along, height, tilt, on_door) in HANDS:
     off = 0.012 if on_door else 0.0
-    px = door_x + side[0] * along + out[0] * (0.13 if on_door else 0.16 + off)
-    py = door_y + side[1] * along + out[1] * (0.13 if on_door else 0.16 + off)
+    # SM_Kit_Door_90 is 12 cm thick (outer face 6 cm out); the wall face is 15 cm out
+    px = door_x + side[0] * along + out[0] * (0.067 if on_door else 0.16 + off)
+    py = door_y + side[1] * along + out[1] * (0.067 if on_door else 0.16 + off)
     n = unreal.Vector(out[0], out[1], 0.0)
     rot = unreal.MathLibrary.make_rot_from_zx(n, unreal.Vector(0, 0, 1))
     rot = unreal.Rotator(roll=rot.roll + tilt, pitch=rot.pitch, yaw=rot.yaw)
     s = eas.spawn_actor_from_class(unreal.StaticMeshActor, V(px * M, py * M, (fz + height) * M), rot)
     s.static_mesh_component.set_static_mesh(plane)
     s.static_mesh_component.set_material(0, hand_mat)
-    s.static_mesh_component.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
+    # the profile is what gets saved; set_collision_enabled alone left BlockAll and the prints blocked the doorway
+    s.static_mesh_component.set_collision_profile_name('NoCollision')
     s.static_mesh_component.set_cast_shadow(False)
+    s.static_mesh_component.set_mobility(unreal.ComponentMobility.MOVABLE)
     sc = R.uniform(0.22, 0.27)
     s.set_actor_scale3d(V(sc, sc, 1))
     s.set_actor_label('HandPrint_%d' % hands)
     s.set_folder_path(FOLDER)
+    if on_door:   # swing with the leaf instead of hanging in the open doorway
+        s.attach_to_component(leaf, '', unreal.AttachmentRule.KEEP_WORLD, unreal.AttachmentRule.KEEP_WORLD, unreal.AttachmentRule.KEEP_WORLD, False)
     hands += 1
 
 # ------------------------------------------------------------------ boot prints along the road from Araz's door to the family house
@@ -129,7 +139,10 @@ def tea_world(lx_, ly_, lz_):
 
 
 wood, lighter = unreal.load_asset(ITEMS + 'DA_Item_Wood'), unreal.load_asset(ITEMS + 'DA_Item_Lighter')
-stove = eas.spawn_actor_from_class(unreal.load_class(None, '/Script/Buzuliyet.BuzFireSource'), tea_world(lx, ly, 0.45), unreal.Rotator(roll=0, pitch=0, yaw=tea['yaw']))
+stove = eas.spawn_actor_from_class(unreal.load_class(None, '/Script/Buzuliyet.BuzFireSource'), tea_world(lx, ly, 0.0), unreal.Rotator(roll=0, pitch=0, yaw=tea['yaw']))
+# the working stove itself (base-centred); furnish_interiors.py leaves the tea house's decorative SM_I_Stove out
+stove.get_component_by_class(unreal.StaticMeshComponent).set_static_mesh(unreal.load_asset('/Game/Buzuliyet/Environment/Items/SM_Item_Stove'))
+stove.set_actor_scale3d(V(1, 1, 1))
 stove.set_editor_property('accepted_fuel', [wood])
 stove.set_editor_property('lighter_item', lighter)
 stove.set_editor_property('is_save_point', True)

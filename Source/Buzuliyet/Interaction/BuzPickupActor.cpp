@@ -7,6 +7,11 @@
 #include "UI/BuzText.h"
 #include "UObject/ConstructorHelpers.h"
 
+namespace
+{
+	constexpr float GrayBoxScale = 0.3f;
+}
+
 ABuzPickupActor::ABuzPickupActor()
 {
 	PrimaryActorTick.bCanEverTick = false;
@@ -20,7 +25,7 @@ ABuzPickupActor::ABuzPickupActor()
 	{
 		Mesh->SetStaticMesh(CubeFinder.Object);
 	}
-	Mesh->SetRelativeScale3D(FVector(0.3f));
+	Mesh->SetRelativeScale3D(FVector(GrayBoxScale));
 }
 
 void ABuzPickupActor::OnConstruction(const FTransform& Transform)
@@ -29,6 +34,11 @@ void ABuzPickupActor::OnConstruction(const FTransform& Transform)
 	if (Item && Item->WorldMesh)
 	{
 		Mesh->SetStaticMesh(Item->WorldMesh);
+		// The 0.3 default only sizes the 1 m gray-box cube; a real mesh is modelled at true size (it shrank the radio to 8 cm).
+		if (GetActorScale3D().Equals(FVector(GrayBoxScale)))
+		{
+			SetActorScale3D(FVector::OneVector);
+		}
 	}
 }
 

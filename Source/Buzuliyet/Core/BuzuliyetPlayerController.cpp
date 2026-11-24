@@ -11,10 +11,23 @@
 #include "EnhancedInputSubsystems.h"
 #include "UI/BuzHudWidget.h"
 #include "UI/BuzInventoryScreenWidget.h"
+#include "UI/BuzMenuWidget.h"
+#include "UI/BuzUIStyle.h"
+#include "InputAction.h"
+#include "Framework/Application/SlateApplication.h"
 
 void ABuzuliyetPlayerController::BeginPlay()
 {
 	Super::BeginPlay();
+
+	if (IsLocalController())
+	{
+		// The main menu leaves the viewport in UI-only mode with focus on its (now destroyed) widget; without this the
+		// keyboard never reaches the game after "Yeni oyun"/"Devam".
+		SetInputMode(FInputModeGameOnly());
+		SetShowMouseCursor(false);
+		FSlateApplication::Get().SetAllUserFocusToGameViewport();
+	}
 
 	if (IsLocalController() && HudWidgetClass)
 	{
@@ -35,6 +48,14 @@ void ABuzuliyetPlayerController::SetupInputComponent()
 		if (InventoryAction)
 		{
 			EnhancedInput->BindAction(InventoryAction, ETriggerEvent::Started, this, &ABuzuliyetPlayerController::ToggleInventory);
+		}
+		if (!PauseAction)
+		{
+			PauseAction = LoadObject<UInputAction>(nullptr, TEXT("/Game/Buzuliyet/Core/Input/IA_Pause.IA_Pause"), nullptr, LOAD_NoWarn);
+		}
+		if (PauseAction)
+		{
+			EnhancedInput->BindAction(PauseAction, ETriggerEvent::Started, this, &ABuzuliyetPlayerController::HandlePausePressed);
 		}
 	}
 }
@@ -59,6 +80,8 @@ void ABuzuliyetPlayerController::ToggleInventory()
 		SetIgnoreLookInput(true);
 		FInputModeGameAndUI Mode;
 		Mode.SetHideCursorDuringCapture(false);
+		// the screen takes the keyboard (arrows select, E uses, Esc closes); Tab still reaches the game to close it
+		Mode.SetWidgetToFocus(InventoryScreen->TakeWidget());
 		SetInputMode(Mode);
 	}
 	else
@@ -71,6 +94,52 @@ void ABuzuliyetPlayerController::ToggleInventory()
 		bInventoryOpen = false;
 		SetShowMouseCursor(false);
 		SetIgnoreLookInput(false);
+		SetInputMode(FInputModeGameOnly());
+	}
+}
+
+void ABuzuliyetPlayerController::HandlePausePressed()
+{
+	if (bInventoryOpen)
+	{
+		ToggleInventory();
+		return;
+	}
+	SetPauseMenuOpen(!bPauseOpen);
+}
+
+void ABuzuliyetPlayerController::SetPauseMenuOpen(bool bOpen)
+{
+	if (bOpen == bPauseOpen)
+	{
+		return;
+	}
+	if (bOpen)
+	{
+		UClass* MenuClass = UBuzUIStyle::Get()->PauseMenuClass.LoadSynchronous();
+		PauseMenu = MenuClass ? CreateWidget<UBuzMenuWidget>(this, MenuClass) : nullptr;
+		if (!PauseMenu)
+		{
+			return;
+		}
+		PauseMenu->AddToViewport(50);
+		bPauseOpen = true;
+		SetPause(true);
+		SetShowMouseCursor(true);
+		FInputModeUIOnly Mode;
+		Mode.SetWidgetToFocus(PauseMenu->TakeWidget());
+		SetInputMode(Mode);
+	}
+	else
+	{
+		if (PauseMenu)
+		{
+			PauseMenu->RemoveFromParent();
+			PauseMenu = nullptr;
+		}
+		bPauseOpen = false;
+		SetPause(false);
+		SetShowMouseCursor(false);
 		SetInputMode(FInputModeGameOnly());
 	}
 }

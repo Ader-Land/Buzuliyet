@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "name": "WBP_Hud",
+  "parentClass": "/Script/Buzuliyet.BuzHudWidget",
+  "metadata": {"description": "In-game HUD layout. Styling (colours, fonts, icons, materials) is applied by UBuzHudWidget from DA_UIStyle."},
+  "rootWidget": {
+    "type": "CanvasPanel", "id": "Root",
+    "children": [
+      {
+        "type": "HorizontalBox", "id": "VitalsRow",
+        "slot": {"anchorPreset": "bottom_left", "position": {"x": 48, "y": -44}, "alignment": {"x": 0, "y": 1}, "autoSize": true},
+        "children": [
+          {"type": "SizeBox", "id": "HeatBox", "slot": {"padding": {"left": 0, "top": 0, "right": 18, "bottom": 0}}, "style": {"width": 64, "height": 64},
+           "children": [{"type": "Overlay", "id": "HeatStack", "children": [
+             {"type": "Image", "id": "HeatRing", "slot": {"hAlign": "Fill", "vAlign": "Fill"}},
+             {"type": "SizeBox", "id": "HeatIconBox", "slot": {"hAlign": "Center", "vAlign": "Center"}, "style": {"width": 36, "height": 36},
+              "children": [{"type": "Image", "id": "HeatIcon"}]},
+             {"type": "SizeBox", "id": "HeatTrendBox", "slot": {"hAlign": "Right", "vAlign": "Top"}, "style": {"width": 16, "height": 16},
+              "children": [{"type": "Image", "id": "HeatTrend"}]}
+           ]}]},
+          {"type": "SizeBox", "id": "HungerBox", "slot": {"padding": {"left": 0, "top": 0, "right": 18, "bottom": 0}}, "style": {"width": 64, "height": 64},
+           "children": [{"type": "Overlay", "id": "HungerStack", "children": [
+             {"type": "Image", "id": "HungerRing", "slot": {"hAlign": "Fill", "vAlign": "Fill"}},
+             {"type": "SizeBox", "id": "HungerIconBox", "slot": {"hAlign": "Center", "vAlign": "Center"}, "style": {"width": 36, "height": 36},
+              "children": [{"type": "Image", "id": "HungerIcon"}]}
+           ]}]},
+          {"type": "SizeBox", "id": "ThirstBox", "slot": {"padding": {"left": 0, "top": 0, "right": 18, "bottom": 0}}, "style": {"width": 64, "height": 64},
+           "children": [{"type": "Overlay", "id": "ThirstStack", "children": [
+             {"type": "Image", "id": "ThirstRing", "slot": {"hAlign": "Fill", "vAlign": "Fill"}},
+             {"type": "SizeBox", "id": "ThirstIconBox", "slot": {"hAlign": "Center", "vAlign": "Center"}, "style": {"width": 36, "height": 36},
+              "children": [{"type": "Image", "id": "ThirstIcon"}]}
+           ]}]},
+          {"type": "SizeBox", "id": "FatigueBox", "style": {"width": 64, "height": 64},
+           "children": [{"type": "Overlay", "id": "FatigueStack", "children": [
+             {"type": "Image", "id": "FatigueRing", "slot": {"hAlign": "Fill", "vAlign": "Fill"}},
+             {"type": "SizeBox", "id": "FatigueIconBox", "slot": {"hAlign": "Center", "vAlign": "Center"}, "style": {"width": 36, "height": 36},
+              "children": [{"type": "Image", "id": "FatigueIcon"}]}
+           ]}]}
+        ]
+      },
+      {
+        "type": "SizeBox", "id": "CrossBox",
+        "slot": {"anchorPreset": "center", "position": {"x": 0, "y": 0}, "size": {"x": 46, "y": 46}, "alignment": {"x": 0.5, "y": 0.5}},
+        "style": {"width": 46, "height": 46},
+        "children": [{"type": "Overlay", "id": "CrossStack", "children": [
+          {"type": "Image", "id": "HoldRing", "slot": {"hAlign": "Fill", "vAlign": "Fill"}},
+          {"type": "Image", "id": "CrossDot", "slot": {"hAlign": "Center", "vAlign": "Center"}}
+        ]}]
+      },
+      {
+        "type": "VerticalBox", "id": "PromptBox",
+        "slot": {"anchorPreset": "center", "position": {"x": 0, "y": 40}, "alignment": {"x": 0.5, "y": 0}, "autoSize": true},
+        "children": [
+          {"type": "HorizontalBox", "id": "PromptRow", "slot": {"hAlign": "Center"}, "children": [
+            {"type": "Border", "id": "PromptKeyFrame", "slot": {"vAlign": "Center"}, "children": [{"type": "TextBlock", "id": "PromptKey", "content": {"text": "E"}}]},
+            {"type": "TextBlock", "id": "PromptText", "slot": {"vAlign": "Center", "padding": {"left": 10, "top": 0, "right": 0, "bottom": 0}}, "content": {"text": ""}}
+          ]},
+          {"type": "HorizontalBox", "id": "SecondaryRow", "slot": {"hAlign": "Center", "padding": {"left": 0, "top": 8, "right": 0, "bottom": 0}}, "children": [
+            {"type": "Border", "id": "SecondaryKeyFrame", "slot": {"vAlign": "Center"}, "children": [{"type": "TextBlock", "id": "SecondaryKey", "content": {"text": "F"}}]},
+            {"type": "TextBlock", "id": "SecondaryPromptText", "slot": {"vAlign": "Center", "padding": {"left": 10, "top": 0, "right": 0, "bottom": 0}}, "content": {"text": ""}}
+          ]}
+        ]
+      },
+      {
+        "type": "Border", "id": "SubtitleBox",
+        "slot": {"anchorPreset": "bottom_center", "position": {"x": 0, "y": -110}, "alignment": {"x": 0.5, "y": 1}, "autoSize": true},
+        "children": [{"type": "HorizontalBox", "id": "SubtitleRow", "children": [
+          {"type": "SizeBox", "id": "SubtitleIconBox", "slot": {"vAlign": "Center", "padding": {"left": 0, "top": 0, "right": 12, "bottom": 0}}, "style": {"width": 24, "height": 24},
+           "children": [{"type": "Image", "id": "SubtitleIcon"}]},
+          {"type": "SizeBox", "id": "SubtitleWidth", "slot": {"vAlign": "Center"}, "style": {"maxDesiredWidth": 1040},
+           "children": [{"type": "TextBlock", "id": "SubtitleText", "content": {"text": ""}}]}
+        ]}]
+      },
+      {
+        "type": "HorizontalBox", "id": "SaveToast",
+        "slot": {"anchorPreset": "bottom_right", "position": {"x": -48, "y": -48}, "alignment": {"x": 1, "y": 1}, "autoSize": true},
+        "children": [
+          {"type": "SizeBox", "id": "SaveToastIconBox", "slot": {"vAlign": "Center"}, "style": {"width": 22, "height": 22}, "children": [{"type": "Image", "id": "SaveToastIcon"}]},
+          {"type": "TextBlock", "id": "SaveToastText", "slot": {"vAlign": "Center", "padding": {"left": 10, "top": 0, "right": 0, "bottom": 0}}, "content": {"text": "Kaydedildi"}}
+        ]
+      }
+    ]
+  }
+}

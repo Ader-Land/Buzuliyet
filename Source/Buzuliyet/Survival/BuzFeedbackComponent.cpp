@@ -3,6 +3,8 @@
 #include "Camera/CameraComponent.h"
 #include "Survival/BuzSurvivalSettings.h"
 #include "Survival/BuzVitalsComponent.h"
+#include "Materials/MaterialInstanceDynamic.h"
+#include "UI/BuzUIStyle.h"
 
 UBuzFeedbackComponent::UBuzFeedbackComponent()
 {
@@ -13,6 +15,15 @@ void UBuzFeedbackComponent::Initialize(UBuzSurvivalSettings* InSettings, UCamera
 {
 	Settings = InSettings ? InSettings : NewObject<UBuzSurvivalSettings>(this);
 	Camera = InCamera;
+	// edge frost that creeps in from the screen border as the cold bites (M_PP_Frost, driven by ColdLevel)
+	if (Camera && !FrostMaterial)
+	{
+		if (UMaterialInterface* Frost = UBuzUIStyle::Get()->FrostMaterial)
+		{
+			FrostMaterial = UMaterialInstanceDynamic::Create(Frost, this);
+			Camera->PostProcessSettings.WeightedBlendables.Array.Add(FWeightedBlendable(1.f, FrostMaterial));
+		}
+	}
 	Vitals = InVitals;
 }
 
@@ -56,6 +67,10 @@ void UBuzFeedbackComponent::TickComponent(float DeltaTime, ELevelTick TickType, 
 	PP.bOverride_ColorGain = true;
 	PP.ColorGain = FVector4(1.f - 0.25f * ColdLevel, 1.f - 0.1f * ColdLevel, 1.f, 1.f);
 	Camera->PostProcessBlendWeight = 1.f;
+	if (FrostMaterial)
+	{
+		FrostMaterial->SetScalarParameterValue(TEXT("Amount"), ColdLevel * UBuzUIStyle::Get()->FrostAtFullCold);
+	}
 
 	// Shivering: a small fast camera shake that grows as the cold gets worse.
 	ShiverDegrees = ColdLevel > 0.f ? 0.25f + 0.9f * ColdLevel : 0.f;

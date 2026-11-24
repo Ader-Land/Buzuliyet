@@ -14,6 +14,9 @@
 #include "TimerManager.h"
 #include "Survival/BuzClothingComponent.h"
 #include "Narration/BuzNarrationComponent.h"
+#include "Core/BuzGameInstance.h"
+#include "Core/BuzGameUserSettings.h"
+#include "TimerManager.h"
 #include "Survival/BuzBreathComponent.h"
 #include "Survival/BuzFeedbackComponent.h"
 #include "Survival/BuzHintComponent.h"
@@ -64,11 +67,22 @@ void ABuzuliyetCharacter::BeginPlay()
 	InitialTransform = GetActorTransform();
 	Vitals->OnDeath.AddDynamic(this, &ABuzuliyetCharacter::HandlePlayerDeath);
 	Sleep->OnSlept.AddDynamic(this, &ABuzuliyetCharacter::HandleSlept);
+	Sleep->OnSleepDenied.AddDynamic(this, &ABuzuliyetCharacter::HandleSleepDenied);
 
-	// Until the main menu exists every session starts a new game: write the first checkpoint now.
+	// "Devam" from the main menu restores the slot (next tick, once every actor has begun play);
+	// a new game writes its first checkpoint right away.
 	if (UBuzSaveSubsystem* Save = GetGameInstance()->GetSubsystem<UBuzSaveSubsystem>())
 	{
-		Save->SaveGame();
+		UBuzGameInstance* GI = Cast<UBuzGameInstance>(GetGameInstance());
+		if (GI && GI->bContinueRequested && Save->HasSave())
+		{
+			GI->bContinueRequested = false;
+			GetWorldTimerManager().SetTimerForNextTick([Save]() { Save->LoadGame(); });
+		}
+		else
+		{
+			Save->SaveGame();
+		}
 	}
 }
 
@@ -155,8 +169,10 @@ void ABuzuliyetCharacter::Move(const FInputActionValue& Value)
 void ABuzuliyetCharacter::Look(const FInputActionValue& Value)
 {
 	const FVector2D Axis = Value.Get<FVector2D>();
-	AddControllerYawInput(Axis.X);
-	AddControllerPitchInput(Axis.Y);
+	const UBuzGameUserSettings* Options = UBuzGameUserSettings::Get();
+	const float Sensitivity = Options ? Options->LookSensitivity : 1.f;
+	AddControllerYawInput(Axis.X * Sensitivity);
+	AddControllerPitchInput(Axis.Y * Sensitivity * (Options && Options->bInvertLookY ? -1.f : 1.f));
 }
 
 void ABuzuliyetCharacter::InteractPressed()
@@ -172,6 +188,15 @@ void ABuzuliyetCharacter::InteractReleased()
 void ABuzuliyetCharacter::SecondaryInteractPressed()
 {
 	Interaction->BeginSecondaryInteract();
+}
+
+void ABuzuliyetCharacter::HandleSleepDenied()
+{
+	// GDD: "Burada uyursam donarim" -- said, never written on screen as an instruction
+	if (Narration && !Narration->IsSpeaking())
+	{
+		Narration->QueueLine(TEXT("Sleep_TooCold"), false);
+	}
 }
 
 void ABuzuliyetCharacter::HandleSlept()

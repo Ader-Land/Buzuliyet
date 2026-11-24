@@ -25,6 +25,7 @@ LINES = {
     'Cold_Feeling': ('InnerVoice', 2.6, 0.5, '\u00dc\u015f\u00fcyorum.'),
     'Door_Stuck': ('InnerVoice', 3.0, 0.5, 'Bu kap\u0131 neden a\u00e7\u0131lm\u0131yor?'),
     'FamilyDoor_Stuck': ('InnerVoice', 4.2, 0.5, 'Bu buz sıcak suyla çözülmez. Daha güçlü bir ısı lazım.'),
+    'Sleep_TooCold': ('InnerVoice', 2.8, 0.5, 'Burada uyursam donarım.'),
     'Radio_Missing': ('InnerVoice', 3.2, 0.5, 'Radyoyu almadan \u00e7\u0131kmamal\u0131y\u0131m.'),
     'Radio_B1_1': ('Radio', 3.4, 0.6, 'Bu bir acil durum yay\u0131n\u0131d\u0131r.'),
     'Radio_B1_2': ('Radio', 4.0, 0.6, 'S\u0131cakl\u0131klar d\u00fcnya genelinde h\u0131zla d\u00fc\u015f\u00fcyor.'),
@@ -35,7 +36,7 @@ LINES = {
 st = unreal.load_asset('/Game/Buzuliyet/UI/ST_UI')
 for k, (_kind, _s, _g, text) in LINES.items():
     unreal.BuzTextTools.set_string_table_entry(st, 'Voice_' + k, text)
-unreal.BuzTextTools.set_string_table_entry(st, 'Subtitle_Radio', 'Radyo: {0}')
+unreal.BuzTextTools.set_string_table_entry(st, 'Subtitle_Radio', '{0}')
 unreal.BuzTextTools.set_string_table_entry(st, 'Item_Radio', 'El radyosu')
 lib.save_loaded_asset(st)
 

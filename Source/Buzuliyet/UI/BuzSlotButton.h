@@ -20,9 +20,16 @@ public:
 	UPROPERTY(BlueprintAssignable)
 	FBuzSlotClicked OnSlotClicked;
 
+	/** Fired when the mouse enters the button (menus select on hover). */
+	UPROPERTY(BlueprintAssignable)
+	FBuzSlotClicked OnSlotHovered;
+
 private:
 	UFUNCTION()
 	void HandleClicked();
+
+	UFUNCTION()
+	void HandleHovered();
 
 	int32 Index = 0;
 	bool bClothing = false;

@@ -7,6 +7,7 @@
 class UBuzSurvivalSettings;
 class UBuzVitalsComponent;
 class UCameraComponent;
+class UMaterialInstanceDynamic;
 
 /**
  * Turns meter values into screen feedback on the player camera: cold tint and darkened edges,
@@ -46,6 +47,9 @@ private:
 
 	UPROPERTY(Transient)
 	TObjectPtr<UBuzVitalsComponent> Vitals;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UMaterialInstanceDynamic> FrostMaterial;
 
 	float ColdLevel = 0.f;
 	float StarveLevel = 0.f;

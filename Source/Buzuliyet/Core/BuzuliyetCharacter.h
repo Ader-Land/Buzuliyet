@@ -36,6 +36,8 @@ public:
 	UBuzHintComponent* GetHints() const { return Hints; }
 	UBuzFeedbackComponent* GetFeedback() const { return Feedback; }
 	UBuzNarrationComponent* GetNarration() const { return Narration; }
+	const UInputAction* GetInteractAction() const { return InteractAction; }
+	const UInputAction* GetSecondaryInteractAction() const { return SecondaryInteractAction; }
 
 protected:
 	virtual void BeginPlay() override;
@@ -54,6 +56,9 @@ protected:
 
 	UFUNCTION()
 	void HandleSlept();
+
+	UFUNCTION()
+	void HandleSleepDenied();
 
 	void RespawnFromCheckpoint();
 

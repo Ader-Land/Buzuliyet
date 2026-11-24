@@ -6,6 +6,7 @@
 
 class UBuzHudWidget;
 class UBuzInventoryScreenWidget;
+class UBuzMenuWidget;
 class UInputAction;
 
 UCLASS()
@@ -32,6 +33,17 @@ public:
 
 	UFUNCTION(BlueprintPure, Category = "UI")
 	bool IsInventoryOpen() const { return bInventoryOpen; }
+
+	/** Esc: opens or closes the pause menu (closes the Tab screen first when it is open). The world pauses. */
+	UFUNCTION(BlueprintCallable, Category = "UI")
+	void SetPauseMenuOpen(bool bOpen);
+
+	UFUNCTION(BlueprintPure, Category = "UI")
+	bool IsPauseMenuOpen() const { return bPauseOpen; }
+
+	/** IA_Pause (Esc / gamepad menu); loaded by path when not set. */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Input")
+	TObjectPtr<UInputAction> PauseAction;
 
 	/** Toggle the on-screen survival debug readout. */
 	UFUNCTION(Exec)
@@ -93,6 +105,12 @@ private:
 	TObjectPtr<UBuzInventoryScreenWidget> InventoryScreen;
 
 	bool bInventoryOpen = false;
+	bool bPauseOpen = false;
+
+	UPROPERTY()
+	TObjectPtr<UBuzMenuWidget> PauseMenu;
+
+	void HandlePausePressed();
 
 	class UBuzVitalsComponent* GetVitals() const;
 	int32 FakeFireOverlaps = 0;

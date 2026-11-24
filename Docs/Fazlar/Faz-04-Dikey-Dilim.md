@@ -16,9 +16,30 @@
 - [ ] Meydan ve aile evine giden yolun ilk cilalı geçişi; meydandaki çay ocağı sobası (ara sığınak ve kayıt noktası). Yapıldı: çay ocağına soba (`SM_I_Stove`) + `ABuzFireSource` kayıt noktası + 6 odun; odun ekle, yak, kaydet akışı PIE'de çalıştı. Açık: yolun cilalı geçişi, yanma görünümü
 - [ ] Yayın 1 (uyanış) ve Yayın 2 (evden ilk çıkış) ile iç ses satırları, yer tutucu sesle (Faz 7'de son hali). Yapıldı: `UBuzNarrationComponent` + `DT_VoiceLines` + HUD `SubtitleText` + üretilen cızırtı `SW_RadioStatic` (`Source_Art/Audio/make_radio_static.py`); Yayın 1 + "Herkes nerede?" + ilk üşüme PIE'de sırayla çalıştı, oynanan satırlar kayda girer. Açık: Yayın 2 tetikleyicisi (dış kapı), satır metinleri taslak (kullanıcı onayı)
 - [ ] Aile evi dış cephesi: donmuş kapı, pencerede yanan gaz lambası. Yapıldı: kapı `ABuzFrozenDoor` (sıcak suyla açılmaz; deneyince "Bu buz sıcak suyla çözülmez…" taslak iç ses); eritme Faz 5'te (market gaz ocağı). Lamba önceden vardı
-- [ ] 10 dakikalık tempo testi; tablodaki zamanlarla karşılaştırma ve ayar
-- [ ] Teknik kalite çıtası belgesi: poly bütçesi, doku çözünürlüğü, ışık yaklaşımı (CLAUDE.md'ye özetlenir)
+- [x] 10 dakikalık tempo testi (evden kapıya): zincir PIE'de uçtan uca çalıştı, otomatik süreler ölçüldü, GDD tablosuyla karşılaştırıldı; ayrıntı `Docs/Tempo/Tempo-ve-Kalite-2026-11-24.md`. Açık karar: ısı düşüşü görünmüyor (ilk 3 dk'da 100 → 98); ilk kez oynayan sürüsü gerçek oyuncu testine kalır
+- [x] Teknik kalite çıtası belgesi: poligon bütçesi, doku çözünürlüğü, ışık yaklaşımı yazıldı (`Docs/Tempo/Tempo-ve-Kalite-2026-11-24.md` bölüm 2), özeti CLAUDE.md'de
 - [ ] Öğretimin ekran yazısı olmadan çalıştığının doğrulanması (iç ses, çevre, doğal engel)
+
+## UI elden geçirme (2026-11-24, kullanıcı isteği)
+
+Menüler Faz 9'dan buraya çekildi. Görsel dil "buz ve kor" (GDD "Arayüz ve geri bildirim"); stil `DA_UIStyle`, betikler `Source_Art/UI/`.
+
+- [x] Temeller: Oswald + Barlow yazı tipleri (OFL), 37 game-icons.net simgesi (CC BY 3.0, Blender'da 256 px'e basıldı, `make_icons.py`), UI malzemeleri (`M_UI_Ring`, `M_UI_Scrim`, `M_UI_SideShade`, `M_PP_Frost`), eşya simgeleri ve taslak açıklamaları (`setup_ui_style.py`)
+- [x] HUD: bağlama duyarlı simgeli halkalar, ısı oku, nokta nişangâh + tuş kapaklı istem + basılı tutma halkası, altyazı şeridi (radyo simgesi, iç ses italik), kayıt bildirimi, uyku reddi iç sesi, ekran kenarı buzlanması
+- [x] Envanter: bulanık arka plan, siluetli giysi yuvaları, simgeli çanta yuvaları (yığın, şarj şeridi), ayrıntı paneli ve tuş ipuçlu eylem butonu, klavye gezinmesi
+- [x] Ana menü (`L_MainMenu`, kasabayı akışla yükler, gece kamerası), duraklatma (`IA_Pause`: Esc, gamepad Menü), ayarlar (`UBuzGameUserSettings`); Devam/Yeni oyun akışı (`UBuzGameInstance`); `GameDefaultMap` = `L_MainMenu`. PIE'de duraklat → ayarlar → kalıcılık → ana menü → devam zinciri doğrulandı
+- [ ] Kullanıcı gözüyle onay (gündüz, gece, fırtına; kar beyazı ve karanlık zeminde okunurluk)
+- [ ] Taslak metinlerin onayı: eşya açıklamaları, slogan "BİR GECEDE DONAN DÜNYA", menü etiketleri
+- [ ] Not okuma arayüzü stil şablonu (içerik Faz 7)
+- [ ] Ses ayarı kategorileri (müzik/efekt/diyalog) ses sistemi gelince
+
+## Eşya modelleri ve oynanış hataları (2026-11-24, kullanıcı geri bildirimi)
+
+- [x] Gri kutular modellendi (`Source_Art/Environment/Items/items_kit.py` → `import_items.py`, `/Game/Buzuliyet/Environment/Items/SM_Item_*`, `MI_I_*`): silindir soba (boru 2,6 m tavana), odun demeti, çakmak, konserve (kapalı/açık), emaye kap (boş/karlı/sulu), katlanmış mont ve pantolon, yün eldiven, bot ve bere, kamp gaz ocağı, gaz kartuşu, pervaz karı. Eşyalar görünüşünü `DA_Item_*.WorldMesh`'ten alır; soba/yatak/kar pervazı `place_araz_house.py` ve `place_exit_scene.py` ile gerçek mesh'e geçti (yatak `SM_I_Bed`), `BP_GasStove` gaz ocağı mesh'i. Çay ocağındaki dekor sobası kaldırıldı (gerçek soba orada)
+- [x] El radyosu küçüktü: `ABuzPickupActor` küp için verilen 0,3 ölçeği gerçek mesh'e de uyguluyordu (radyo 8 cm); gerçek mesh gelince ölçek 1
+- [x] Araz'ın kapısından geçilemiyordu: kapıdaki donmuş el izleri `BlockAll` çarpışmalı düzlemlerdi ve kapı açılınca boşlukta asılı kalıyordu; çarpışmasız yapıldı, kanattaki izler kanada bağlandı (yerleri de düzeltildi: kapı izleri duvarda, duvar izleri boşluktaydı). Erime sonrası geçiş PIE'de doğrulandı
+- [x] Ana menüden oyuna geçince tuşlar çalışmıyordu: menünün UI-only girdi modu yeni haritaya taşınıyordu; `ABuzuliyetPlayerController::BeginPlay` girdiyi oyuna verir. Açık: klavyeyle gerçek deneme kullanıcı gözüyle (enjeksiyon odağı atlar)
+- [ ] Kalan gri kutular: kapı buz şeritleri (`ABuzFrozenDoor` küpleri, buz malzemeli), çıkış buz duvarı (finalde)
 
 ## Faz 3'ten devredilenler
 
