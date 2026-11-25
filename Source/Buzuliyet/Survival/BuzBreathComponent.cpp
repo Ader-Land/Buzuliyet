@@ -9,12 +9,17 @@
 
 namespace
 {
-	constexpr int32 PuffPoolSize = 8;
+	// two exhales can overlap (a wisp lives about two seconds, a breath comes every 3.6 s plus the short second puff)
+	constexpr int32 PuffPoolSize = 16;
+	// /Engine/BasicShapes/Plane is 100 x 100 cm with its normal along +Z
+	constexpr float PlaneSizeCm = 100.f;
 }
 
 UBuzBreathComponent::UBuzBreathComponent()
 {
 	PrimaryComponentTick.bCanEverTick = true;
+	// turn the cards after the camera has moved this frame, or they lag a frame behind and show their edge
+	PrimaryComponentTick.TickGroup = TG_PostUpdateWork;
 }
 
 void UBuzBreathComponent::Initialize(UCameraComponent* InCamera, UBuzVitalsComponent* InVitals)
@@ -23,9 +28,9 @@ void UBuzBreathComponent::Initialize(UCameraComponent* InCamera, UBuzVitalsCompo
 	Vitals = InVitals;
 
 	AActor* Owner = GetOwner();
-	UStaticMesh* Sphere = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Sphere.Sphere"));
+	UStaticMesh* Plane = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Plane.Plane"));
 	UMaterialInterface* BaseMaterial = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Buzuliyet/Survival/M_BreathPuff.M_BreathPuff"), nullptr, LOAD_NoWarn);
-	if (!Owner || !Sphere || !BaseMaterial)
+	if (!Owner || !Plane || !BaseMaterial)
 	{
 		return;
 	}
@@ -34,7 +39,7 @@ void UBuzBreathComponent::Initialize(UCameraComponent* InCamera, UBuzVitalsCompo
 	{
 		FPuff Puff;
 		Puff.Mesh = NewObject<UStaticMeshComponent>(Owner);
-		Puff.Mesh->SetStaticMesh(Sphere);
+		Puff.Mesh->SetStaticMesh(Plane);
 		Puff.Mesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 		Puff.Mesh->SetCastShadow(false);
 		Puff.Mesh->SetGenerateOverlapEvents(false);
@@ -45,6 +50,7 @@ void UBuzBreathComponent::Initialize(UCameraComponent* InCamera, UBuzVitalsCompo
 		Puff.Mesh->SetUsingAbsoluteScale(true);
 		Puff.Mesh->SetVisibility(false);
 		Puff.Material = UMaterialInstanceDynamic::Create(BaseMaterial, this);
+		Puff.Material->SetScalarParameterValue(TEXT("Seed"), FMath::FRand() * 10.f);
 		Puff.Mesh->SetMaterial(0, Puff.Material);
 		Puffs.Add(MoveTemp(Puff));
 	}
@@ -59,7 +65,17 @@ float UBuzBreathComponent::ComputeStrength() const
 	return Vitals->IsIndoors() ? IndoorStrength : 1.f;
 }
 
-void UBuzBreathComponent::Emit(float Strength, float Size)
+void UBuzBreathComponent::FaceCamera(FPuff& Puff, float SizeCm) const
+{
+	const FVector CameraLocation = Camera->GetComponentLocation();
+	const FVector ToCamera = (CameraLocation - Puff.Mesh->GetComponentLocation()).GetSafeNormal();
+	const FQuat Facing = FRotationMatrix::MakeFromZX(ToCamera, Camera->GetRightVector()).ToQuat();
+	// spin about the view axis so repeated wisps never show the same shape
+	Puff.Mesh->SetWorldRotation(FQuat(ToCamera, FMath::DegreesToRadians(Puff.Spin)) * Facing);
+	Puff.Mesh->SetWorldScale3D(FVector(SizeCm / PlaneSizeCm));
+}
+
+void UBuzBreathComponent::Emit(float Strength, float SizeScale)
 {
 	if (!Camera)
 	{
@@ -72,18 +88,22 @@ void UBuzBreathComponent::Emit(float Strength, float Size)
 			continue;
 		}
 		const FTransform CamTransform = Camera->GetComponentTransform();
-		const FVector Mouth = CamTransform.TransformPosition(MouthOffset);
+		const FVector Mouth = CamTransform.TransformPosition(MouthOffset + FVector(0.f, FMath::FRandRange(-3.f, 3.f), FMath::FRandRange(-2.f, 2.f)));
 		const FVector Forward = CamTransform.GetRotation().GetForwardVector();
 		const FVector OwnerVelocity = GetOwner() ? GetOwner()->GetVelocity() : FVector::ZeroVector;
 
 		Puff.bActive = true;
 		Puff.Age = 0.f;
-		Puff.Life = PuffLifeSeconds * FMath::FRandRange(0.85f, 1.15f);
+		Puff.Life = PuffLifeSeconds * FMath::FRandRange(0.8f, 1.2f);
 		Puff.Strength = Strength;
-		Puff.Velocity = Forward * FMath::FRandRange(70.f, 110.f) + FVector(0.f, 0.f, FMath::FRandRange(6.f, 16.f)) + OwnerVelocity * 0.25f
-			+ FVector(FMath::FRandRange(-6.f, 6.f), FMath::FRandRange(-6.f, 6.f), 0.f);
+		Puff.SizeScale = SizeScale * FMath::FRandRange(0.8f, 1.2f);
+		Puff.Spin = FMath::FRandRange(0.f, 360.f);
+		Puff.SpinRate = FMath::FRandRange(-25.f, 25.f);
+		Puff.Velocity = Forward * FMath::FRandRange(60.f, 100.f) + FVector(0.f, 0.f, FMath::FRandRange(4.f, 14.f)) + OwnerVelocity * 0.25f
+			+ FVector(FMath::FRandRange(-8.f, 8.f), FMath::FRandRange(-8.f, 8.f), 0.f);
+		Puff.Material->SetScalarParameterValue(TEXT("Opacity"), 0.f);
 		Puff.Mesh->SetWorldLocation(Mouth);
-		Puff.Mesh->SetWorldScale3D(FVector(Size * 0.35f));
+		FaceCamera(Puff, StartSize * Puff.SizeScale);
 		Puff.Mesh->SetVisibility(true);
 		return;
 	}
@@ -98,14 +118,17 @@ void UBuzBreathComponent::TickComponent(float DeltaTime, ELevelTick TickType, FA
 	if (Strength > 0.01f && Clock >= NextBreathAt)
 	{
 		NextBreathAt = Clock + BreathPeriodSeconds * FMath::FRandRange(0.9f, 1.1f);
-		Emit(Strength, 0.14f);
+		for (int32 Wisp = 0; Wisp < WispsPerBreath; ++Wisp)
+		{
+			Emit(Strength, 1.f);
+		}
 		SecondPuffAt = Clock + 0.22f;
 		SecondStrength = Strength * 0.7f;
 	}
 	if (SecondPuffAt > 0.f && Clock >= SecondPuffAt)
 	{
 		SecondPuffAt = -1.f;
-		Emit(SecondStrength, 0.10f);
+		Emit(SecondStrength, 0.75f);
 	}
 
 	for (FPuff& Puff : Puffs)
@@ -115,19 +138,20 @@ void UBuzBreathComponent::TickComponent(float DeltaTime, ELevelTick TickType, FA
 			continue;
 		}
 		Puff.Age += DeltaTime;
-		if (Puff.Age >= Puff.Life)
+		if (Puff.Age >= Puff.Life || !Camera)
 		{
 			Puff.bActive = false;
 			Puff.Mesh->SetVisibility(false);
 			continue;
 		}
 		const float T = Puff.Age / Puff.Life;
-		Puff.Velocity *= FMath::Max(0.f, 1.f - 1.1f * DeltaTime);
-		Puff.Velocity.Z += 7.f * DeltaTime;
+		// the exhale is quick and then hangs: strong drag, a little lift as the warm air rises
+		Puff.Velocity *= FMath::Max(0.f, 1.f - 1.6f * DeltaTime);
+		Puff.Velocity.Z += 9.f * DeltaTime;
 		Puff.Mesh->AddWorldOffset(Puff.Velocity * DeltaTime);
-		const float Size = FMath::Lerp(0.05f, 0.17f, FMath::Sqrt(T));
-		Puff.Mesh->SetWorldScale3D(FVector(Size));
-		const float FadeIn = FMath::Clamp(T / 0.12f, 0.f, 1.f);
+		Puff.Spin += Puff.SpinRate * DeltaTime;
+		FaceCamera(Puff, FMath::Lerp(StartSize, EndSize, FMath::Sqrt(T)) * Puff.SizeScale);
+		const float FadeIn = FMath::Clamp(T / 0.15f, 0.f, 1.f);
 		const float FadeOut = FMath::Square(1.f - T);
 		Puff.Material->SetScalarParameterValue(TEXT("Opacity"), PeakOpacity * Puff.Strength * FadeIn * FadeOut);
 	}

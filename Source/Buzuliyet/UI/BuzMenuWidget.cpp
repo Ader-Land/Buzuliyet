@@ -17,14 +17,7 @@
 #include "UI/BuzText.h"
 #include "UI/BuzUIStyle.h"
 
-namespace
-{
-	FLinearColor WithAlpha(FLinearColor C, float A)
-	{
-		C.A *= A;
-		return C;
-	}
-}
+using BuzUI::WithAlpha;
 
 void UBuzMenuWidget::NativeConstruct()
 {

@@ -12,9 +12,10 @@
 #include "Engine/SkyLight.h"
 #include "Kismet/GameplayStatics.h"
 #include "Materials/MaterialInstanceDynamic.h"
-#include "NiagaraComponent.h"
-#include "NiagaraFunctionLibrary.h"
-#include "NiagaraSystem.h"
+#include "Camera/PlayerCameraManager.h"
+#include "Components/StaticMeshComponent.h"
+#include "Engine/StaticMesh.h"
+#include "Survival/BuzIndoorVolume.h"
 
 ABuzWeatherActor::ABuzWeatherActor()
 {
@@ -109,7 +110,7 @@ void ABuzWeatherActor::Tick(float DeltaSeconds)
 	}
 
 	ApplyLighting(*State, *State->WeatherSettings);
-	UpdateSnow(*State, *State->WeatherSettings);
+	UpdateSnow(*State, *State->WeatherSettings, DeltaSeconds);
 
 	if (bShowDebug && GEngine)
 	{
@@ -177,32 +178,47 @@ void ABuzWeatherActor::ApplyLighting(const ABuzuliyetGameState& State, const UBu
 	}
 }
 
-void ABuzWeatherActor::UpdateSnow(const ABuzuliyetGameState& State, const UBuzWeatherSettings& Settings)
+void ABuzWeatherActor::UpdateSnow(const ABuzuliyetGameState& State, const UBuzWeatherSettings& Settings, float DeltaSeconds)
 {
-	if (!SnowSystem)
+	if (!SnowMesh || !SnowMaterial)
 	{
 		return;
 	}
-	const APawn* Pawn = UGameplayStatics::GetPlayerPawn(this, 0);
-	if (!Pawn)
-	{
-		return;
-	}
-
-	const FVector Where = Pawn->GetActorLocation() + SnowOffset;
-	if (!SnowComponent)
-	{
-		SnowComponent = UNiagaraFunctionLibrary::SpawnSystemAtLocation(GetWorld(), SnowSystem, Where, FRotator::ZeroRotator,
-			FVector::OneVector, /*bAutoDestroy*/ false, /*bAutoActivate*/ true);
-	}
-	if (!SnowComponent)
+	const APlayerCameraManager* Camera = UGameplayStatics::GetPlayerCameraManager(this, 0);
+	if (!Camera)
 	{
 		return;
 	}
 
-	SnowComponent->SetWorldLocation(Where);
+	if (!SnowComponent)
+	{
+		SnowComponent = NewObject<UStaticMeshComponent>(this, TEXT("SnowVolume"));
+		SnowComponent->SetStaticMesh(SnowMesh);
+		SnowMID = UMaterialInstanceDynamic::Create(SnowMaterial, this);
+		SnowComponent->SetMaterial(0, SnowMID);
+		SnowComponent->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		SnowComponent->SetCastShadow(false);
+		SnowComponent->SetMobility(EComponentMobility::Movable);
+		// The cards are moved by the material; the mesh's own bounds are tiny, so keep it from being culled.
+		SnowComponent->SetBoundsScale(100.f);
+		SnowComponent->SetupAttachment(GetRootComponent());
+		SnowComponent->SetUsingAbsoluteLocation(true);
+		SnowComponent->RegisterComponent();
+	}
+
+	// The material wraps the flakes around the camera; the component only follows it so its bounds stay on screen.
+	const FVector CameraLocation = Camera->GetCameraLocation();
+	SnowComponent->SetWorldLocation(CameraLocation);
+
+	const bool bIndoors = ABuzIndoorVolume::IsPointSheltered(GetWorld(), CameraLocation, true);
+	const float FadeRate = Settings.SnowIndoorFadeSeconds > KINDA_SMALL_NUMBER ? DeltaSeconds / Settings.SnowIndoorFadeSeconds : 1.f;
+	SnowOutdoor = FMath::Clamp(SnowOutdoor + (bIndoors ? -FadeRate : FadeRate), 0.f, 1.f);
+
 	const float Storm = State.StormIntensity;
-	SnowComponent->SetVariableFloat(TEXT("SpawnRate"), FMath::Lerp(Settings.CalmSnowSpawnRate, Settings.StormSnowSpawnRate, Storm));
-	// Light drift when calm; the storm blows the flakes along the wind.
-	SnowComponent->SetVariableVec3(TEXT("WindVelocity"), Settings.WindDirection.GetSafeNormal() * FMath::Lerp(30.f, 900.f, Storm));
+	const FVector Drift = Settings.WindDirection.GetSafeNormal2D() * FMath::Lerp(Settings.CalmSnowDrift, Settings.StormSnowDrift, Storm);
+	SnowMID->SetScalarParameterValue(TEXT("Density"), FMath::Lerp(Settings.CalmSnowDensity, Settings.StormSnowDensity, Storm) * SnowOutdoor);
+	SnowMID->SetScalarParameterValue(TEXT("FallSpeed"), Settings.SnowFallSpeed);
+	SnowMID->SetScalarParameterValue(TEXT("FlakeSize"), Settings.SnowFlakeSize);
+	SnowMID->SetVectorParameterValue(TEXT("Drift"), FLinearColor(Drift.X, Drift.Y, 0.f, 0.f));
+	SnowComponent->SetVisibility(SnowOutdoor > 0.f);
 }

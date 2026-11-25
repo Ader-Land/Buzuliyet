@@ -10,8 +10,9 @@ class AExponentialHeightFog;
 class ASkyLight;
 class AVolumetricCloud;
 class UMaterialInstanceDynamic;
-class UNiagaraComponent;
-class UNiagaraSystem;
+class UMaterialInterface;
+class UStaticMesh;
+class UStaticMeshComponent;
 
 /**
  * Applies the world clock and the storm intensity from the game state to the level's sun, moon, sky light,
@@ -50,13 +51,17 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Weather")
 	FName CloudCoverageParameter = TEXT("Coverage");
 
-	/** Falling snow around the player; spawn rate and wind follow the storm. */
+	/**
+	 * Falling snow: one mesh of small cards (SM_SnowVolume) whose material (M_Snowfall) turns them to the camera, lets them
+	 * fall and drift, and wraps them in a box around the camera, so the flakes stay put in the world while the player
+	 * walks. Density and drift follow the storm; it fades out indoors. (The old Niagara emitter piled every flake into
+	 * one spot.)
+	 */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Snow")
-	TObjectPtr<UNiagaraSystem> SnowSystem;
+	TObjectPtr<UStaticMesh> SnowMesh;
 
-	/** Where the snow emitter sits relative to the player (above the head). */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Snow")
-	FVector SnowOffset = FVector(0.f, 0.f, 400.f);
+	TObjectPtr<UMaterialInterface> SnowMaterial;
 
 	/** Fog density is derived as this factor divided by the storm visibility in cm (calibrated in the editor). */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Weather", meta = (ClampMin = "1.0"))
@@ -75,13 +80,19 @@ protected:
 private:
 	FBuzWeatherRow SampleTable(float Hour) const;
 	void ApplyLighting(const class ABuzuliyetGameState& State, const UBuzWeatherSettings& Settings);
-	void UpdateSnow(const class ABuzuliyetGameState& State, const UBuzWeatherSettings& Settings);
+	void UpdateSnow(const class ABuzuliyetGameState& State, const UBuzWeatherSettings& Settings, float DeltaSeconds);
 
 	/** Table rows sorted by hour. */
 	TArray<FBuzWeatherRow> Keys;
 
 	UPROPERTY(Transient)
-	TObjectPtr<UNiagaraComponent> SnowComponent;
+	TObjectPtr<UStaticMeshComponent> SnowComponent;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UMaterialInstanceDynamic> SnowMID;
+
+	/** 0 indoors, 1 outside; eased so walking through a door does not pop. */
+	float SnowOutdoor = 1.f;
 
 	UPROPERTY(Transient)
 	TObjectPtr<UMaterialInstanceDynamic> CloudMaterial;

@@ -40,11 +40,7 @@ namespace
 	constexpr float TileSize = 96.f;
 	constexpr float ClothingTileSize = 118.f;
 
-	FLinearColor WithAlpha(FLinearColor C, float A)
-	{
-		C.A *= A;
-		return C;
-	}
+	using BuzUI::WithAlpha;
 }
 
 ABuzuliyetCharacter* UBuzInventoryScreenWidget::GetCharacter() const

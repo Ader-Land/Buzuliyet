@@ -10,9 +10,10 @@ class UMaterialInstanceDynamic;
 class UStaticMeshComponent;
 
 /**
- * Visible breath vapour in cold air (GDD "Efektler": nefes buhari). A few soft translucent puffs leave the mouth on every
- * exhale and drift away in world space. Outdoors it is strongest; in an unheated room it is lighter; next to a lit fire it vanishes.
- * Placeholder look (translucent spheres); the final Niagara version comes with the effects pass.
+ * Visible breath vapour in cold air (GDD "Efektler": nefes buhari). Every exhale releases a few soft wisps (camera-facing
+ * cards with M_BreathPuff: noisy, soft-edged, depth-faded) that leave the mouth, slow down, rise, swell and fade in world
+ * space. Outdoors it is strongest; in an unheated room it is lighter; next to a lit fire it vanishes.
+ * (The first version used translucent spheres, which read as a hard white ball.)
  */
 UCLASS(ClassGroup = (Survival), meta = (BlueprintSpawnableComponent))
 class BUZULIYET_API UBuzBreathComponent : public UActorComponent
@@ -41,8 +42,19 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Breath")
 	FVector MouthOffset = FVector(22.f, 0.f, -11.f);
 
+	/** Peak opacity of one wisp; an exhale stacks WispsPerBreath of them. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Breath", meta = (ClampMin = "0.0", ClampMax = "1.0"))
-	float PeakOpacity = 0.22f;
+	float PeakOpacity = 0.16f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Breath", meta = (ClampMin = "1", ClampMax = "6"))
+	int32 WispsPerBreath = 3;
+
+	/** Wisp size (cm) as it leaves the mouth and when it has fully spread. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Breath", meta = (ClampMin = "1.0"))
+	float StartSize = 10.f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Breath", meta = (ClampMin = "1.0"))
+	float EndSize = 48.f;
 
 private:
 	struct FPuff
@@ -53,10 +65,14 @@ private:
 		float Age = 0.f;
 		float Life = 0.f;
 		float Strength = 0.f;
+		float SizeScale = 1.f;
+		float Spin = 0.f;
+		float SpinRate = 0.f;
 		bool bActive = false;
 	};
 
-	void Emit(float Strength, float Size);
+	void Emit(float Strength, float SizeScale);
+	void FaceCamera(FPuff& Puff, float SizeCm) const;
 	float ComputeStrength() const;
 
 	TArray<FPuff> Puffs;

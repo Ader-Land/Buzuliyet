@@ -140,11 +140,30 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Storm Effects", meta = (ClampMin = "0.0", ClampMax = "1.0"))
 	float StormCloudCoverage = 1.f;
 
-	// ---- Snow
-	/** Snow particle spawn rate when calm and at full storm. */
+	// ---- Snow (material-driven flake volume around the camera, see ABuzWeatherActor)
+	/** Share of the flakes that are drawn (0-1) when calm and at full storm. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Snow", meta = (ClampMin = "0.0", ClampMax = "1.0"))
+	float CalmSnowDensity = 0.35f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Snow", meta = (ClampMin = "0.0", ClampMax = "1.0"))
+	float StormSnowDensity = 1.f;
+
+	/** Falling speed in cm/s (real snow falls at roughly 1 m/s). */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Snow", meta = (ClampMin = "0.0"))
-	float CalmSnowSpawnRate = 250.f;
+	float SnowFallSpeed = 90.f;
+
+	/** Sideways drift along the wind direction in cm/s, calm and at full storm. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Snow", meta = (ClampMin = "0.0"))
+	float CalmSnowDrift = 40.f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Snow", meta = (ClampMin = "0.0"))
-	float StormSnowSpawnRate = 2500.f;
+	float StormSnowDrift = 900.f;
+
+	/** Flake diameter in cm. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Snow", meta = (ClampMin = "0.1"))
+	float SnowFlakeSize = 2.f;
+
+	/** Seconds to fade the snow out when the camera goes indoors (and back in outside). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Snow", meta = (ClampMin = "0.0"))
+	float SnowIndoorFadeSeconds = 0.6f;
 };

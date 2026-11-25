@@ -16,11 +16,7 @@
 
 namespace
 {
-	FLinearColor WithAlpha(FLinearColor C, float A)
-	{
-		C.A *= A;
-		return C;
-	}
+	using BuzUI::WithAlpha;
 
 	const TCHAR* QualityKeys[] = { TEXT("Set_Low"), TEXT("Set_Medium"), TEXT("Set_High"), TEXT("Set_Epic") };
 	const TCHAR* WindowKeys[] = { TEXT("Set_Fullscreen"), TEXT("Set_Borderless"), TEXT("Set_Windowed") };

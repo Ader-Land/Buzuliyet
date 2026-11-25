@@ -26,11 +26,7 @@ namespace
 	const FName TrackParam(TEXT("TrackColor"));
 	const FName ThicknessParam(TEXT("Thickness"));
 
-	FLinearColor WithAlpha(FLinearColor C, float A)
-	{
-		C.A *= A;
-		return C;
-	}
+	using BuzUI::WithAlpha;
 
 	void ShowIf(UWidget* W, bool bShow)
 	{

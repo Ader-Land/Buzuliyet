@@ -62,6 +62,49 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Feedback")
 	float FatigueFeedbackThreshold = 40.f;
 
+	// Strength of the screen effects at their worst (level 1). Kept mild on purpose: the player must still see the way
+	// (playtest 2026-11-25: the old values blinded the screen).
+	/** Vignette with no effect active (the engine default). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Feedback", meta = (ClampMin = "0.0"))
+	float BaseVignette = 0.4f;
+
+	/** Vignette added at full cold. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Feedback", meta = (ClampMin = "0.0"))
+	float ColdVignette = 0.3f;
+
+	/** Vignette added at zero fatigue. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Feedback", meta = (ClampMin = "0.0"))
+	float FatigueVignette = 0.3f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Feedback", meta = (ClampMin = "0.0"))
+	float MaxVignette = 1.0f;
+
+	/** Colour removed at full cold / at zero hunger or thirst (0-1). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Feedback", meta = (ClampMin = "0.0", ClampMax = "1.0"))
+	float ColdDesaturation = 0.2f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Feedback", meta = (ClampMin = "0.0", ClampMax = "1.0"))
+	float StarveDesaturation = 0.25f;
+
+	/** Saturation never drops below this, whatever stacks up. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Feedback", meta = (ClampMin = "0.0", ClampMax = "1.0"))
+	float MinSaturation = 0.6f;
+
+	/** Red taken out of the image at full cold (a cold blue cast); green loses 40 % of this. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Feedback", meta = (ClampMin = "0.0", ClampMax = "1.0"))
+	float ColdBlueTint = 0.08f;
+
+	/** Shiver amplitude in degrees when it starts and at full cold. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Feedback", meta = (ClampMin = "0.0"))
+	float ShiverMinDegrees = 0.04f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Feedback", meta = (ClampMin = "0.0"))
+	float ShiverMaxDegrees = 0.25f;
+
+	/** Base shiver frequency (Hz); the three axes run slightly apart so it never looks mechanical. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Feedback", meta = (ClampMin = "0.1"))
+	float ShiverFrequency = 7.f;
+
 	// Death
 	/** Seconds between the screen going dark and the last save being restored. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Death")

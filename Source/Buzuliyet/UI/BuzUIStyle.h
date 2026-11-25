@@ -12,6 +12,16 @@ class UMaterialInterface;
 class UTexture2D;
 class UUserWidget;
 
+namespace BuzUI
+{
+	/** The colour with its alpha scaled (shared here: per-file copies clash in unity builds). */
+	inline FLinearColor WithAlpha(FLinearColor C, float A)
+	{
+		C.A *= A;
+		return C;
+	}
+}
+
 /**
  * The look of every screen ("ice and ember"): colours, fonts, icons and the HUD visibility rules, in one data asset
  * (DA_UIStyle) so the art pass never touches code. Widgets read it through Get().
@@ -97,5 +107,5 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "HUD") int32 ToastFontSize = 15;
 
 	/** Edge frost on screen at full cold (0-1 of the post-process amount). */
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Screen", meta = (ClampMin = "0.0", ClampMax = "1.0")) float FrostAtFullCold = 1.f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Screen", meta = (ClampMin = "0.0", ClampMax = "1.0")) float FrostAtFullCold = 0.55f;
 };

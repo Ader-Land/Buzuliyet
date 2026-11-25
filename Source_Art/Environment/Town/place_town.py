@@ -130,7 +130,9 @@ wa.set_editor_property('moon_light', moon)
 wa.set_editor_property('sky_light', sky)
 wa.set_editor_property('height_fog', fog)
 wa.set_editor_property('clouds', cloud)
-wa.set_editor_property('snow_system', unreal.load_asset('/Game/Buzuliyet/Weather/NS_Snow'))
+# snow volume (Source_Art/Weather/snow_volume.py + make_snow_material.py); the old NS_Snow emitter is gone
+wa.set_editor_property('snow_mesh', unreal.load_asset('/Game/Buzuliyet/Weather/SM_SnowVolume'))
+wa.set_editor_property('snow_material', unreal.load_asset('/Game/Buzuliyet/Weather/M_Snowfall'))
 for a in (sun, moon, sky, cloud, fog, wa):
     a.set_folder_path('Town/Weather')
 ppv = eas.spawn_actor_from_class(unreal.PostProcessVolume, V(0, 0, 0))
