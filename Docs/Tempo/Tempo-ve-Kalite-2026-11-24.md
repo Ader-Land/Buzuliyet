@@ -36,7 +36,7 @@ Kap tek olduğu için su iki kez eritilir (önce içilir, sonra kapıya dökül�
 
 ### Bulgular ve kararlar
 
-1. **Isı düşüşü görünmüyor.** Evde giysisiz ısı kaybı 1,5/dk; giysiyle yaklaşık 0,5/dk. İlk 3 dakikada ölçer 100 → 98'e iniyor, uyarı eşiği (25) çok uzakta. GDD tablosu "ısı ölçeri düşmeye başlar, iç ses 'Üşüyorum' der" diyor; "Üşüyorum." satırı 55. sn'de çalarken ölçer neredeyse dolu. Giyinme baskısı oyuncuya ölçerden değil yalnızca iç sesten gelir. **Karar bekliyor:** (a) başlangıç ısısını ~85'e çekmek ya da evdeki başlangıç kaybını yükseltmek, (b) olduğu gibi bırakmak (oyuncu giyinmeden de rahat çıkar; dışarıda 25/dk ile hızla öğrenir).
+1. **Isı düşüşü görünmüyor.** Evde giysisiz ısı kaybı 1,5/dk; giysiyle yaklaşık 0,5/dk. İlk 3 dakikada ölçer 100 → 98'e iniyor, uyarı eşiği (25) çok uzakta. GDD tablosu "ısı ölçeri düşmeye başlar, iç ses 'Üşüyorum' der" diyor; "Üşüyorum." satırı 55. sn'de çalarken ölçer neredeyse dolu. Giyinme baskısı oyuncuya ölçerden değil yalnızca iç sesten gelir. **Karar (2026-11-25):** (a) seçildi, oyun ısı 85'te başlar (`DA_SurvivalSettings.StartHeat`).
 2. **Envanter doluyor.** Tüm eşyalar toplanınca 10 yuvanın 10'u dolu (odun iki yuva tutuyor: yığın 4); giysiler giyilince yuvalar boşalıyor. İlk 10 dakikada sorun yok, ama kar kabı ve ikinci kap için yuva kalması test edildi (çalışıyor).
 3. **Kap sayısı.** Ev tek kap veriyor; su iki kez eritiliyor. İstenirse ikinci kap konabilir (süre ~30 sn kısalır), karar GDD'ye bağlı.
 

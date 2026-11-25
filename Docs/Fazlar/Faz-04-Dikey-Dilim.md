@@ -8,13 +8,13 @@
 
 - [ ] Araz'ın evi iç mekanı: yatak odası, soba odası, giriş; foto-gerçekçi malzeme, ışık, dekor
 - [ ] Araz'ın evi dış cephesi ve sokak (kapıda ailenin donmuş el izleri)
-- [ ] Uyanış sekansı: radyo sesi, nefes buharı, ilk iç ses, ısı düşüşü. Yapıldı: karartmadan açılma (3,5 sn), Yayın 1 + "Herkes nerede?" + ilk üşüme satırı, `UBuzBreathComponent` nefes bulutları (dışarıda güçlü, evde hafif, ateş yanında yok; 2026-11-25'ten beri yumuşak buhar kartları). Açık: gözle kontrol (nefes bulutu ve iç mekân karanlığı), ısı düşüşü ayarı tempo testinde
-- [ ] Dolaptan giysi, el radyosu alma (radyo olmadan çıkış engeli). Yapıldı: `DA_Item_Radio` + `SM_I_HandRadio`, yatak odasındaki sandığın ucunda (E ile alınır, PIE'de doğrulandı). Açık: radyo olmadan çıkış engeli (kapı adımında, `Voice_Radio_Missing`)
+- [ ] Uyanış sekansı: radyo sesi, nefes buharı, ilk iç ses, ısı düşüşü. Yapıldı: karartmadan açılma (3,5 sn), Yayın 1 + "Herkes nerede?" + ilk üşüme satırı, `UBuzBreathComponent` nefes bulutları (dışarıda güçlü, evde hafif, ateş yanında yok; 2026-11-25'ten beri yumuşak buhar kartları). Isı 85'ten başlar (karar 2026-11-25, `DA_SurvivalSettings.StartHeat`). Açık: iç mekân karanlığının gözle kontrolü
+- [x] Dolaptan giysi, el radyosu alma (radyo olmadan çıkış engeli). `DA_Item_Radio` + `SM_I_HandRadio`, yatak odasındaki sandığın ucunda; donmuş kapı radyo ister (`RequiredItem`), yoksa `Radio_Missing` iç sesi (2026-11-25 PIE'de doğrulandı)
 - [ ] Soba yakma, kar eritme, konserve ısıtma akışı (FPS kolları animasyonlarıyla)
 - [ ] Araz'ın kapısının buzla sıkışması: sıcak su dökme ve kapı açılışı. Yapıldı: `ABuzFrozenDoor` (kapı kenarında buz şeritleri, radyo yoksa "Radyoyu almadan…", suyu yoksa "Bu kapı neden açılmıyor?", sıcak su kabı 2,5 sn basılı tutulunca dökülür, buz 4 sn'de erir, kapı açılır, Yayın 2 çalar); PIE'de zincir doğrulandı. Açık: basılı tutma ve görsel kullanıcı gözüyle
 - [ ] Dışarı çıkış anı: donmuş kasaba, ayak izleri (meydan → aile evi), ısı baskısı başlar. Yapıldı (`place_exit_scene.py`): Araz'ın kapısında ve yanındaki duvarda 8 donmuş el izi, kapıdan meydana ve aile evi kapısına ~630 net bot izi (`T_Handprint`, `T_Footprint`, `M_Marks`). Açık: gözle kontrol (boyut, görünürlük)
 - [ ] Meydan ve aile evine giden yolun ilk cilalı geçişi; meydandaki çay ocağı sobası (ara sığınak ve kayıt noktası). Yapıldı: çay ocağına soba (`SM_I_Stove`) + `ABuzFireSource` kayıt noktası + 6 odun; odun ekle, yak, kaydet akışı PIE'de çalıştı. Açık: yolun cilalı geçişi, yanma görünümü
-- [ ] Yayın 1 (uyanış) ve Yayın 2 (evden ilk çıkış) ile iç ses satırları, yer tutucu sesle (Faz 7'de son hali). Yapıldı: `UBuzNarrationComponent` + `DT_VoiceLines` + HUD `SubtitleText` + üretilen cızırtı `SW_RadioStatic` (`Source_Art/Audio/make_radio_static.py`); Yayın 1 + "Herkes nerede?" + ilk üşüme PIE'de sırayla çalıştı, oynanan satırlar kayda girer. Açık: Yayın 2 tetikleyicisi (dış kapı), satır metinleri taslak (kullanıcı onayı)
+- [x] Yayın 1 (uyanış) ve Yayın 2 (evden ilk çıkış) ile iç ses satırları, yer tutucu sesle (Faz 7'de son hali). Yapıldı: `UBuzNarrationComponent` + `DT_VoiceLines` + HUD `SubtitleText` + üretilen cızırtı `SW_RadioStatic` (`Source_Art/Audio/make_radio_static.py`); Yayın 1 + "Herkes nerede?" + ilk üşüme PIE'de sırayla çalıştı, oynanan satırlar kayda girer. Yayın 2 kapı buzu eriyip açılınca çalar (`LinesAfterOpen`, 2026-11-25 PIE'de doğrulandı). Satır metinleri 2026-11-25'te onaylandı; ses kaydı Faz 7'de
 - [ ] Aile evi dış cephesi: donmuş kapı, pencerede yanan gaz lambası. Yapıldı: kapı `ABuzFrozenDoor` (sıcak suyla açılmaz; deneyince "Bu buz sıcak suyla çözülmez…" taslak iç ses); eritme Faz 5'te (market gaz ocağı). Lamba önceden vardı
 - [x] 10 dakikalık tempo testi (evden kapıya): zincir PIE'de uçtan uca çalıştı, otomatik süreler ölçüldü, GDD tablosuyla karşılaştırıldı; ayrıntı `Docs/Tempo/Tempo-ve-Kalite-2026-11-24.md`. Açık karar: ısı düşüşü görünmüyor (ilk 3 dk'da 100 → 98); ilk kez oynayan sürüsü gerçek oyuncu testine kalır
 - [x] Teknik kalite çıtası belgesi: poligon bütçesi, doku çözünürlüğü, ışık yaklaşımı yazıldı (`Docs/Tempo/Tempo-ve-Kalite-2026-11-24.md` bölüm 2), özeti CLAUDE.md'de
@@ -29,7 +29,7 @@ Menüler Faz 9'dan buraya çekildi. Görsel dil "buz ve kor" (GDD "Arayüz ve ge
 - [x] Envanter: bulanık arka plan, siluetli giysi yuvaları, simgeli çanta yuvaları (yığın, şarj şeridi), ayrıntı paneli ve tuş ipuçlu eylem butonu, klavye gezinmesi
 - [x] Ana menü (`L_MainMenu`, kasabayı akışla yükler, gece kamerası), duraklatma (`IA_Pause`: Esc, gamepad Menü), ayarlar (`UBuzGameUserSettings`); Devam/Yeni oyun akışı (`UBuzGameInstance`); `GameDefaultMap` = `L_MainMenu`. PIE'de duraklat → ayarlar → kalıcılık → ana menü → devam zinciri doğrulandı
 - [ ] Kullanıcı gözüyle onay (gündüz, gece, fırtına; kar beyazı ve karanlık zeminde okunurluk)
-- [ ] Taslak metinlerin onayı: eşya açıklamaları, slogan "BİR GECEDE DONAN DÜNYA", menü etiketleri
+- [x] Taslak metinlerin onayı: eşya açıklamaları, slogan "BİR GECEDE DONAN DÜNYA", menü etiketleri, taslak iç ses satırları (2026-11-25, GDD "Metin taslakları")
 - [ ] Not okuma arayüzü stil şablonu (içerik Faz 7)
 - [ ] Ses ayarı kategorileri (müzik/efekt/diyalog) ses sistemi gelince
 
@@ -42,7 +42,8 @@ Menüler Faz 9'dan buraya çekildi. Görsel dil "buz ve kor" (GDD "Arayüz ve ge
 - [x] Kar yağmıyordu (2026-11-25): `NS_Snow` bütün taneleri tek noktada doğuruyordu (oyuncunun tepesinde beyaz kapsül); Niagara konum modülleri ne yapılsa dağıtmadı. Yerine malzemeyle sürülen kar hacmi: `SM_SnowVolume` (12.000 kart, `Source_Art/Weather/snow_volume.py`) + `M_Snowfall` (`make_snow_material.py`), `ABuzWeatherActor` yoğunluğu ve sürüklenmeyi fırtınadan alır, içeride söndürür. Sakin, fırtına ve iç mekân PIE'de doğrulandı
 - [x] Kamera efektleri oynanışı engelliyordu (2026-11-25): şiddetler `DA_SurvivalSettings`'e taşındı ve hafifletildi (GDD sayısal tablo), buzlanma `DA_UIStyle` 0,55. Her şey 5'teyken yol görünüyor (PIE)
 - [x] Nefes buharı (2026-11-25): yer tutucu küreler yerine kameraya dönük yumuşak buhar kartları (`UBuzBreathComponent`, her nefeste 3 kart, dönerek büyür ve söner; `M_BreathPuff` gürültülü, yüzeyde ve objektifte solar, `Source_Art/Survival/make_breath_material.py`). Kullanıcı gözüyle onaylandı
-- [ ] Kalan gri kutular: kapı buz şeritleri (`ABuzFrozenDoor` küpleri, buz malzemeli), çıkış buz duvarı (finalde)
+- [x] Kapı buz şeritleri modellendi (2026-11-25): `SM_DoorIce_Edge` (kilit aralığında yumrulu kabuk, akıntılar, küçük saçaklar) ve `SM_DoorIce_Sill` (eşikte topaklı sırt), `Source_Art/Environment/Barriers/door_ice.py`; kırağı beyazı `MI_DoorIce` (`make_door_ice_material.py`), çünkü `M_Ice` kapı gölgesinde koyu bir boru gibi kayboluyordu. `ABuzFrozenDoor` mesh'leri çalışma anında yükler (yoksa küpe döner), erime aynı. PIE'de görünüm ve erime doğrulandı
+- [ ] Kalan gri kutu: çıkış buz duvarı (finalde)
 
 ## Faz 3'ten devredilenler
 

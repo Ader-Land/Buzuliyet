@@ -141,6 +141,10 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Heat")
 	float FireHeatGainPerMinute = 20.f;
 
+	/** Heat at the start of a new game (GDD: 85; Araz wakes in a cold house, so the meter has already begun to fall). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Heat", meta = (ClampMin = "1.0", ClampMax = "100.0"))
+	float StartHeat = 85.f;
+
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Heat")
 	float HeatWarningThreshold = 25.f;
 

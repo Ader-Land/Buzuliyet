@@ -1,5 +1,6 @@
 """Creates/updates DA_UIStyle, the UI strings and the item icons and descriptions (editor). Idempotent.
-Item descriptions are DRAFT flavour lines in Araz's voice; they never explain how to solve anything (GDD: no teaching by screen text)."""
+Item descriptions are flavour lines in Araz's voice (approved 2026-11-25, GDD "Metin taslaklari"); they never explain how to
+solve anything (GDD: no teaching by screen text)."""
 import unreal
 
 lib = unreal.EditorAssetLibrary

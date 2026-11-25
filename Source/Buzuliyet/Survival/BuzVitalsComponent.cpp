@@ -18,6 +18,8 @@ void UBuzVitalsComponent::Initialize(UBuzSurvivalSettings* InSettings)
 		UE_LOG(LogBuzuliyet, Warning, TEXT("Vitals on %s has no survival settings; using built-in defaults."), *GetNameSafe(GetOwner()));
 		Settings = NewObject<UBuzSurvivalSettings>(this);
 	}
+	// a new game starts here; loading a save overwrites the meters afterwards
+	Heat = Settings->StartHeat;
 }
 
 float& UBuzVitalsComponent::MeterRef(EBuzMeter Meter)
@@ -156,7 +158,8 @@ void UBuzVitalsComponent::RestoreMeters(float InHeat, float InHunger, float InTh
 
 void UBuzVitalsComponent::ResetMeters()
 {
-	Heat = Hunger = Thirst = Fatigue = 100.f;
+	Hunger = Thirst = Fatigue = 100.f;
+	Heat = Settings ? Settings->StartHeat : 100.f;
 	bDead = false;
 }
 

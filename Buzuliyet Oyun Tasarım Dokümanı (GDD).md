@@ -247,6 +247,7 @@ Bu değerler prototipte ayarlanmak üzere ilk tahminlerdir. Ölçerler 0-100 ara
 | Gece ve fırtına çarpanları | Gece x1,5; fırtına x2 |
 | Bina içi (ısıtılmamış) | Yaklaşık -1,5/dk |
 | Ateş başında | Yaklaşık +20/dk, en fazla 100'e kadar |
+| Başlangıç ısısı | 85 (karar 2026-11-25: Araz soğuk bir evde uyanır; 100'de başlayınca ilk dakikalarda ölçer hiç düşmüyordu); açlık, susuzluk, yorgunluk 100 |
 | Isı eşikleri | 25: titreme ve buzlanma efekti; 10: ciddi uyarı; 0: ölüm |
 | Açlık ve susuzluk | Açlık yaklaşık -1/dk, susuzluk yaklaşık -1,5/dk; sıfırda ısı düşüşü x1,5 ve bulanıklık |
 | Yiyecek ve su | Konserve +25 açlık; bir kap karın eritilmesi yaklaşık 30 saniye ateş başı, +30 susuzluk |
@@ -354,6 +355,12 @@ Aşağıdaki metinler ilk taslaktır ve kasaba adı verilmediği için hiçbirin
 - **Market, Şükrü Amca'nın kasadaki notu:** "Son yıllarda yazlar hep daha sıcak, kışlar hep daha tuhaftı. Herkes 'bu da geçer' dedi, kimse bir şey hazırlamadı. Şimdi bir günde bütün raflar boşaldı. Veresiye defteri yarım kaldı."
 - **Hastane, Dr. Nurhan'ın masadaki raporu:** "Raporlar yıllardır aşırı hava olaylarının artacağını söylüyordu. Hazırlık bütçesi her yıl 'seneye' kaldı, yedek jeneratörün bakımı da. Yarın değil, bugün yapılmalıydı. Yataklar boş, ilaçlar kutuda."
 - **Tamirhane, Kadir Usta'nın defteri:** "Geçen yıl hiç kar yağmadı, bu yıl bir günde bir metre. Kimse mevsimi artık tahmin edemiyor. Traktörün yarısı yerde duruyor. Birisi bitirsin."
+
+**Dikey dilim metinleri (kullanıcı onayı 2026-11-25; metnin kaynağı `ST_UI`)**
+
+- **İç ses:** Radyo alınmadan kapıda "Radyoyu almadan çıkmamalıyım."; aile evinin kapısı sıcak suyla denenince "Bu buz sıcak suyla çözülmez. Daha güçlü bir ısı lazım."
+- **Ana menü:** Slogan "BİR GECEDE DONAN DÜNYA"; Devam et · Yeni oyun · Ayarlar · Çıkış. Duraklatma: DURAKLATILDI · Oyuna dön · Ayarlar · Son kayda dön · Ana menü · Çıkış.
+- **Eşya açıklamaları (Araz'ın sesiyle, çözüm öğretmez):** Mont "Kalın, eski bir mont. Rüzgârı keser."; kalın mont "Kaz tüyü dolgulu, ağır bir mont."; pantolon "Yün astarlı kalın pantolon."; eldiven "Yün eldiven. Parmaklarım bunlarsız uyuşuyor."; bere/bot "Bere ve kar botu."; çakmak "Eski bir çakmak. Gazı ne kadar kaldı, bilmiyorum."; odun "Kuru odun."; konserve "Donmuş bir konserve."; sıcak konserve "Sıcak konserve. Kokusu bile iyi geliyor."; boş kap "Boş bir kap."; karlı kap "Bir kap dolusu kar."; sıcak su "Buğusu tütüyor."; gaz ocağı "Küçük, katlanır bir gaz ocağı."; gaz tüpü "Gaz tüpü."; el radyosu "El radyosu. Hâlâ çekiyor."
 
 ## Açık noktalar ve sonraki adımlar
 

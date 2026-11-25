@@ -64,6 +64,7 @@ public:
 
 protected:
 	virtual void BeginPlay() override;
+	virtual void OnConstruction(const FTransform& Transform) override;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Frozen Door")
 	TObjectPtr<UStaticMeshComponent> IceEdge;
@@ -75,6 +76,12 @@ private:
 	bool HasCarried(AActor* Interactor, const UBuzItemDefinition* Item) const;
 	void Say(AActor* Interactor, FName Line);
 	void ApplyIceScale(float Alpha);
+	/** Swaps the gray-box cubes for SM_DoorIce_Edge/Sill when they exist (and sets the ice material). */
+	void UseIceMeshes();
+
+	/** Full-ice scale of each strip: the cube's stretch, or 1 for the modelled meshes. */
+	FVector EdgeBaseScale = FVector(0.12f, 0.15f, 2.08f);
+	FVector SillBaseScale = FVector(0.9f, 0.15f, 0.12f);
 	void FinishThaw();
 	void QueueAfterOpenLines();
 

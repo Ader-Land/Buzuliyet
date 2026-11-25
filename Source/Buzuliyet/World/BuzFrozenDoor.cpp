@@ -15,9 +15,13 @@ namespace
 {
 	// Local cm in the door's frame: the leaf extends along +X from the hinge, the latch edge is near x = 88.
 	const FVector EdgeLocation(86.f, 0.f, 104.f);
-	const FVector EdgeScale(0.12f, 0.15f, 2.08f);
 	const FVector SillLocation(45.f, 0.f, 6.f);
-	const FVector SillScale(0.9f, 0.15f, 0.12f);
+	// Scale that turns the 1 m engine cube into each strip; the modelled meshes are already that size (scale 1).
+	const FVector CubeEdgeScale(0.12f, 0.15f, 2.08f);
+	const FVector CubeSillScale(0.9f, 0.15f, 0.12f);
+	const TCHAR* EdgeMeshPath = TEXT("/Game/Buzuliyet/Environment/Barriers/SM_DoorIce_Edge.SM_DoorIce_Edge");
+	const TCHAR* SillMeshPath = TEXT("/Game/Buzuliyet/Environment/Barriers/SM_DoorIce_Sill.SM_DoorIce_Sill");
+	const TCHAR* IceMaterialPath = TEXT("/Game/Buzuliyet/Environment/M_Ice.M_Ice");
 }
 
 ABuzFrozenDoor::ABuzFrozenDoor()
@@ -39,20 +43,54 @@ ABuzFrozenDoor::ABuzFrozenDoor()
 		Ice->SetCastShadow(false);
 	}
 	IceEdge->SetRelativeLocation(EdgeLocation);
-	IceEdge->SetRelativeScale3D(EdgeScale);
+	IceEdge->SetRelativeScale3D(CubeEdgeScale);
 	IceSill->SetRelativeLocation(SillLocation);
-	IceSill->SetRelativeScale3D(SillScale);
+	IceSill->SetRelativeScale3D(CubeSillScale);
+}
+
+void ABuzFrozenDoor::UseIceMeshes()
+{
+	// Loaded here rather than in the constructor so a door placed before the meshes existed still picks them up.
+	UStaticMesh* EdgeMesh = LoadObject<UStaticMesh>(nullptr, EdgeMeshPath, nullptr, LOAD_NoWarn);
+	UStaticMesh* SillMesh = LoadObject<UStaticMesh>(nullptr, SillMeshPath, nullptr, LOAD_NoWarn);
+	EdgeBaseScale = CubeEdgeScale;
+	SillBaseScale = CubeSillScale;
+	if (EdgeMesh)
+	{
+		IceEdge->SetStaticMesh(EdgeMesh);
+		EdgeBaseScale = FVector::OneVector;
+	}
+	if (SillMesh)
+	{
+		IceSill->SetStaticMesh(SillMesh);
+		SillBaseScale = FVector::OneVector;
+	}
+	// the modelled strips carry their own rime material (MI_DoorIce); only the gray-box cubes need the ice material
+	if (UMaterialInterface* IceMaterial = LoadObject<UMaterialInterface>(nullptr, IceMaterialPath, nullptr, LOAD_NoWarn))
+	{
+		if (!EdgeMesh)
+		{
+			IceEdge->SetMaterial(0, IceMaterial);
+		}
+		if (!SillMesh)
+		{
+			IceSill->SetMaterial(0, IceMaterial);
+		}
+	}
+}
+
+void ABuzFrozenDoor::OnConstruction(const FTransform& Transform)
+{
+	Super::OnConstruction(Transform);
+	UseIceMeshes();
+	ApplyIceScale(bFrozen ? 1.f : 0.f);
 }
 
 void ABuzFrozenDoor::BeginPlay()
 {
 	Super::BeginPlay();
 
-	if (UMaterialInterface* IceMaterial = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Buzuliyet/Environment/M_Ice.M_Ice"), nullptr, LOAD_NoWarn))
-	{
-		IceEdge->SetMaterial(0, IceMaterial);
-		IceSill->SetMaterial(0, IceMaterial);
-	}
+	UseIceMeshes();
 	ApplyIceScale(bFrozen ? 1.f : 0.f);
 	// A frozen door stays shut whatever the base class thinks.
 	if (bFrozen)
@@ -149,9 +187,9 @@ void ABuzFrozenDoor::ApplyIceScale(float Alpha)
 	IceEdge->SetVisibility(A > 0.01f);
 	IceSill->SetVisibility(A > 0.01f);
 	// Melts downwards and thins out.
-	IceEdge->SetRelativeScale3D(FVector(EdgeScale.X * (0.4f + 0.6f * A), EdgeScale.Y * (0.5f + 0.5f * A), EdgeScale.Z * A));
+	IceEdge->SetRelativeScale3D(FVector(EdgeBaseScale.X * (0.4f + 0.6f * A), EdgeBaseScale.Y * (0.5f + 0.5f * A), EdgeBaseScale.Z * A));
 	IceEdge->SetRelativeLocation(FVector(EdgeLocation.X, EdgeLocation.Y, 6.f + (EdgeLocation.Z - 6.f) * A));
-	IceSill->SetRelativeScale3D(FVector(SillScale.X, SillScale.Y * (0.4f + 0.6f * A), SillScale.Z * FMath::Max(A, 0.05f)));
+	IceSill->SetRelativeScale3D(FVector(SillBaseScale.X, SillBaseScale.Y * (0.4f + 0.6f * A), SillBaseScale.Z * FMath::Max(A, 0.05f)));
 }
 
 void ABuzFrozenDoor::Tick(float DeltaSeconds)

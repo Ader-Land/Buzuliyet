@@ -1,5 +1,5 @@
 """Creates the Phase 4 narration content in the editor (idempotent): radio static sound, ST_UI strings, DT_VoiceLines, DA_Item_Radio.
-Voice lines are DRAFT wording (GDD only gives a few examples for the inner voice); radio texts come from the GDD broadcast table."""
+Inner-voice lines were approved 2026-11-25 (GDD "Metin taslaklari"); radio texts come from the GDD broadcast table."""
 import unreal
 
 HERE = r"C:\Users\Windows\Documents\Unreal Projects\Buzuliyet\Source_Art"
