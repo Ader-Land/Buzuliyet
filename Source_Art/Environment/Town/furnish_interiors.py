@@ -15,7 +15,7 @@ SIZE = {'Bed': (2.1, 0.95), 'BedDouble': (2.1, 1.6), 'Table': (1.2, 0.8), 'Table
         'HospitalBed': (2.04, 0.9), 'Desk': (0.75, 1.5), 'MedCabinet': (0.42, 1.0), 'ScreenPanel': (0.04, 1.6), 'WaitingBench': (0.44, 2.0),
         'Generator': (1.0, 1.7), 'Workbench': (0.8, 2.4), 'ToolRack': (0.06, 2.0), 'EngineBlock': (0.8, 0.7), 'TireStack': (0.64, 0.66),
         'Stove': (0.46, 0.6), 'BarrelStove': (0.6, 0.6), 'Samovar': (0.24, 0.24), 'Stool': (0.34, 0.36), 'CrateStack': (0.81, 0.61),
-        'Boxes': (0.6, 0.5), 'ReceptionDesk': (0.9, 3.3), 'Pipe2m': (0.14, 0.14), 'P:SM_P_Tractor': (3.6, 1.9), 'FloorSlab': (1.0, 1.0)}
+        'Boxes': (0.6, 0.5), 'ReceptionDesk': (0.9, 3.3), 'Pipe2m': (0.14, 0.14), 'P:SM_P_Tractor': (3.9, 2.1), 'FloorSlab': (1.0, 1.0)}
 
 
 class Room:
@@ -395,7 +395,10 @@ for mesh, tr in PER_MESH.items():
         # street props carry snow-taking materials; swap them for the snow-free interior ones
         comp = a.get_component_by_class(unreal.HierarchicalInstancedStaticMeshComponent)
         for i, s in enumerate(list(sm.static_materials)):
-            mp = '/Game/Buzuliyet/Environment/Materials/MI_I_' + str(s.material_slot_name)
+            nm = str(s.material_slot_name).replace('V_', '')          # vehicle meshes name their slots V_<slot>
+            if nm == 'Paint' and 'Tractor' in sm.get_name():
+                nm = 'PaintTractor'                                   # MI_I_PaintTractor (make_vehicle_paints.py)
+            mp = '/Game/Buzuliyet/Environment/Materials/MI_I_' + nm
             if unreal.EditorAssetLibrary.does_asset_exist(mp):
                 comp.set_material(i, unreal.load_asset(mp))
     a.add_instances_from_transforms(tr)

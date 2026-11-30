@@ -133,71 +133,7 @@ def clear():
         bpy.data.meshes.remove(me)
 
 
-def wheels(p, xs, wy, r, wz=None):
-    wz = r if wz is None else wz
-    for x in xs:
-        for s in (-1, 1):
-            p.cyl_y(x, wz, s * wy - 0.11 if s > 0 else s * wy - 0.11, s * wy + 0.11, r, 'Rubber', 14)
-            p.cyl_y(x, wz, s * (wy + 0.12), s * (wy + 0.12) + (0.02 if s > 0 else -0.02), r * 0.55, 'Metal', 10)
-
-
-def sedan(name, L=4.2, W=1.66, H=1.42):
-    p = P(name)
-    hl, hw = L / 2, W / 2
-    # lower body, slightly tapered at the nose
-    p.prism_y(-hw, hw, [(-hl, 0.32), (hl, 0.32), (hl, 0.62), (hl - 0.18, 0.86), (-hl + 0.1, 0.9), (-hl, 0.7)], 'Paint', True)
-    # glass house
-    p.frustum_y(0, 0, hw - 0.03, hw - 0.22, 0.86, H, -1.0, 1.15, -0.62, 0.72, 'Glass')
-    p.frustum_y(0, 0, hw - 0.04, hw - 0.24, H - 0.03, H + 0.04, -0.64, 0.74, -0.62, 0.72, 'Paint')
-    p.box(-hl - 0.03, -hl + 0.1, -hw + 0.12, hw - 0.12, 0.3, 0.46, 'Metal')
-    p.box(hl - 0.1, hl + 0.03, -hw + 0.12, hw - 0.12, 0.3, 0.46, 'Metal')
-    for s in (-1, 1):
-        p.box(hl - 0.04, hl + 0.01, s * (hw - 0.35) - 0.12, s * (hw - 0.35) + 0.12, 0.62, 0.78, 'Light')
-        p.box(-hl - 0.01, -hl + 0.04, s * (hw - 0.3) - 0.1, s * (hw - 0.3) + 0.1, 0.62, 0.74, 'Rubber')
-    wheels(p, (-hl + 0.78, hl - 0.8), hw - 0.12, 0.31)
-    p.finish()
-
-
-def minibus(name, L=5.4, W=1.9, H=2.35):
-    p = P(name)
-    hl, hw = L / 2, W / 2
-    p.prism_y(-hw, hw, [(-hl, 0.38), (hl, 0.38), (hl, 1.0), (hl - 0.45, 1.55), (hl - 0.9, H), (-hl, H), (-hl, 0.5)], 'Paint', True)
-    # window band
-    p.box(-hl + 0.25, hl - 0.95, -hw - 0.01, hw + 0.01, 1.2, 1.9, 'Glass')
-    p.prism_y(-hw + 0.08, hw - 0.08, [(hl - 0.95, 1.55), (hl - 0.45, 1.58), (hl - 0.9, 2.05), (hl - 1.0, 2.05)], 'Glass')
-    p.box(-hl - 0.03, hl + 0.03, -hw + 0.1, hw - 0.1, 0.3, 0.45, 'Metal')
-    for s in (-1, 1):
-        p.box(hl - 0.04, hl + 0.01, s * 0.7 - 0.12, s * 0.7 + 0.12, 0.7, 0.9, 'Light')
-    wheels(p, (-hl + 1.0, hl - 1.15), hw - 0.12, 0.36)
-    p.finish()
-
-
-def pickup(name, L=4.9, W=1.75, H=1.55):
-    p = P(name)
-    hl, hw = L / 2, W / 2
-    p.prism_y(-hw, hw, [(-hl, 0.4), (hl, 0.4), (hl, 0.78), (hl - 0.25, 0.95), (-hl, 0.95)], 'Paint', True)
-    # cab and open bed
-    p.frustum_y(0, 0, hw - 0.04, hw - 0.18, 0.95, H, 0.1, 1.5, 0.3, 1.2, 'Glass')
-    p.frustum_y(0, 0, hw - 0.05, hw - 0.2, H - 0.03, H + 0.03, 0.3, 1.2, 0.3, 1.2, 'Paint')
-    p.box(-hl, 0.0, -hw, hw, 0.95, 1.2, 'Paint')
-    p.box(-hl, -hl + 0.1, -hw, hw, 1.2, 1.2 + 0.02, 'Metal')
-    p.box(-hl + 0.1, 0.0, -hw + 0.05, hw - 0.05, 0.88, 0.95, 'Rubber')
-    wheels(p, (-hl + 0.95, hl - 0.9), hw - 0.1, 0.34)
-    p.finish()
-
-
-def tractor(name, L=3.6, W=1.9):
-    p = P(name)
-    p.box(-0.5, 1.5, -0.3, 0.3, 0.55, 1.15, 'Paint', True)       # engine hood
-    p.box(-1.45, -0.05, -0.55, 0.55, 0.55, 1.1, 'Paint', True)  # transmission
-    p.box(-1.35, -0.2, -0.5, 0.5, 1.1, 2.4, 'Glass')
-    p.box(-1.4, -0.15, -0.55, 0.55, 2.4, 2.45, 'Paint')
-    for s in (-1, 1):
-        p.cyl_y(-1.0, 0.85, s * 0.85 - 0.22, s * 0.85 + 0.22, 0.85, 'Rubber', 16)
-        p.cyl_y(1.15, 0.45, s * 0.7 - 0.12, s * 0.7 + 0.12, 0.45, 'Rubber', 14)
-        p.box(1.15 - 0.03, 1.15 + 0.03, s * 0.55, s * 0.62, 0.35, 0.55, 'Metal')
-    p.cyl_z(1.2, 0.0, 1.15, 1.7, 0.05, 'Metal', 8)
-    p.finish()
+# the vehicles (sedan, minibus, pickup, tractor) live in vehicles_kit.py
 
 
 def fence(name, L=3.0, H=1.1, kind='picket'):
@@ -345,10 +281,6 @@ def water_tower(name):
 
 
 clear()
-sedan('SM_P_Car_Sedan')
-minibus('SM_P_Minibus')
-pickup('SM_P_Pickup')
-tractor('SM_P_Tractor')
 fence('SM_P_Fence_Picket', 3.0, 1.1, 'picket')
 fence('SM_P_Fence_Wire', 3.0, 1.0, 'wire')
 fence('SM_P_Wall_Stone', 3.0, 0.9, 'stone')

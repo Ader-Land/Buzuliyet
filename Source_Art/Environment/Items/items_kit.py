@@ -627,9 +627,51 @@ def frost_pane():
     return it.finish()
 
 
+# ==================================================================== exterior snow (Araz's house and the first stretch of street)
+def drift(name, L, W, H, seed, tail=0.0):
+    """Wind-packed snow mound against a wall or the road edge. Long axis X, base centred on the origin, flat underneath.
+    Plain 'Snow' slot (MI_I_Snow), placed without collision so it never snags the player."""
+    it = Item(name)
+    # two overlapping mounds: the taller one hugs the wall side (-Y), a lower skirt spreads out on the open side
+    it.blob((L, W * 0.8, H * 0.85), 'Snow', xf((0, W * 0.1, H * 0.425)), level=2, amp=H * 0.2, freq=4.5, seed=seed, flat_bottom=True, cuts=1)
+    it.blob((L * 0.6, W * 0.7, H), 'Snow', xf((-L * 0.12, -W * 0.18, H * 0.5)), level=2, amp=H * 0.18, freq=5.0, seed=seed + 3, flat_bottom=True, cuts=1)
+    if tail:      # a lower tongue where the wind lets the snow trail off
+        it.blob((L * 0.5, W * 0.7, H * 0.45), 'Snow', xf((L * 0.5 + tail, W * 0.1, H * 0.225)), level=2, amp=H * 0.06, freq=4.0, seed=seed + 5, flat_bottom=True, cuts=1)
+    it.collide((-L / 2, -W / 2, 0), (L / 2, W / 2, H * 0.8))
+    return it.finish()
+
+
+def snow_drift_long():
+    return drift('SnowDriftLong', 2.4, 0.95, 0.5, 2, tail=0.0)
+
+
+def snow_drift_short():
+    return drift('SnowDriftShort', 1.3, 0.8, 0.38, 7)
+
+
+def snow_bank():
+    return drift('SnowBank', 3.4, 1.4, 0.75, 11)
+
+
+def icicles():
+    """A 2 m run of icicles hanging from an eave: origin at the top of the run (z = 0, hanging down), along Y."""
+    it = Item('Icicles')
+    rng = random.Random(23)
+    y = -0.95
+    while y < 0.95:
+        ln = 0.08 + 0.34 * rng.random() ** 1.6
+        r = 0.012 + 0.018 * rng.random()
+        it.cyl(r, ln, 'Frost', xf((0.02 * rng.random(), y, -ln / 2), (180, 0, 0)), seg=6, r2=0.002)
+        y += 0.07 + 0.09 * rng.random()
+    it.box((0.05, 1.96, 0.02), 'Frost', xf((0, 0, -0.01)))                     # the frozen lip along the eave
+    it.collide((-0.03, -0.98, -0.4), (0.05, 0.98, 0.0))
+    return it.finish()
+
+
 scene()
 for fn in (stove, wood, lighter, canned_food, can_open, coat, pants, gloves, hat_boots, gas_stove, canister, snow_sill,
-           curtains, wall_clock, hook_rail, kettle, table_set, blanket, door_mat, frost_pane):
+           curtains, wall_clock, hook_rail, kettle, table_set, blanket, door_mat, frost_pane,
+           snow_drift_long, snow_drift_short, snow_bank, icicles):
     fn()
 cup('Cup')
 cup('CupSnow', 'Snow')

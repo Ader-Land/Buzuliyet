@@ -36,9 +36,16 @@ SLOT = {
     'Concrete': MD + 'MI_S_Concrete',
     'Light': MD + 'MI_S_PlasterWhite',
     'Plaster': MD + 'MI_S_PlasterCream',
+    'Chrome': mi('MI_S_Chrome', 'RoofMetal', 2.0, (0.82, 0.82, 0.85), 0.25, 0.4),
+    'TailRed': mi('MI_S_TailRed', 'Plaster', 1.0, (0.5, 0.04, 0.03), 0.3, 0.0),
+    'Amber': mi('MI_S_Amber', 'Plaster', 1.0, (0.75, 0.42, 0.06), 0.3, 0.0),
+    'Interior': mi('MI_S_Interior', 'Concrete', 1.0, (0.05, 0.05, 0.055), 0.9, 0.0),
 }
+ONLY = globals().get('ONLY')   # optional list of FBX names to import (exec with {'ONLY': [...]})
 tasks = []
 for f in sorted(glob.glob(os.path.join(SRC, '*.fbx'))):
+    if ONLY and os.path.splitext(os.path.basename(f))[0] not in ONLY:
+        continue
     ui = unreal.FbxImportUI()
     ui.set_editor_property('import_mesh', True)
     ui.set_editor_property('import_as_skeletal', False)
@@ -50,7 +57,7 @@ for f in sorted(glob.glob(os.path.join(SRC, '*.fbx'))):
     sm.set_editor_property('import_uniform_scale', 1.0)
     sm.set_editor_property('combine_meshes', False)
     sm.set_editor_property('auto_generate_collision', True)
-    sm.set_editor_property('build_nanite', True)
+    sm.set_editor_property('build_nanite', False if 'Car_Sedan' in f or 'Pickup' in f or 'Minibus' in f or 'Tractor' in f else True)   # vehicles carry translucent glass
     t = unreal.AssetImportTask()
     t.set_editor_property('filename', f)
     t.set_editor_property('destination_path', DST)
