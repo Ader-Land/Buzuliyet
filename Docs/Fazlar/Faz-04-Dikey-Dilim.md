@@ -6,7 +6,7 @@
 
 ## Görevler
 
-- [ ] Araz'ın evi iç mekanı: yatak odası, soba odası, giriş; foto-gerçekçi malzeme, ışık, dekor
+- [ ] Araz'ın evi iç mekanı: yatak odası, soba odası, giriş; foto-gerçekçi malzeme, ışık, dekor. Yapıldı (2026-11-30): yaşanmış ev dekoru Blender'da sıfırdan (`items_kit.py`: perde, duvar saati, askılık ve atkı, çaydanlık, masa eşyaları, battaniye, paspas, pencere kırağı; `import_items.py`), `Source_Art/Environment/Town/place_araz_decor.py` ile yerleştirilir (Town/ArazHouse/Decor; hepsi çarpışmasız); tavan nem lekeleri `M_DampStain` decal'ı; hafif dolgu ışığı `ABuzInteriorFill` (güneşi izler, gece söner). Ailenin gittiğini ima eden hiçbir şey konmadı. Açık: kullanıcı gözüyle onay, hedef PC'de dolgu şiddeti ayarı
 - [ ] Araz'ın evi dış cephesi ve sokak (kapıda ailenin donmuş el izleri)
 - [ ] Uyanış sekansı: radyo sesi, nefes buharı, ilk iç ses, ısı düşüşü. Yapıldı: karartmadan açılma (3,5 sn), Yayın 1 + "Herkes nerede?" + ilk üşüme satırı, `UBuzBreathComponent` nefes bulutları (dışarıda güçlü, evde hafif, ateş yanında yok; 2026-11-25'ten beri yumuşak buhar kartları). Isı 85'ten başlar (karar 2026-11-25, `DA_SurvivalSettings.StartHeat`). Açık: iç mekân karanlığının gözle kontrolü
 - [x] Dolaptan giysi, el radyosu alma (radyo olmadan çıkış engeli). `DA_Item_Radio` + `SM_I_HandRadio`, yatak odasındaki sandığın ucunda; donmuş kapı radyo ister (`RequiredItem`), yoksa `Radio_Missing` iç sesi (2026-11-25 PIE'de doğrulandı)

@@ -12,7 +12,9 @@ COL = {'Iron': (0.06, 0.06, 0.065), 'Enamel': (0.8, 0.76, 0.66), 'EnamelBlue': (
        'Label': (0.6, 0.16, 0.1), 'Food': (0.35, 0.18, 0.08), 'Coat': (0.1, 0.14, 0.2), 'Pants': (0.16, 0.16, 0.17),
        'Wool': (0.5, 0.12, 0.1), 'Leather': (0.22, 0.13, 0.07), 'Fur': (0.75, 0.7, 0.62), 'Rubber': (0.03, 0.03, 0.03),
        'Snow': (0.9, 0.93, 0.97), 'Water': (0.05, 0.08, 0.1), 'Paint': (0.6, 0.15, 0.1), 'Canister': (0.12, 0.28, 0.6),
-       'Light': (1.0, 0.5, 0.15)}
+       'Light': (1.0, 0.5, 0.15),
+       'Curtain': (0.42, 0.36, 0.26), 'Blanket': (0.25, 0.3, 0.26), 'Paper': (0.8, 0.78, 0.7), 'Coir': (0.35, 0.27, 0.16),
+       'Glass': (0.6, 0.75, 0.8), 'Frost': (0.9, 0.95, 1.0)}
 R = random.Random(7)
 
 
@@ -469,8 +471,165 @@ def snow_sill():
     return it.finish()
 
 
+# ==================================================================== home decor (Araz's house, Phase 4)
+# Wall pieces have their origin on the wall face (back centre) and look into the room along +X.
+def sheet(it, w, h, m, M, ny=12, nz=4, folds=4, amp=0.03, thick=0.012, flare=0.4):
+    """Hanging cloth in the YZ plane (width along Y, hem at z=0): sine folds along X, deeper at the hem; two skins so it has thickness."""
+    bm = bmesh.new()
+    grids = []
+    for off in (0.0, thick):
+        g = []
+        for i in range(ny + 1):
+            row = []
+            for j in range(nz + 1):
+                y, z = -w / 2 + w * i / ny, h * j / nz
+                fold = amp * math.sin(2 * math.pi * folds * i / ny) * (1 + flare * (1 - z / h))
+                row.append(bm.verts.new((fold + off, y, z)))
+            g.append(row)
+        grids.append(g)
+    a, b = grids
+    for i in range(ny):
+        for j in range(nz):
+            bm.faces.new((a[i][j], a[i][j + 1], a[i + 1][j + 1], a[i + 1][j]))            # back skin
+            bm.faces.new((b[i][j], b[i + 1][j], b[i + 1][j + 1], b[i][j + 1]))            # front skin
+    for i in range(ny):                                                                   # hem and top edges
+        bm.faces.new((a[i][0], a[i + 1][0], b[i + 1][0], b[i][0]))
+        bm.faces.new((a[i][nz], b[i][nz], b[i + 1][nz], a[i + 1][nz]))
+    for j in range(nz):
+        bm.faces.new((a[0][j], b[0][j], b[0][j + 1], a[0][j + 1]))
+        bm.faces.new((a[ny][j], a[ny][j + 1], b[ny][j + 1], b[ny][j]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    it.put(bm, m, M)
+
+
+def curtains():
+    """Rod, two brackets and two drawn-back panels for a 1.0 m window; hem at z=0, rod at z=1.5 (window sill is 0.95 high, top 2.2)."""
+    it = Item('Curtains')
+    L = 1.45
+    it.cyl(0.011, 1.7, 'Iron', xf((0.075, 0, L + 0.06), (90, 0, 0)), seg=8)
+    for s in (-1, 1):
+        it.cyl(0.02, 0.035, 'Iron', xf((0.075, s * 0.86, L + 0.06), (90, 0, 0)), seg=8)       # finials
+        it.box((0.075, 0.02, 0.02), 'Iron', xf((0.0375, s * 0.78, L + 0.06)))                 # wall brackets
+        sheet(it, 0.5, L, 'Curtain', xf((0.075, s * 0.6, 0.0)), ny=12, nz=4, folds=5 if s > 0 else 4, amp=0.028)
+    it.collide((0, -0.88, 0.0), (0.12, 0.88, 0.02))
+    return it.finish()
+
+
+def wall_clock():
+    """Round enamel wall clock, brass rim, stopped at ten past four (nobody wound it this winter). Origin: the middle of its back."""
+    it = Item('WallClock')
+    R_ = 0.15
+    it.cyl(R_ + 0.014, 0.045, 'Brass', xf((0.0225, 0, 0), (0, 90, 0)), seg=24, bevel=0.005)
+    it.cyl(R_, 0.012, 'Enamel', xf((0.048, 0, 0), (0, 90, 0)), seg=24)
+    for k in range(12):
+        a = math.radians(k * 30)
+        big = k % 3 == 0
+        it.box((0.004, 0.008 if big else 0.005, 0.03 if big else 0.018), 'Iron', xf((0.055, math.sin(a) * (R_ - 0.025), math.cos(a) * (R_ - 0.025)), (-k * 30, 0, 0)))
+    for ang, ln, wd in ((125, 0.075, 0.012), (60, 0.115, 0.008)):                             # 4:10
+        a = math.radians(ang)
+        it.box((0.004, wd, ln), 'Iron', xf((0.06, math.sin(a) * ln / 2, math.cos(a) * ln / 2), (-ang, 0, 0)))
+    it.cyl(0.012, 0.012, 'Brass', xf((0.064, 0, 0), (0, 90, 0)), seg=10)
+    it.collide((0, -0.165, -0.165), (0.05, 0.165, 0.165))
+    return it.finish()
+
+
+def hook_rail():
+    """Wooden coat rail with four iron pegs and a scarf; origin on the wall at the rail's centre."""
+    it = Item('HookRail')
+    it.box((0.025, 0.8, 0.11), 'WoodLight', xf((0.0125, 0, 0)), bevel=0.004)
+    for y in (-0.27, -0.09, 0.09, 0.27):
+        it.cyl(0.011, 0.075, 'Iron', xf((0.06, y, 0.0), (0, 90, 0)), seg=8)
+        it.cyl(0.018, 0.02, 'Iron', xf((0.1, y, 0.0), (0, 90, 0)), seg=8)
+    sheet(it, 0.13, 0.62, 'Wool', xf((0.115, 0.09, -0.6)), ny=4, nz=5, folds=1, amp=0.012, thick=0.01, flare=0.3)
+    sheet(it, 0.13, 0.4, 'Wool', xf((0.13, 0.12, -0.38)), ny=4, nz=4, folds=1, amp=0.01, thick=0.01, flare=0.3)
+    it.collide((0, -0.4, -0.65), (0.13, 0.4, 0.06))
+    return it.finish()
+
+
+def kettle():
+    """Blue enamel kettle for the stove top. Spout towards +X."""
+    it = Item('Kettle')
+    it.lathe([(0.0, 0.0), (0.08, 0.0), (0.09, 0.012), (0.096, 0.08), (0.086, 0.13), (0.05, 0.155), (0.04, 0.162), (0.0, 0.162)], 'EnamelBlue', xf(), seg=20)
+    it.lathe([(0.0, 0.16), (0.045, 0.16), (0.04, 0.172), (0.0, 0.178)], 'EnamelBlue', xf(), seg=16)
+    it.cyl(0.013, 0.02, 'Iron', xf((0, 0, 0.19)), seg=8)
+    it.cyl(0.02, 0.13, 'EnamelBlue', xf((0.115, 0, 0.115), (0, -52, 0)), seg=10, r2=0.011)           # spout
+    for s in (-1, 1):                                                                              # bail handle
+        it.cyl(0.006, 0.17, 'Iron', xf((0, s * 0.092, 0.17), (0, 0, 0)), seg=6)
+    it.box((0.012, 0.19, 0.012), 'Iron', xf((0, 0, 0.255)), bevel=0.004)
+    it.collide((-0.1, -0.1, 0), (0.2, 0.1, 0.26))
+    return it.finish()
+
+
+def table_set():
+    """Things left on the kitchen table, laid out around the origin (the middle of the table top): tea glass on a saucer, two books, a notebook and a pencil."""
+    it = Item('TableSet')
+    it.cyl(0.055, 0.008, 'Enamel', xf((0.12, -0.16, 0.004)), seg=16, bevel=0.002)
+    it.lathe([(0.0, 0.0), (0.02, 0.0), (0.024, 0.012), (0.028, 0.05), (0.032, 0.085), (0.0305, 0.088), (0.0, 0.088)], 'Glass', xf((0.12, -0.16, 0.008)), seg=14)
+    it.cyl(0.027, 0.004, 'Food', xf((0.12, -0.16, 0.08)), seg=14)                                   # a little cold tea
+    it.box((0.21, 0.145, 0.03), 'Leather', xf((-0.18, -0.12, 0.015), (0, 0, 12)), bevel=0.003)
+    it.box((0.2, 0.135, 0.022), 'Paper', xf((-0.172, -0.12, 0.015), (0, 0, 12)))
+    it.box((0.17, 0.12, 0.025), 'Wool', xf((-0.18, -0.12, 0.0425), (0, 0, -9)), bevel=0.003)
+    it.box((0.27, 0.19, 0.008), 'Paper', xf((-0.02, 0.17, 0.004), (0, 0, -6)))
+    it.box((0.006, 0.19, 0.01), 'Leather', xf((-0.02, 0.17, 0.005), (0, 0, -6)))
+    it.cyl(0.004, 0.17, 'WoodLight', xf((0.1, 0.12, 0.012), (0, 90, 25)), seg=6)
+    it.collide((-0.3, -0.25, 0), (0.2, 0.3, 0.07))
+    return it.finish()
+
+
+def blanket():
+    """Wool blanket thrown over the foot of the bed (long side along Y)."""
+    it = Item('Blanket')
+    it.blob((0.7, 0.92, 0.1), 'Blanket', xf((0, 0, 0.05)), level=2, amp=0.012, freq=7.0, seed=3, flat_bottom=True)
+    it.box((0.7, 0.9, 0.02), 'Blanket', xf((0, 0, 0.01)))
+    it.box((0.04, 0.9, 0.012), 'Wool', xf((0.2, 0, 0.101)))                                         # a worn stripe
+    it.collide((-0.35, -0.46, 0), (0.35, 0.46, 0.1))
+    return it.finish()
+
+
+def door_mat():
+    it = Item('DoorMat')
+    it.box((0.7, 0.45, 0.02), 'Coir', xf((0, 0, 0.01)), bevel=0.005)
+    for s in (-1, 1):
+        it.box((0.62, 0.02, 0.006), 'Leather', xf((0, s * 0.19, 0.022)))
+    it.collide((-0.35, -0.225, 0), (0.35, 0.225, 0.025))
+    return it.finish()
+
+
+def frost_pane():
+    """Rime on the inside of a 1.0 x 1.25 m window: a frost band along the edges with a ragged inner border, thicker in the corners and at the sill.
+    Flat plates in the YZ plane facing +X, origin at the middle of the glass. Opaque (white rime material), so no translucency cost."""
+    it = Item('FrostPane')
+    W_, H_ = 0.98, 1.23
+    n = 0.035
+    nx, nz = int(W_ / n), int(H_ / n)
+    rng = random.Random(11)
+    bm = bmesh.new()
+    cache = {}
+
+    def vert(i, j):
+        if (i, j) not in cache:
+            y = -W_ / 2 + W_ * i / nx
+            z = -H_ / 2 + H_ * j / nz
+            cache[(i, j)] = bm.verts.new((0.004 + 0.003 * (noise.noise(Vector((y * 20, z * 20, 2.0))) + 1), y + (rng.random() - 0.5) * n * 0.5, z + (rng.random() - 0.5) * n * 0.5))
+        return cache[(i, j)]
+
+    for i in range(nx):
+        for j in range(nz):
+            cy, cz = -W_ / 2 + W_ * (i + 0.5) / nx, -H_ / 2 + H_ * (j + 0.5) / nz
+            d_edge = min(W_ / 2 - abs(cy), H_ / 2 - abs(cz))                 # distance to the nearest frame side
+            d_corner = math.hypot(W_ / 2 - abs(cy), H_ / 2 - abs(cz))        # distance to the nearest corner
+            rag = (noise.noise(Vector((cy * 7, cz * 7, 0.5))) + 1) * 0.5
+            reach = 0.05 + 0.07 * rag + max(0.0, 0.28 - d_corner) * 0.5 + (0.1 * rag if cz < -H_ / 2 + 0.25 else 0.0)
+            if d_edge < reach and rng.random() > d_edge / (reach + 1e-6) * 0.25:
+                bm.faces.new((vert(i, j), vert(i + 1, j), vert(i + 1, j + 1), vert(i, j + 1)))
+    it.put(bm, 'Frost')
+    it.collide((0, -W_ / 2, -H_ / 2), (0.01, W_ / 2, H_ / 2))
+    return it.finish()
+
+
 scene()
-for fn in (stove, wood, lighter, canned_food, can_open, coat, pants, gloves, hat_boots, gas_stove, canister, snow_sill):
+for fn in (stove, wood, lighter, canned_food, can_open, coat, pants, gloves, hat_boots, gas_stove, canister, snow_sill,
+           curtains, wall_clock, hook_rail, kettle, table_set, blanket, door_mat, frost_pane):
     fn()
 cup('Cup')
 cup('CupSnow', 'Snow')

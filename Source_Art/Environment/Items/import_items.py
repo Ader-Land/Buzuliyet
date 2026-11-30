@@ -51,6 +51,13 @@ SLOT = {
     'Paint': MD + 'MI_I_Paint',
     'Canister': mi('MI_I_Canister', 'Plaster', 1.0, (0.15, 0.3, 0.65), 0.4),
     'Light': MD + 'MI_I_Light',
+    # home decor (Araz's house)
+    'Curtain': mi('MI_I_Curtain', 'Plaster', 1.2, (0.46, 0.38, 0.26), 1.0),
+    'Blanket': mi('MI_I_Blanket', 'Plaster', 8.0, (0.22, 0.28, 0.24), 1.0),
+    'Paper': mi('MI_I_Paper', 'Plaster', 2.0, (0.8, 0.76, 0.66), 0.9),
+    'Coir': mi('MI_I_Coir', 'Wood', 6.0, (0.45, 0.34, 0.2), 1.0),
+    'Glass': mi('MI_I_Glass', 'Concrete', 1.0, (0.12, 0.16, 0.18), 0.05),
+    'Frost': MD + 'MI_DoorIce',
 }
 
 ONLY = globals().get('ONLY')   # optional list of mesh names to re-import (exec with {'ONLY': [...]})
