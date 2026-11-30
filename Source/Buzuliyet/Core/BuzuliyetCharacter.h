@@ -7,6 +7,7 @@
 class UBuzBreathComponent;
 class UBuzClothingComponent;
 class UBuzFeedbackComponent;
+class UBuzFPArmsComponent;
 class UBuzHintComponent;
 class UBuzInteractionComponent;
 class UBuzInventoryComponent;
@@ -88,6 +89,9 @@ protected:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Survival")
 	TObjectPtr<UBuzBreathComponent> Breath;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
+	TObjectPtr<UBuzFPArmsComponent> FPArms;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Narration")
 	TObjectPtr<UBuzNarrationComponent> Narration;

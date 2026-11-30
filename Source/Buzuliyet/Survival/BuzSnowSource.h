@@ -20,6 +20,7 @@ public:
 	virtual bool CanInteract_Implementation(AActor* Interactor) const override;
 	virtual FText GetInteractionLabel_Implementation(AActor* Interactor) const override;
 	virtual void Interact_Implementation(AActor* Interactor) override;
+	virtual FBuzArmsRequest GetArmsRequest_Implementation(AActor* Interactor) const override;
 
 	/** Container the player must carry. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Snow")

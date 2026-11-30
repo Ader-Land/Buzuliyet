@@ -52,6 +52,11 @@ FText ABuzPickupActor::GetInteractionLabel_Implementation(AActor* Interactor) co
 	return BuzText::Format(TEXT("PickupLabel"), Item ? Item->GetDisplayName() : FText::GetEmpty());
 }
 
+FBuzArmsRequest ABuzPickupActor::GetArmsRequest_Implementation(AActor* Interactor) const
+{
+	return FBuzArmsRequest(EBuzArmsAction::Pickup, Item ? Item->WorldMesh.Get() : nullptr);
+}
+
 void ABuzPickupActor::Interact_Implementation(AActor* Interactor)
 {
 	UBuzInventoryComponent* Inventory = Interactor ? Interactor->FindComponentByClass<UBuzInventoryComponent>() : nullptr;

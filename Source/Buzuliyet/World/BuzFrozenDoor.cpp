@@ -143,6 +143,12 @@ float ABuzFrozenDoor::GetHoldDuration_Implementation(AActor* Interactor) const
 	return 0.f;
 }
 
+FBuzArmsRequest ABuzFrozenDoor::GetArmsRequest_Implementation(AActor* Interactor) const
+{
+	const bool bCanPour = bFrozen && !bMelting && ThawItem && HasCarried(Interactor, ThawItem) && (!RequiredItem || HasCarried(Interactor, RequiredItem));
+	return bCanPour ? FBuzArmsRequest(EBuzArmsAction::Pour, ThawItem->WorldMesh.Get()) : FBuzArmsRequest();
+}
+
 void ABuzFrozenDoor::Interact_Implementation(AActor* Interactor)
 {
 	if (!bFrozen)

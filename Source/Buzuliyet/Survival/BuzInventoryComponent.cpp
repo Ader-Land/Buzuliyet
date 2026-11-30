@@ -1,5 +1,7 @@
 #include "Survival/BuzInventoryComponent.h"
 
+#include "Core/BuzFPArmsComponent.h"
+
 #include "Engine/World.h"
 #include "Save/BuzSaveable.h"
 #include "Survival/BuzClothingComponent.h"
@@ -216,6 +218,7 @@ bool UBuzInventoryComponent::UseItem(int32 SlotIndex)
 		}
 		Vitals->AddToMeter(EBuzMeter::Hunger, Item->HungerRestore);
 		Vitals->AddToMeter(EBuzMeter::Thirst, Item->ThirstRestore);
+		UBuzFPArmsComponent::PlayOn(Owner, FBuzArmsRequest(EBuzArmsAction::Drink, Item->WorldMesh));
 		RemoveFromSlot(SlotIndex, 1);
 		if (Item->ReplacementOnUse)
 		{

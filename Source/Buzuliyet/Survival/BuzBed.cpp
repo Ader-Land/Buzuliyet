@@ -32,6 +32,13 @@ FText ABuzBed::GetInteractionLabel_Implementation(AActor* Interactor) const
 	return BuzText::Get(TEXT("BedSleep"));
 }
 
+FBuzArmsRequest ABuzBed::GetArmsRequest_Implementation(AActor* Interactor) const
+{
+	// only when sleep is allowed; a refusal is the inner voice alone
+	const UBuzSleepComponent* Sleep = Interactor ? Interactor->FindComponentByClass<UBuzSleepComponent>() : nullptr;
+	return Sleep && Sleep->CanSleep() ? FBuzArmsRequest(EBuzArmsAction::LieDown, nullptr) : FBuzArmsRequest();
+}
+
 void ABuzBed::Interact_Implementation(AActor* Interactor)
 {
 	if (UBuzSleepComponent* Sleep = Interactor ? Interactor->FindComponentByClass<UBuzSleepComponent>() : nullptr)

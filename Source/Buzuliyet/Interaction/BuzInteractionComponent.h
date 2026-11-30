@@ -68,6 +68,8 @@ private:
 	void UpdateFocus();
 	void SetFocus(AActor* NewFocus);
 	void ResetHold();
+	/** Ends a hold that did not complete (released, looked away), stopping the hands too. */
+	void CancelHold();
 	void ExecuteInteraction();
 
 	TWeakObjectPtr<AActor> FocusedActor;

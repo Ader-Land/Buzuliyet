@@ -1,5 +1,6 @@
 #include "Interaction/BuzInteractionComponent.h"
 
+#include "Core/BuzFPArmsComponent.h"
 #include "Engine/World.h"
 #include "GameFramework/PlayerController.h"
 #include "Interaction/BuzInteractable.h"
@@ -29,7 +30,7 @@ void UBuzInteractionComponent::TickComponent(float DeltaTime, ELevelTick TickTyp
 	AActor* Focus = FocusedActor.Get();
 	if (!Focus)
 	{
-		ResetHold();
+		CancelHold();
 		return;
 	}
 
@@ -79,7 +80,7 @@ void UBuzInteractionComponent::SetFocus(AActor* NewFocus)
 {
 	FocusedActor = NewFocus;
 	// Looking away cancels a hold in progress.
-	ResetHold();
+	CancelHold();
 	OnFocusChanged.Broadcast(NewFocus);
 }
 
@@ -113,6 +114,9 @@ void UBuzInteractionComponent::BeginInteract()
 		return;
 	}
 
+	// the hands start with the key press: a hold (lighting, pouring) is acted out while the key is held
+	UBuzFPArmsComponent::PlayOn(GetOwner(), IBuzInteractable::Execute_GetArmsRequest(Focus, GetOwner()));
+
 	const float Duration = IBuzInteractable::Execute_GetHoldDuration(Focus, GetOwner());
 	if (Duration <= 0.f)
 	{
@@ -128,6 +132,19 @@ void UBuzInteractionComponent::BeginInteract()
 
 void UBuzInteractionComponent::EndInteract()
 {
+	CancelHold();
+}
+
+void UBuzInteractionComponent::CancelHold()
+{
+	if (bHolding)
+	{
+		// a hold let go early: the hands drop the action they started
+		if (UBuzFPArmsComponent* FPArms = GetOwner() ? GetOwner()->FindComponentByClass<UBuzFPArmsComponent>() : nullptr)
+		{
+			FPArms->StopAction();
+		}
+	}
 	ResetHold();
 }
 

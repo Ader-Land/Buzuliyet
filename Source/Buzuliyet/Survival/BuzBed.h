@@ -20,6 +20,7 @@ public:
 	virtual FText GetInteractionLabel_Implementation(AActor* Interactor) const override;
 	virtual float GetHoldDuration_Implementation(AActor* Interactor) const override { return HoldSeconds; }
 	virtual void Interact_Implementation(AActor* Interactor) override;
+	virtual FBuzArmsRequest GetArmsRequest_Implementation(AActor* Interactor) const override;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Bed", meta = (ClampMin = "0.0"))
 	float HoldSeconds = 1.f;

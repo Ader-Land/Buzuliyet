@@ -18,6 +18,7 @@
 #include "Core/BuzGameUserSettings.h"
 #include "TimerManager.h"
 #include "Survival/BuzBreathComponent.h"
+#include "Core/BuzFPArmsComponent.h"
 #include "Survival/BuzFeedbackComponent.h"
 #include "Survival/BuzHintComponent.h"
 #include "Survival/BuzInventoryComponent.h"
@@ -46,6 +47,8 @@ ABuzuliyetCharacter::ABuzuliyetCharacter()
 	Feedback = CreateDefaultSubobject<UBuzFeedbackComponent>(TEXT("Feedback"));
 	Narration = CreateDefaultSubobject<UBuzNarrationComponent>(TEXT("Narration"));
 	Breath = CreateDefaultSubobject<UBuzBreathComponent>(TEXT("Breath"));
+	FPArms = CreateDefaultSubobject<UBuzFPArmsComponent>(TEXT("FPArms"));
+	FPArms->SetupAttachment(FirstPersonCamera);
 
 	PrimaryActorTick.bCanEverTick = true;
 
@@ -63,6 +66,7 @@ void ABuzuliyetCharacter::BeginPlay()
 	Hints->Initialize(SurvivalSettings);
 	Feedback->Initialize(SurvivalSettings, FirstPersonCamera, Vitals);
 	Breath->Initialize(FirstPersonCamera, Vitals);
+	FPArms->Initialize(FirstPersonCamera);
 
 	InitialTransform = GetActorTransform();
 	Vitals->OnDeath.AddDynamic(this, &ABuzuliyetCharacter::HandlePlayerDeath);

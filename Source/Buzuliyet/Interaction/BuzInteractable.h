@@ -2,6 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "UObject/Interface.h"
+#include "Interaction/BuzArmsTypes.h"
 #include "BuzInteractable.generated.h"
 
 UINTERFACE(BlueprintType, MinimalAPI)
@@ -34,6 +35,14 @@ public:
 	UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Interaction")
 	void Interact(AActor* Interactor);
 	virtual void Interact_Implementation(AActor* Interactor) {}
+
+	/**
+	 * What the first-person hands do for the main interaction, asked just before it starts (at the start of a hold, or right
+	 * before an instant Interact), so it reflects the state the action begins from.
+	 */
+	UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Interaction")
+	FBuzArmsRequest GetArmsRequest(AActor* Interactor) const;
+	virtual FBuzArmsRequest GetArmsRequest_Implementation(AActor* Interactor) const { return FBuzArmsRequest(); }
 
 	/** Optional second action on a separate key (instant). */
 	UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Interaction")

@@ -25,6 +25,7 @@ public:
 	virtual FText GetInteractionLabel_Implementation(AActor* Interactor) const override;
 	virtual float GetHoldDuration_Implementation(AActor* Interactor) const override;
 	virtual void Interact_Implementation(AActor* Interactor) override;
+	virtual FBuzArmsRequest GetArmsRequest_Implementation(AActor* Interactor) const override;
 	virtual void SerializeSaveState(FArchive& Ar) override;
 
 	UFUNCTION(BlueprintPure, Category = "Frozen Door")

@@ -285,6 +285,23 @@ float ABuzFireSource::GetHoldDuration_Implementation(AActor* Interactor) const
 	return DetermineAction(Interactor) == EBuzFireAction::Light ? LightHoldSeconds : 0.f;
 }
 
+FBuzArmsRequest ABuzFireSource::GetArmsRequest_Implementation(AActor* Interactor) const
+{
+	UBuzItemDefinition* Item = nullptr;
+	switch (DetermineAction(Interactor, &Item))
+	{
+	case EBuzFireAction::Light:
+		return FBuzArmsRequest(EBuzArmsAction::LightFire, LighterItem ? LighterItem->WorldMesh.Get() : nullptr);
+	case EBuzFireAction::AddFuel:
+	case EBuzFireAction::Cook:
+		return FBuzArmsRequest(EBuzArmsAction::Place, Item ? Item->WorldMesh.Get() : nullptr);
+	case EBuzFireAction::Collect:
+		return FBuzArmsRequest(EBuzArmsAction::Pickup, Item ? Item->WorldMesh.Get() : nullptr);
+	default:
+		return FBuzArmsRequest();
+	}
+}
+
 void ABuzFireSource::Interact_Implementation(AActor* Interactor)
 {
 	UBuzInventoryComponent* Inventory = Interactor ? Interactor->FindComponentByClass<UBuzInventoryComponent>() : nullptr;

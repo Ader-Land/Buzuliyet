@@ -33,6 +33,12 @@ FText ABuzSnowSource::GetInteractionLabel_Implementation(AActor* Interactor) con
 	return BuzText::Get(TEXT("SnowCollect"));
 }
 
+FBuzArmsRequest ABuzSnowSource::GetArmsRequest_Implementation(AActor* Interactor) const
+{
+	// reach out with the empty cup and come back with snow in it
+	return FBuzArmsRequest(EBuzArmsAction::Pickup, FilledContainer ? FilledContainer->WorldMesh.Get() : nullptr);
+}
+
 void ABuzSnowSource::Interact_Implementation(AActor* Interactor)
 {
 	UBuzInventoryComponent* Inventory = Interactor ? Interactor->FindComponentByClass<UBuzInventoryComponent>() : nullptr;
