@@ -241,7 +241,9 @@ def stove():
     it.cyl(0.11, 0.015, 'Iron', xf((0, 0, 0.917)), seg=20, bevel=0.004)   # lid ring
     # fire door (front +X) with a brass knob, a small glow slit and hinges
     it.box((0.03, 0.2, 0.17), 'Iron', xf((0.245, 0, 0.5)), bevel=0.008)
-    it.box((0.006, 0.12, 0.012), 'Light', xf((0.262, 0, 0.45)))
+    it.box((0.006, 0.13, 0.05), 'Light', xf((0.262, 0, 0.46)), bevel=0.004)           # mica window: glows (GlowIntensity) while the stove burns
+    it.box((0.008, 0.15, 0.006), 'Iron', xf((0.26, 0, 0.495)))                       # frame above and below the window
+    it.box((0.008, 0.15, 0.006), 'Iron', xf((0.26, 0, 0.425)))
     it.cyl(0.014, 0.03, 'Brass', xf((0.27, 0.075, 0.52), (0, 90, 0)), seg=10)
     it.box((0.025, 0.015, 0.04), 'Iron', xf((0.245, -0.105, 0.56)))
     it.box((0.025, 0.015, 0.04), 'Iron', xf((0.245, -0.105, 0.44)))

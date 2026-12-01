@@ -8,6 +8,7 @@
 
 class UBuzItemDefinition;
 class UBuzVitalsComponent;
+class UMaterialInstanceDynamic;
 class UPointLightComponent;
 class USphereComponent;
 class UStaticMeshComponent;
@@ -147,6 +148,34 @@ protected:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Fire")
 	TArray<FBuzCookSlot> CookSlots;
 
+	// ---- flame look: the light breathes and the stove's glow slit follows it
+	/** How much the flame light wavers, as a fraction of its intensity. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Fire|Look", meta = (ClampMin = "0.0", ClampMax = "1.0"))
+	float FlickerAmount = 0.22f;
+
+	/** Flicker rate (noise steps per second). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Fire|Look", meta = (ClampMin = "0.1"))
+	float FlickerSpeed = 5.f;
+
+	/** The flame light sways this far (cm) around its rest spot, so shadows move. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Fire|Look", meta = (ClampMin = "0.0"))
+	float FlickerSway = 3.f;
+
+	/** In the last seconds of fuel the flame sinks to this fraction of its strength. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Fire|Look", meta = (ClampMin = "0.0", ClampMax = "1.0"))
+	float LowFuelLight = 0.4f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Fire|Look", meta = (ClampMin = "1.0"))
+	float LowFuelSeconds = 40.f;
+
+	/** Material slot of the mesh that glows while burning (its material needs a scalar parameter GlowIntensity). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Fire|Look")
+	FName GlowSlotName = TEXT("Light");
+
+	/** Emissive multiplier of that slot at full flame. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Fire|Look", meta = (ClampMin = "0.0"))
+	float GlowIntensity = 8.f;
+
 	virtual void BeginPlay() override;
 
 private:
@@ -154,7 +183,14 @@ private:
 	void SetBurning(bool bNewBurning);
 	void TickCooking(float DeltaSeconds);
 	void UpdateWarmed();
+	void UpdateFlameLook(float DeltaSeconds);
 
 	bool bBurning = false;
+	float FlickerTime = 0.f;
+	float RestIntensity = 0.f;
+	FVector RestLightLocation = FVector::ZeroVector;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UMaterialInstanceDynamic> GlowMaterial;
 	TSet<TWeakObjectPtr<UBuzVitalsComponent>> Warmed;
 };

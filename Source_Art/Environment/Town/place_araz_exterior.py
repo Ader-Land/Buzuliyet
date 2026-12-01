@@ -54,6 +54,7 @@ pts = roads['pts']
 half = roads['w'] / 2.0
 rng = random.Random(5)
 centres = [(b['x'], b['y'], 7.0) for b in L['buildings']]
+exec(open(os.path.join(HERE, 'snow_obstacles.py'), encoding='utf-8').read())   # blocked(x, y): trees, fences, vehicles, props
 world_ = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
 
 
@@ -83,7 +84,7 @@ for p0, p1 in zip(pts[:-1], pts[1:]):
             for side in (-1, 1):
                 off = half + 0.9 + rng.random() * 0.8
                 px, py = cx - ty * off * side, cy + tx * off * side
-                if any(math.hypot(px - bx, py - by) < r for bx, by, r in centres):
+                if any(math.hypot(px - bx, py - by) < r for bx, by, r in centres) or blocked(px, py):
                     continue
                 if rng.random() < 0.25:
                     continue

@@ -6,6 +6,7 @@
 #include "Components/SphereComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
+#include "Materials/MaterialInstanceDynamic.h"
 #include "Kismet/GameplayStatics.h"
 #include "Save/BuzSaveSubsystem.h"
 #include "Survival/BuzIndoorVolume.h"
@@ -56,6 +57,24 @@ void ABuzFireSource::BeginPlay()
 	// The sphere is parented to a scaled mesh, so size it in world units.
 	const FVector Scale = Mesh->GetComponentScale();
 	HeatSphere->SetSphereRadius(HeatRadius / FMath::Max(Scale.GetMin(), 0.01f));
+
+	// remember the authored light so the flicker works around it, and make a glow material for the stove's fire slit if it has one
+	RestIntensity = FlameLight->Intensity;
+	RestLightLocation = FlameLight->GetRelativeLocation();
+	FlickerTime = FMath::FRand() * 100.f;
+	const int32 GlowIndex = Mesh->GetMaterialSlotNames().IndexOfByKey(GlowSlotName);
+	if (GlowIndex != INDEX_NONE)
+	{
+		if (UMaterialInterface* Base = Mesh->GetMaterial(GlowIndex))
+		{
+			float Probe = 0.f;
+			if (Base->GetScalarParameterValue(FHashedMaterialParameterInfo(TEXT("GlowIntensity")), Probe))
+			{
+				GlowMaterial = Mesh->CreateDynamicMaterialInstance(GlowIndex, Base);
+				GlowMaterial->SetScalarParameterValue(TEXT("GlowIntensity"), 0.f);
+			}
+		}
+	}
 }
 
 void ABuzFireSource::EndPlay(const EEndPlayReason::Type EndPlayReason)
@@ -103,6 +122,7 @@ void ABuzFireSource::Tick(float DeltaSeconds)
 	}
 
 	TickCooking(DeltaSeconds);
+	UpdateFlameLook(DeltaSeconds);
 
 	FuelSeconds -= DeltaSeconds;
 	if (FuelSeconds <= 0.f)
@@ -176,6 +196,23 @@ void ABuzFireSource::Extinguish()
 	SetBurning(false);
 }
 
+void ABuzFireSource::UpdateFlameLook(float DeltaSeconds)
+{
+	FlickerTime += DeltaSeconds * FlickerSpeed;
+	// two octaves of noise: a slow swell with a quicker lick on top (range roughly -1..1)
+	const float N = 0.65f * FMath::PerlinNoise1D(FlickerTime) + 0.35f * FMath::PerlinNoise1D(FlickerTime * 2.9f + 17.f);
+	const float Fuel = FMath::Lerp(LowFuelLight, 1.f, FMath::Clamp(FuelSeconds / FMath::Max(LowFuelSeconds, 1.f), 0.f, 1.f));
+	const float Level = FMath::Max(0.f, 1.f + FlickerAmount * N) * Fuel;
+	FlameLight->SetIntensity(RestIntensity * Level);
+	// a weaker flame is redder and sits lower
+	FlameLight->SetLightColor(FLinearColor(1.f, FMath::Lerp(0.42f, 0.56f, FMath::Clamp(Level, 0.f, 1.2f) / 1.2f), 0.18f));
+	FlameLight->SetRelativeLocation(RestLightLocation + FVector(FMath::PerlinNoise1D(FlickerTime * 1.3f + 5.f), FMath::PerlinNoise1D(FlickerTime * 1.7f + 11.f), 0.f) * FlickerSway);
+	if (GlowMaterial)
+	{
+		GlowMaterial->SetScalarParameterValue(TEXT("GlowIntensity"), GlowIntensity * Level);
+	}
+}
+
 void ABuzFireSource::SetBurning(bool bNewBurning)
 {
 	if (bNewBurning == bBurning)
@@ -184,6 +221,15 @@ void ABuzFireSource::SetBurning(bool bNewBurning)
 	}
 	bBurning = bNewBurning;
 	FlameLight->SetVisibility(bBurning);
+	if (!bBurning)
+	{
+		FlameLight->SetIntensity(RestIntensity);
+		FlameLight->SetRelativeLocation(RestLightLocation);
+		if (GlowMaterial)
+		{
+			GlowMaterial->SetScalarParameterValue(TEXT("GlowIntensity"), 0.f);
+		}
+	}
 
 	for (const TWeakObjectPtr<UBuzVitalsComponent>& Vitals : Warmed)
 	{
