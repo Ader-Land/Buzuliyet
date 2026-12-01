@@ -5,6 +5,7 @@
 #include "Components/ExponentialHeightFogComponent.h"
 #include "Components/SkyLightComponent.h"
 #include "Components/VolumetricCloudComponent.h"
+#include "Core/BuzStoryFlags.h"
 #include "Core/BuzuliyetGameState.h"
 #include "Engine/DirectionalLight.h"
 #include "Engine/Engine.h"
@@ -109,6 +110,10 @@ void ABuzWeatherActor::Tick(float DeltaSeconds)
 		return;
 	}
 
+	const float MidpointTarget = State->HasStoryFlag(BuzStory::Midpoint()) ? 1.f : 0.f;
+	MidpointBlend = MidpointBlend < 0.f ? MidpointTarget
+		: FMath::FInterpConstantTo(MidpointBlend, MidpointTarget, DeltaSeconds, 1.f / FMath::Max(State->WeatherSettings->MidpointBlendSeconds, 0.1f));
+
 	ApplyLighting(*State, *State->WeatherSettings);
 	UpdateSnow(*State, *State->WeatherSettings, DeltaSeconds);
 
@@ -144,31 +149,32 @@ void ABuzWeatherActor::ApplyLighting(const ABuzuliyetGameState& State, const UBu
 	}
 
 	const float LightScale = 1.f - Settings.StormLightReduction * Storm;
+	const float Mid = FMath::Max(MidpointBlend, 0.f);
 
 	if (SunLight && SunLight->GetLightComponent())
 	{
 		SunLight->SetActorRotation(FRotator(-SunAngle, Settings.SunYawDegrees, 0.f));
-		SunLight->GetLightComponent()->SetIntensity(Row.SunIntensity * LightScale);
-		SunLight->GetLightComponent()->SetLightColor(Row.SunColor);
+		SunLight->GetLightComponent()->SetIntensity(Row.SunIntensity * LightScale * FMath::Lerp(1.f, Settings.MidpointSunScale, Mid));
+		SunLight->GetLightComponent()->SetLightColor((FLinearColor(Row.SunColor) * FMath::Lerp(FLinearColor::White, Settings.MidpointSunTint, Mid)));
 	}
 	if (MoonLight && MoonLight->GetLightComponent())
 	{
 		// The moon sits opposite the sun, so its light travels the opposite way.
 		MoonLight->SetActorRotation(FRotator(SunAngle, Settings.SunYawDegrees + 180.f, 0.f));
 		MoonLight->GetLightComponent()->SetIntensity(Row.MoonIntensity * LightScale);
-		MoonLight->GetLightComponent()->SetLightColor(Row.MoonColor);
+		MoonLight->GetLightComponent()->SetLightColor((FLinearColor(Row.MoonColor) * FMath::Lerp(FLinearColor::White, Settings.MidpointSunTint, Mid)));
 	}
 	if (SkyLight && SkyLight->GetLightComponent())
 	{
-		SkyLight->GetLightComponent()->SetIntensity(Row.SkyLightIntensity * LightScale);
+		SkyLight->GetLightComponent()->SetIntensity(Row.SkyLightIntensity * LightScale * FMath::Lerp(1.f, Settings.MidpointSkyScale, Mid));
 	}
 
 	if (HeightFog && HeightFog->GetComponent())
 	{
 		const float StormDensity = FogVisibilityFactor / FMath::Max(Settings.WhiteoutVisibilityCm, 1.f);
 		UExponentialHeightFogComponent* Fog = HeightFog->GetComponent();
-		Fog->SetFogDensity(FMath::Lerp(Row.FogDensity, StormDensity, Storm));
-		Fog->SetFogInscatteringColor(FMath::Lerp(Row.FogColor, Settings.StormFogColor, Storm));
+		Fog->SetFogDensity(FMath::Lerp(Row.FogDensity * FMath::Lerp(1.f, Settings.MidpointFogDensityScale, Mid), StormDensity, Storm));
+		Fog->SetFogInscatteringColor(FMath::Lerp(Row.FogColor, Settings.StormFogColor, Storm) * FMath::Lerp(FLinearColor::White, Settings.MidpointFogTint, Mid));
 		Fog->SetFogHeightFalloff(FMath::Lerp(CalmFogHeightFalloff, StormFogHeightFalloff, Storm));
 	}
 

@@ -804,11 +804,33 @@ def ledger():
     return it.finish()
 
 
+def recorder():
+    """The father's portable reel tape recorder (about 28 x 19 x 10 cm): leather-covered case, metal top deck with two reels, a microphone on a lead,
+    a carry handle. Front along +X. Origin at the base centre."""
+    it = Item('Recorder')
+    w, d, h = 0.28, 0.19, 0.09
+    it.box((d, w, h), 'Leather', xf((0, 0, h / 2)), bevel=0.01, seg=2)
+    it.box((d - 0.02, w - 0.02, 0.008), 'Metal', xf((0, 0, h + 0.002)), bevel=0.002, seg=1)          # top deck
+    for s_ in (-1, 1):
+        it.cyl(0.05, 0.008, 'Iron', xf((0.0, s_ * 0.075, h + 0.01)), seg=20)                         # reel
+        it.cyl(0.014, 0.012, 'Metal', xf((0.0, s_ * 0.075, h + 0.016)), seg=10)                     # hub
+        for a in (0, 120, 240):
+            it.box((0.07, 0.006, 0.004), 'Metal', xf((0.0, s_ * 0.075, h + 0.012), (0, 0, a)), bevel=0.001, seg=1)
+    for k in range(4):
+        it.box((0.018, 0.028, 0.012), 'Iron', xf((-0.07, -0.09 + k * 0.06, h + 0.012)), bevel=0.003, seg=1)   # keys
+    it.cyl(0.006, 0.17, 'Iron', xf((0, 0, h + 0.06), (90, 0, 0)), seg=6)                              # handle bar
+    for s_ in (-1, 1):
+        it.cyl(0.004, 0.05, 'Iron', xf((0, s_ * 0.085, h + 0.03)), seg=6)
+    it.cyl(0.018, 0.05, 'Metal', xf((0.15, 0.2, 0.025), (0, 0, 0)), seg=12, r2=0.014)                # the microphone, lying beside it
+    it.collide((-0.1, -0.15, 0), (0.2, 0.23, h + 0.07))
+    return it.finish()
+
+
 scene()
 for fn in (stove, wood, lighter, canned_food, can_open, coat, pants, gloves, hat_boots, gas_stove, canister, snow_sill,
            curtains, wall_clock, hook_rail, kettle, table_set, blanket, door_mat, frost_pane,
            snow_drift_long, snow_drift_short, snow_bank, icicles,
-           crowbar, jack, roller_shutter, shutter_ice, shutter_box, fuel_can, fuel_tank, ledger):
+           crowbar, jack, roller_shutter, shutter_ice, shutter_box, fuel_can, fuel_tank, ledger, recorder):
     fn()
 cup('Cup')
 cup('CupSnow', 'Snow')

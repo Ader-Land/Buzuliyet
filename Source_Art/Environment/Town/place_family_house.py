@@ -91,6 +91,14 @@ for k, t in enumerate(pieces('KitchenUnit')[:1]):
 for k, t in enumerate(pieces('Sofa')[:1]):
     z = t.translation.z + 0.43 * 100
     decor('FamilyHouse_Blanket', IT + 'SM_Item_Blanket', V(t.translation.x, t.translation.y, z), t.rotation.rotator().yaw + 90)
+# the recorder at the end of the table, away from the leftovers (not a pickup: it takes no slot)
+for k, t in enumerate(tabs[:1]):
+    yaw = t.rotation.rotator().yaw
+    off = V(math.cos(math.radians(yaw)) * 42, math.sin(math.radians(yaw)) * 42, 0)
+    z = t.translation.z + top('/Game/Buzuliyet/Environment/Interiors/SM_I_Table')
+    rec = eas.spawn_actor_from_class(unreal.load_class(None, '/Script/Buzuliyet.BuzVoiceRecorder'), V(t.translation.x + off.x, t.translation.y + off.y, z), unreal.Rotator(roll=0, pitch=0, yaw=yaw + 200))
+    rec.set_actor_label('FamilyHouse_Recorder')
+    rec.set_folder_path(FOLDER)
 print('tables', len(tabs))
 
 # ---- the front door: heat mode (hot water is not enough), melts in 45 s beside a burning fire; sets FamilyDoorOpen
@@ -114,6 +122,15 @@ trig.set_editor_property('extent', V(110, 160, 150))
 trig.set_editor_property('lines', ['FamilyHouse_Call', 'FamilyHouse_Empty', 'FamilyHouse_Lamp'])
 trig.set_actor_label('FamilyHouse_EntryTrigger')
 trig.set_folder_path(FOLDER)
+
+# ---- leaving the house after the message: the midpoint (a zone just outside the door, armed by MessageHeard)
+mid = eas.spawn_actor_from_class(unreal.load_class(None, '/Script/Buzuliyet.BuzStoryTrigger'), V(dl.x - 280, dl.y, dl.z + 100), unreal.Rotator(roll=0, pitch=0, yaw=0))
+mid.set_editor_property('extent', V(120, 220, 150))
+mid.set_editor_property('required_flag', 'MessageHeard')
+mid.set_editor_property('set_flag', 'Midpoint')
+mid.set_editor_property('lines', ['Message_After_1', 'Message_After_2', 'Radio_B5_1', 'Radio_B5_2', 'Radio_B5_3'])
+mid.set_actor_label('FamilyHouse_MidpointTrigger')
+mid.set_folder_path(FOLDER)
 
 # the window lamp burns low (oil nearly out)
 for a in eas.get_all_level_actors():

@@ -166,4 +166,28 @@ public:
 	/** Seconds to fade the snow out when the camera goes indoors (and back in outside). */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Snow", meta = (ClampMin = "0.0"))
 	float SnowIndoorFadeSeconds = 0.6f;
+
+	// ---- the midpoint (GDD "Orta noktanin oynanisa etkisi"): once the Midpoint story flag is set the light and air turn colder and dimmer
+	/** Multiplies the sun and moon colour after the midpoint (cooler). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Midpoint")
+	FLinearColor MidpointSunTint = FLinearColor(0.86f, 0.92f, 1.f);
+
+	/** Multiplies the sun intensity after the midpoint. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Midpoint", meta = (ClampMin = "0.0", ClampMax = "1.5"))
+	float MidpointSunScale = 0.85f;
+
+	/** Multiplies the sky light intensity after the midpoint. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Midpoint", meta = (ClampMin = "0.0", ClampMax = "1.5"))
+	float MidpointSkyScale = 0.9f;
+
+	/** Multiplies the fog colour and density after the midpoint (colder, a little thicker). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Midpoint")
+	FLinearColor MidpointFogTint = FLinearColor(0.88f, 0.94f, 1.f);
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Midpoint", meta = (ClampMin = "0.5", ClampMax = "2.0"))
+	float MidpointFogDensityScale = 1.15f;
+
+	/** Seconds the tone takes to turn once the flag is set. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Midpoint", meta = (ClampMin = "0.1"))
+	float MidpointBlendSeconds = 12.f;
 };

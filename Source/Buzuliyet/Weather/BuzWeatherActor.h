@@ -97,5 +97,8 @@ private:
 	UPROPERTY(Transient)
 	TObjectPtr<UMaterialInstanceDynamic> CloudMaterial;
 
+	/** 0 before the midpoint, 1 after; eased towards the story flag so the tone turns instead of popping (starts at the flag on load). */
+	float MidpointBlend = -1.f;
+
 	bool bShowDebug = false;
 };
