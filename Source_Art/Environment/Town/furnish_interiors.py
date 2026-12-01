@@ -207,6 +207,8 @@ def layout_market(W, D, meta, rng):
     r = Room(xa, xb, ya, py - 0.1, 0.0, keep)
     for y in (-0.7, 0.9):
         for x in (-4.6, -2.5, 1.6, 3.7):
+            if (x, y) in ((-2.5, 0.9), (3.7, -0.7)):
+                continue                       # these two lie toppled in the panic (place_market.py)
             r.add('MarketShelf', x, y, 90)
     r.add('Counter', xb - 0.5, -2.85, 180)
     r.add('Fridge', xb - 0.4, 0.3, 180)

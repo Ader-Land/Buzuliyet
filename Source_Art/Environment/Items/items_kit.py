@@ -754,11 +754,61 @@ def shutter_box():
     return it.finish()
 
 
+def fuel_can():
+    """A 10-litre steel jerrycan, standing: pressed X ribs on both faces, spout with cap, folded handle. Front along +X."""
+    it = Item('FuelCan')
+    w, d, h = 0.34, 0.15, 0.40
+    it.box((d, w, h), 'Paint', xf((0, 0, h / 2)), bevel=0.014, seg=2)
+    it.box((d + 0.004, w - 0.06, 0.02), 'Paint', xf((0, 0, h * 0.5)), bevel=0.004, seg=1)            # waist rib
+    for s in (-1, 1):
+        for a in (35, -35):
+            it.box((0.008, 0.012, 0.36), 'Paint', xf((s * (d / 2 + 0.002), 0, h * 0.5), (a * s, 0, 0)), bevel=0.002, seg=1)   # X rib
+    it.cyl(0.026, 0.04, 'Metal', xf((0, -w / 2 + 0.06, h + 0.02)), seg=12)                          # spout
+    it.cyl(0.032, 0.025, 'Iron', xf((0, -w / 2 + 0.06, h + 0.048)), seg=12, bevel=0.003)             # cap
+    it.box((0.03, 0.14, 0.025), 'Iron', xf((0, 0.04, h + 0.0125)), bevel=0.006, seg=1)               # handle bar
+    for yy in (-0.03, 0.11):
+        it.box((0.03, 0.02, 0.02), 'Iron', xf((0, yy, h + 0.005)), bevel=0.004, seg=1)
+    it.collide((-d / 2, -w / 2, 0), (d / 2, w / 2, h + 0.06))
+    return it.finish()
+
+
+def fuel_tank():
+    """The market storeroom's fuel tank: a 1.9 m steel drum lying on two cradles, filler cap on top, a tap with a short pipe on the front end
+    (+X) at the height of a jerrycan's mouth. Origin at the floor under the drum's centre."""
+    it = Item('FuelTank')
+    R_, L_ = 0.45, 1.9
+    z0 = 0.2 + R_
+    it.cyl(R_, L_, 'Iron', xf((0, 0, z0), (0, 90, 0)), seg=24, bevel=0.01)
+    for s in (-1, 1):
+        it.cyl(R_ + 0.02, 0.05, 'Metal', xf((s * 0.55, 0, z0), (0, 90, 0)), seg=24)                   # bands
+        it.box((0.12, 0.8, 0.2), 'Metal', xf((s * 0.55, 0, 0.1)), bevel=0.01, seg=1)                  # cradles
+        it.box((0.12, 0.06, 0.2), 'Metal', xf((s * 0.55, 0.34, 0.1)), bevel=0.005, seg=1)
+    it.cyl(0.07, 0.06, 'Metal', xf((-0.3, 0, z0 + R_ + 0.02)), seg=12)                               # filler neck
+    it.cyl(0.085, 0.03, 'Iron', xf((-0.3, 0, z0 + R_ + 0.065)), seg=12, bevel=0.004)                  # cap
+    it.cyl(0.03, 0.2, 'Metal', xf((L_ / 2 + 0.08, 0, 0.62), (0, 90, 0)), seg=10)                        # outlet pipe
+    it.cyl(0.04, 0.06, 'Paint', xf((L_ / 2 + 0.1, 0, 0.62), (0, 90, 0)), seg=10)                       # tap body
+    it.box((0.02, 0.14, 0.03), 'Paint', xf((L_ / 2 + 0.1, 0, 0.67)), bevel=0.005, seg=1)              # tap handle
+    it.cyl(0.0035, 0.12, 'Metal', xf((0, 0.28, z0 + R_ - 0.02), (0, 0, 0)), seg=6)                     # sight gauge stub
+    it.collide((-L_ / 2 - 0.05, -0.5, 0.0), (L_ / 2 + 0.05, 0.5, 0.2 + 2 * R_ + 0.05))
+    return it.finish()
+
+
+def ledger():
+    """A credit ledger lying open on the counter, a pencil across it. Origin at the base centre."""
+    it = Item('Ledger')
+    it.box((0.2, 0.3, 0.012), 'Leather', xf((0, 0, 0.006)), bevel=0.003, seg=1)
+    for s in (-1, 1):
+        it.box((0.185, 0.14, 0.014), 'Paper', xf((0, s * 0.075, 0.019), (0, s * -3, 0)), bevel=0.002, seg=1)
+    it.cyl(0.004, 0.16, 'Bark', xf((0.03, 0.02, 0.034), (0, 90, 20)), seg=6)
+    it.collide((-0.1, -0.15, 0), (0.1, 0.15, 0.04))
+    return it.finish()
+
+
 scene()
 for fn in (stove, wood, lighter, canned_food, can_open, coat, pants, gloves, hat_boots, gas_stove, canister, snow_sill,
            curtains, wall_clock, hook_rail, kettle, table_set, blanket, door_mat, frost_pane,
            snow_drift_long, snow_drift_short, snow_bank, icicles,
-           crowbar, jack, roller_shutter, shutter_ice, shutter_box):
+           crowbar, jack, roller_shutter, shutter_ice, shutter_box, fuel_can, fuel_tank, ledger):
     fn()
 cup('Cup')
 cup('CupSnow', 'Snow')

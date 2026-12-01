@@ -55,6 +55,7 @@ LINES = {
     'Message_After_1': ('InnerVoice', 3.2, 1.0, 'Kapıyı çalmışlar. Duymadım.'),
     'Message_After_2': ('InnerVoice', 4.0, 0.5, 'Çıkışa gidiyorlar. Ben de gideceğim.'),
     'Barrier_NeedsTool': ('InnerVoice', 3.0, 0.5, 'Bu buzu elle açamam.'),
+    'Tank_NeedsCan': ('InnerVoice', 3.4, 0.5, 'Tankta yakıt var. Ama taşıyacak bir şeyim yok.'),
 }
 st = unreal.load_asset('/Game/Buzuliyet/UI/ST_UI')
 for k, row in LINES.items():
