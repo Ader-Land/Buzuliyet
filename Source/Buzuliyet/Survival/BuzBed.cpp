@@ -1,6 +1,7 @@
 #include "Survival/BuzBed.h"
 
 #include "Components/StaticMeshComponent.h"
+#include "Core/BuzuliyetGameState.h"
 #include "Engine/StaticMesh.h"
 #include "Survival/BuzSleepComponent.h"
 #include "UI/BuzText.h"
@@ -23,6 +24,14 @@ ABuzBed::ABuzBed()
 
 bool ABuzBed::CanInteract_Implementation(AActor* Interactor) const
 {
+	if (!RequiredFlag.IsNone())
+	{
+		const ABuzuliyetGameState* GameState = GetWorld() ? GetWorld()->GetGameState<ABuzuliyetGameState>() : nullptr;
+		if (!GameState || !GameState->HasStoryFlag(RequiredFlag))
+		{
+			return false;
+		}
+	}
 	const UBuzSleepComponent* Sleep = Interactor ? Interactor->FindComponentByClass<UBuzSleepComponent>() : nullptr;
 	return Sleep && !Sleep->IsSleeping();
 }

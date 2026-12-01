@@ -161,7 +161,8 @@ def layout_house2f(W, D, meta, rng, hero=False):
         wm = rm[1] - rm[0]
         mid = sum(rm) / 2
         outer_left = rm[1] < px
-        u.first('BedDouble' if big else 'Bed', [(mid, yb - 1.06)], 270)
+        if not (hero and big):                 # the family house's own bed is the ABuzBed actor (place_family_house.py)
+            u.first('BedDouble' if big else 'Bed', [(mid, yb - 1.06)], 270)
         u.first('Wardrobe', [(rm[0] + 0.3 if outer_left else rm[1] - 0.3, ya2 + 0.8), (rm[0] + 0.3 if outer_left else rm[1] - 0.3, ya2 + 1.7)], 0 if outer_left else 180)
         if not big:
             u.first('Desk', [(mid, ya2 + 0.5)], 270)

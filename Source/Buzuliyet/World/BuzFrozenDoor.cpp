@@ -2,6 +2,10 @@
 
 #include "Components/StaticMeshComponent.h"
 #include "Core/BuzuliyetCharacter.h"
+#include "Core/BuzuliyetGameState.h"
+#include "Kismet/GameplayStatics.h"
+#include "Survival/BuzFireSource.h"
+#include "EngineUtils.h"
 #include "Engine/StaticMesh.h"
 #include "Materials/MaterialInterface.h"
 #include "Narration/BuzNarrationComponent.h"
@@ -96,6 +100,39 @@ void ABuzFrozenDoor::BeginPlay()
 	if (bFrozen)
 	{
 		SetLocked(true);
+		if (bHeatThaw)
+		{
+			ApplyIceScale(1.f - HeatProgress);
+			GetWorldTimerManager().SetTimer(HeatTimer, this, &ABuzFrozenDoor::PollHeat, 0.25f, true);
+		}
+	}
+}
+
+void ABuzFrozenDoor::PollHeat()
+{
+	if (!bFrozen || !bHeatThaw)
+	{
+		GetWorldTimerManager().ClearTimer(HeatTimer);
+		return;
+	}
+	// a position query every quarter second, not an overlap (CLAUDE.md)
+	bool bHeated = false;
+	for (TActorIterator<ABuzFireSource> It(GetWorld()); It; ++It)
+	{
+		if (It->IsBurning() && FVector::Dist(It->GetActorLocation(), GetActorLocation()) <= ThawRadius)
+		{
+			bHeated = true;
+			break;
+		}
+	}
+	const float Step = 0.25f / HeatThawSeconds;
+	HeatProgress = FMath::Clamp(HeatProgress + (bHeated ? Step : -Step * HeatLossRatio), 0.f, 1.f);
+	ApplyIceScale(1.f - HeatProgress);
+	if (HeatProgress >= 1.f)
+	{
+		GetWorldTimerManager().ClearTimer(HeatTimer);
+		Thawer = UGameplayStatics::GetPlayerPawn(this, 0);
+		FinishThaw();
 	}
 }
 
@@ -127,7 +164,7 @@ FText ABuzFrozenDoor::GetInteractionLabel_Implementation(AActor* Interactor) con
 	{
 		return Super::GetInteractionLabel_Implementation(Interactor);
 	}
-	if (HasCarried(Interactor, ThawItem) && (!RequiredItem || HasCarried(Interactor, RequiredItem)))
+	if (!bHeatThaw && HasCarried(Interactor, ThawItem) && (!RequiredItem || HasCarried(Interactor, RequiredItem)))
 	{
 		return BuzText::Get(TEXT("DoorThaw"));
 	}
@@ -136,7 +173,7 @@ FText ABuzFrozenDoor::GetInteractionLabel_Implementation(AActor* Interactor) con
 
 float ABuzFrozenDoor::GetHoldDuration_Implementation(AActor* Interactor) const
 {
-	if (bFrozen && HasCarried(Interactor, ThawItem) && (!RequiredItem || HasCarried(Interactor, RequiredItem)))
+	if (bFrozen && !bHeatThaw && HasCarried(Interactor, ThawItem) && (!RequiredItem || HasCarried(Interactor, RequiredItem)))
 	{
 		return ThawHoldSeconds;
 	}
@@ -145,7 +182,7 @@ float ABuzFrozenDoor::GetHoldDuration_Implementation(AActor* Interactor) const
 
 FBuzArmsRequest ABuzFrozenDoor::GetArmsRequest_Implementation(AActor* Interactor) const
 {
-	const bool bCanPour = bFrozen && !bMelting && ThawItem && HasCarried(Interactor, ThawItem) && (!RequiredItem || HasCarried(Interactor, RequiredItem));
+	const bool bCanPour = bFrozen && !bHeatThaw && !bMelting && ThawItem && HasCarried(Interactor, ThawItem) && (!RequiredItem || HasCarried(Interactor, RequiredItem));
 	return bCanPour ? FBuzArmsRequest(EBuzArmsAction::Pour, ThawItem->WorldMesh.Get()) : FBuzArmsRequest();
 }
 
@@ -158,6 +195,12 @@ void ABuzFrozenDoor::Interact_Implementation(AActor* Interactor)
 	}
 	if (bMelting)
 	{
+		return;
+	}
+	if (bHeatThaw)
+	{
+		// hot water is not enough here; the inner voice says so and nothing else
+		Say(Interactor, StuckLine);
 		return;
 	}
 	if (RequiredItem && !HasCarried(Interactor, RequiredItem))
@@ -220,6 +263,13 @@ void ABuzFrozenDoor::FinishThaw()
 	bFrozen = false;
 	ApplyIceScale(0.f);
 	SetLocked(false);
+	if (!FlagOnOpen.IsNone())
+	{
+		if (ABuzuliyetGameState* GameState = GetWorld() ? GetWorld()->GetGameState<ABuzuliyetGameState>() : nullptr)
+		{
+			GameState->SetStoryFlag(FlagOnOpen);
+		}
+	}
 	Open(Thawer.Get());
 	if (LinesAfterOpen.Num() > 0)
 	{
@@ -242,12 +292,18 @@ void ABuzFrozenDoor::SerializeSaveState(FArchive& Ar)
 {
 	Super::SerializeSaveState(Ar);
 	bool bWasFrozen = bFrozen;
-	Ar << bWasFrozen;
+	float Progress = HeatProgress;
+	Ar << bWasFrozen << Progress;
 	if (Ar.IsLoading())
 	{
 		bFrozen = bWasFrozen;
 		bMelting = false;
-		ApplyIceScale(bFrozen ? 1.f : 0.f);
+		HeatProgress = Progress;
+		ApplyIceScale(bFrozen ? 1.f - (bHeatThaw ? HeatProgress : 0.f) : 0.f);
 		SetLocked(bFrozen);
+		if (bFrozen && bHeatThaw && !GetWorldTimerManager().IsTimerActive(HeatTimer))
+		{
+			GetWorldTimerManager().SetTimer(HeatTimer, this, &ABuzFrozenDoor::PollHeat, 0.25f, true);
+		}
 	}
 }
