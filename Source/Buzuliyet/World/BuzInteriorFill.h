@@ -42,6 +42,17 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Fill", meta = (ClampMin = "50.0"))
 	float Radius = 600.f;
 
+	/** Story flag that switches the room's lamps on (the hospital while the generator runs); empty means none. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Fill|Power")
+	FName PowerFlag;
+
+	/** Strength (lumens) while the flag is set; the light never drops below it, day or night. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Fill|Power", meta = (ClampMin = "0.0"))
+	float PoweredIntensity = 600.f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Fill|Power")
+	FLinearColor PoweredColor = FLinearColor(1.f, 0.88f, 0.7f);
+
 private:
 	void Refresh();
 

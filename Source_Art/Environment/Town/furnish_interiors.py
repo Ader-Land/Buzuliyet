@@ -242,6 +242,8 @@ def layout_hospital(W, D, meta, rng):
             front.add('MedCabinet', -6.4, -0.4 - 0.2, 270, free=False)
             back = Room(xa, xb, 0.58, yb, z, [(g[0], g[1], 0.5, 1.9) for g in gaps])
             for x in (-8.5, -7.3, -6.1, 3.3, 4.5, 5.7):
+                if x == 3.3:
+                    continue                   # the usable bed (ABuzBed, place_hospital_interior.py) stands here
                 back.add('HospitalBed', x, yb - 1.04, 270)
             for x in (-3.0, -1.9, 1.9, 3.0):
                 pass

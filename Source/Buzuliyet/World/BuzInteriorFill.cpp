@@ -1,6 +1,7 @@
 #include "World/BuzInteriorFill.h"
 
 #include "Components/PointLightComponent.h"
+#include "Core/BuzuliyetGameState.h"
 #include "Engine/DirectionalLight.h"
 #include "Components/DirectionalLightComponent.h"
 #include "Kismet/GameplayStatics.h"
@@ -48,7 +49,19 @@ void ABuzInteriorFill::Refresh()
 	{
 		Daylight = FMath::Clamp(Weather->SunLight->GetLightComponent()->Intensity / FMath::Max(FullDaySunIntensity, 0.01f), 0.f, 1.f);
 	}
-	Light->SetLightColor(FillColor);
+	float Intensity = FMath::Lerp(NightIntensity, DayIntensity, Daylight);
+	FLinearColor Colour = FillColor;
+	if (!PowerFlag.IsNone())
+	{
+		const ABuzuliyetGameState* GameState = GetWorld() ? GetWorld()->GetGameState<ABuzuliyetGameState>() : nullptr;
+		if (GameState && GameState->HasStoryFlag(PowerFlag))
+		{
+			// the lamps are on: warm electric light on top of whatever daylight is left
+			Intensity = FMath::Max(Intensity, PoweredIntensity);
+			Colour = PoweredColor;
+		}
+	}
+	Light->SetLightColor(Colour);
 	Light->SetAttenuationRadius(Radius);
-	Light->SetIntensity(FMath::Lerp(NightIntensity, DayIntensity, Daylight));
+	Light->SetIntensity(Intensity);
 }

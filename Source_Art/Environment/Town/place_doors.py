@@ -24,7 +24,7 @@ SPEC = {
     'SM_B_TeaHouse': [(None, 1.0, 2.15, False)],
     'SM_B_Apartment': [(None, 1.6, 2.2, True)],
     'SM_B_Shop': [(None, 1.9, 2.4, True)],
-    'SM_B_Hospital': [(None, 2.0, 2.4, True)],
+    # 'SM_B_Hospital': the automatic sliding door ABuzAutoDoor is placed by place_hospital_interior.py (Phase 6.C)
     'SM_B_Mosque': [(None, 2.2, 3.0, True)],
     'SM_B_Workshop': [(12.5, 1.0, 2.2, False)],
 }

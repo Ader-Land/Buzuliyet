@@ -879,11 +879,70 @@ def generator_switch():
     return it.finish()
 
 
+def battery():
+    """A 12 V lead-acid vehicle battery (24 x 17 x 19 cm), terminals up, carry strap on top. Front along +X. Origin at the base centre."""
+    it = Item('Battery')
+    w, d, h = 0.24, 0.17, 0.17
+    it.box((w, d, h), 'Rubber', xf((0, 0, h / 2)), bevel=0.008, seg=1)
+    it.box((w - 0.02, d - 0.02, 0.03), 'Iron', xf((0, 0, h + 0.012)), bevel=0.004, seg=1)             # the lid
+    for sy in (-1, 1):
+        it.cyl(0.016, 0.03, 'Metal', xf((w / 2 - 0.04, sy * 0.055, h + 0.04)), seg=10)               # terminals
+    for k in range(3):
+        it.cyl(0.011, 0.014, 'Label', xf((-0.07 + k * 0.05, 0, h + 0.035)), seg=8)                   # filler caps
+    it.box((0.012, 0.08, 0.05), 'Iron', xf((0, 0, h + 0.07)), bevel=0.003, seg=1)                     # strap handle
+    for sx in (-1, 1):
+        it.box((0.012, 0.012, 0.05), 'Iron', xf((sx * 0.045, -0.04, h + 0.05)), bevel=0.002, seg=1)
+        it.box((0.012, 0.012, 0.05), 'Iron', xf((sx * 0.045, 0.04, h + 0.05)), bevel=0.002, seg=1)
+    it.collide((-w / 2, -d / 2, 0), (w / 2, d / 2, h + 0.1))
+    return it.finish()
+
+
+def charger():
+    """A bench battery charger (34 x 22 x 15 cm): blue enamel housing, a dial, an indicator window and two cables with clamps. The battery stands
+    on its pad on top (ABuzCharger shows it). Front along +X. Origin at the base centre."""
+    it = Item('Charger')
+    it.box((0.34, 0.22, 0.14), 'EnamelBlue', xf((0, 0, 0.07)), bevel=0.01, seg=2)
+    it.box((0.36, 0.24, 0.02), 'Iron', xf((0, 0, 0.01)), bevel=0.004, seg=1)                          # base plate
+    it.box((0.27, 0.19, 0.012), 'Iron', xf((0, 0, 0.146)), bevel=0.003, seg=1)                          # battery pad
+    it.cyl(0.03, 0.02, 'Iron', xf((0.171, -0.05, 0.085), (0, 90, 0)), seg=14)                          # dial
+    it.box((0.012, 0.07, 0.025), 'Light', xf((0.173, 0.05, 0.1)), bevel=0.002, seg=1)                  # indicator window
+    for sy in (-1, 1):
+        it.cyl(0.009, 0.15, 'Rubber', xf((0.0, sy * 0.13, 0.045), (90, 0, 0)), seg=6)                  # the cables
+        it.box((0.045, 0.025, 0.02), 'Metal', xf((0.0, sy * 0.21, 0.04)), bevel=0.003, seg=1)           # the clamps
+    it.collide((-0.18, -0.12, 0.0), (0.18, 0.12, 0.16))
+    return it.finish()
+
+
+def first_aid():
+    """A white first-aid case with a red cross and a handle (25 x 17 x 9 cm). Front along +X. Origin at the base centre."""
+    it = Item('FirstAid')
+    it.box((0.17, 0.25, 0.09), 'Enamel', xf((0, 0, 0.045)), bevel=0.01, seg=2)
+    it.box((0.003, 0.03, 0.07), 'Label', xf((0.0875, 0.0, 0.05)), bevel=0.001, seg=1)                  # the cross, front face
+    it.box((0.003, 0.07, 0.03), 'Label', xf((0.0875, 0.0, 0.05)), bevel=0.001, seg=1)
+    it.box((0.17, 0.03, 0.004), 'Label', xf((0, 0.0, 0.0915)), bevel=0.001, seg=1)                     # the cross on the lid
+    it.box((0.03, 0.17, 0.004), 'Label', xf((0, 0.0, 0.0915)), bevel=0.001, seg=1)
+    it.box((0.012, 0.08, 0.02), 'Iron', xf((0, 0, 0.1)), bevel=0.003, seg=1)                           # handle
+    it.collide((-0.09, -0.13, 0.0), (0.09, 0.13, 0.11))
+    return it.finish()
+
+
+def clipboard():
+    """A clipboard with a sheet of names (23 x 32 cm, lying flat): board, steel clip, paper with ruled lines. Front along +X. Origin at the base centre."""
+    it = Item('Clipboard')
+    it.box((0.32, 0.23, 0.012), 'WoodLight', xf((0, 0, 0.006)), bevel=0.002, seg=1)
+    it.box((0.29, 0.2, 0.004), 'Paper', xf((-0.005, 0, 0.014)), bevel=0.0005, seg=1)
+    for k in range(7):
+        it.box((0.012, 0.16, 0.0015), 'Iron', xf((-0.09 + k * 0.03, 0, 0.0165)), bevel=0.0003, seg=1)  # the written lines
+    it.box((0.04, 0.09, 0.012), 'Metal', xf((0.15, 0, 0.018)), bevel=0.002, seg=1)                     # clip
+    it.collide((-0.16, -0.115, 0.0), (0.16, 0.115, 0.03))
+    return it.finish()
+
+
 scene()
 for fn in (stove, wood, lighter, canned_food, can_open, coat, pants, gloves, hat_boots, gas_stove, canister, snow_sill,
            curtains, wall_clock, hook_rail, kettle, table_set, blanket, door_mat, frost_pane,
            snow_drift_long, snow_drift_short, snow_bank, icicles,
-           crowbar, jack, roller_shutter, shutter_ice, shutter_box, fuel_can, fuel_tank, ledger, recorder, pickaxe, fuse, generator_switch, lambda: fuse(True)):
+           crowbar, jack, roller_shutter, shutter_ice, shutter_box, fuel_can, fuel_tank, ledger, recorder, pickaxe, fuse, generator_switch, lambda: fuse(True), battery, charger, first_aid, clipboard):
     fn()
 cup('Cup')
 cup('CupSnow', 'Snow')

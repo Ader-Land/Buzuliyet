@@ -78,8 +78,7 @@ prop('Garage_Crates', 'CrateStack', 2.3, 0.2, 0)
 prop('Garage_Boxes', 'Boxes', -2.3, 1.55, 0)
 
 # ---- the father's pickaxe on the bench
-bench_top = unreal.load_asset(INT + 'Workbench').get_bounds()
-bz = (bench_top.origin.z + bench_top.box_extent.z) / 100.0
+bz = 0.95                       # the bench top (the mesh bounds include the vise, 14 cm higher)
 pick = eas.spawn_actor_from_class(unreal.load_class(None, '/Script/Buzuliyet.BuzPickupActor'), world(0.9, 1.55, bz + 0.02), unreal.Rotator(roll=0, pitch=0, yaw=B['yaw'] - 270 + 20))
 pick.set_editor_property('item', unreal.load_asset('/Game/Buzuliyet/Survival/Items/DA_Item_Pickaxe'))
 pick.set_editor_property('count', 1)
