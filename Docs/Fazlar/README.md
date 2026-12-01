@@ -10,7 +10,7 @@ Merkez bilgi kaynağı **[GDD](../../Buzuliyet%20Oyun%20Tasarım%20Dokümanı%20
 | 1 | [Faz-01](Faz-01-Cekirdek-Prototip.md) | Gri kutu üzerinde oynanabilir hayatta kalma çekirdeği |
 | 2 | [Faz-02](Faz-02-Hava-ve-Zaman.md) | Gün/gece, hava veri tablosu, fırtına |
 | 3 | [Faz-03](Faz-03-Ortam-Kiti-ve-Kasaba.md) | Modüler bina kiti ve kasaba blokout (kapandı) |
-| 4 | [Faz-04](Faz-04-Dikey-Dilim.md) | Araz'ın evi ve ilk 10 dakika (cilalı dikey dilim) |
+| 4 | [Faz-04](Faz-04-Dikey-Dilim.md) | Araz'ın evi ve ilk 10 dakika (cilalı dikey dilim) (kapandı) |
 | 5 | [Faz-05](Faz-05-Ilk-Yari.md) | Meydan, aile evi, market: ilk yarı ve orta nokta |
 | 6 | [Faz-06](Faz-06-Ikinci-Yari.md) | Hastane, tamirhane, parça zinciri |
 | 7 | [Faz-07](Faz-07-Anlatim-ve-Ses.md) | Radyo, kayıtlar, notlar, iç ses, altyazı, müzik |
