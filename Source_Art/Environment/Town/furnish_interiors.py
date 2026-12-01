@@ -273,7 +273,7 @@ def layout_workshop(W, D, meta, rng):
     # the building's concrete floor takes world-space snow, so a snow-free slab covers it
     fl = Room(xa, xb, ya, yb, 0.0)
     fl.add('FloorSlab', 0.0, 0.0, 0, scale=(xb - xa, yb - ya, 1), free=True)
-    h.add('P:SM_P_Tractor', -4.9, -0.1, 270)
+    # the tractor is the ABuzVehicleRepair actor (place_workshop_interior.py)
     for y in (-3.4, -0.9, 1.6):
         h.add('Workbench', xb - 0.42, y, 180)
         h.add('ToolRack', xb - 0.03, y, 180, z=1.3, ontop=True)
@@ -285,8 +285,7 @@ def layout_workshop(W, D, meta, rng):
     h.add('Boxes', xb - 0.5, ya + 0.5, 0)
     h.add('ShelfWall', 5.0, py - 0.28, 270)
     b = Room(xa, xb, py + 0.1, yb, 0.0, [(-8.2, -6.6, py, py + 1.4)])
-    b.add('BarrelStove', -6.0, 4.8, 0)
-    b.add('Pipe2m', -6.0, 4.8, 0, z=2.9, scale=(1, 1, 1.3), ontop=True)
+    # the workshop stove (ABuzFireSource with its own flue) stands at (-6.0, 4.8): place_workshop_interior.py
     b.add('Desk', 2.5, yb - 0.55, 270)
     b.add('Chair', 2.5, yb - 1.35, 90)
     for x in (-3.0, -0.9, 5.2):

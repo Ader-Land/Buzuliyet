@@ -938,11 +938,54 @@ def clipboard():
     return it.finish()
 
 
+def _blade_plate(it):
+    """The ice-breaker plate common to the body and the finished blade: a thick steel plate 90 x 30 cm bent into a shallow curve, a bevelled cutting edge
+    along -X and two mounting lugs with pin holes at the back (+X). Lying flat, origin at the base centre."""
+    n = 7
+    for k in range(n):
+        t = (k + 0.5) / n - 0.5                                     # -0.5 .. 0.5 along the width
+        y = t * 0.9
+        x_off = 0.07 * (2 * t) ** 2                                  # the curve: the ends sweep back
+        it.box((0.30, 0.9 / n * 1.06, 0.045), 'Iron', xf((x_off, y, 0.03), (0, 0, -math.degrees(math.atan(0.07 * 4 * t / 0.9)))), bevel=0.004, seg=1)
+        it.box((0.05, 0.9 / n * 1.06, 0.02), 'Metal', xf((x_off - 0.16, y, 0.016), (0, 0, -math.degrees(math.atan(0.07 * 4 * t / 0.9)))), bevel=0.002, seg=1)   # the edge
+    for sy in (-1, 1):
+        it.box((0.1, 0.03, 0.1), 'Iron', xf((0.2 + 0.07 * 0.25, sy * 0.12, 0.085)), bevel=0.004, seg=1)                                              # lug
+        it.cyl(0.026, 0.035, 'Metal', xf((0.2 + 0.07 * 0.25, sy * 0.12, 0.11), (90, 0, 0)), seg=10)                                                 # the pin boss
+
+
+def blade_body():
+    """The blade without its pin: plate and lugs only."""
+    it = Item('BladeBody')
+    _blade_plate(it)
+    it.collide((-0.2, -0.46, 0.0), (0.32, 0.46, 0.14))
+    return it.finish()
+
+
+def blade_pin():
+    """The thick connecting pin: a shaft with a head and a cotter hole, lying along Y (the blade's lugs take it across)."""
+    it = Item('BladePin')
+    it.cyl(0.018, 0.26, 'Metal', xf((0, 0, 0.02), (90, 0, 0)), seg=12)
+    it.cyl(0.03, 0.03, 'Metal', xf((0, 0.145, 0.02), (90, 0, 0)), seg=12)
+    it.cyl(0.006, 0.05, 'Iron', xf((0, -0.1, 0.02), (0, 0, 0)), seg=6)
+    it.collide((-0.035, -0.16, 0.0), (0.035, 0.17, 0.05))
+    return it.finish()
+
+
+def ice_blade():
+    """The finished blade: plate, lugs, the pin through them and a mounting beam that runs back to the tractor (+X). Lying flat, origin at the base centre."""
+    it = Item('IceBlade')
+    _blade_plate(it)
+    it.cyl(0.018, 0.30, 'Metal', xf((0.2 + 0.07 * 0.25, 0, 0.11), (90, 0, 0)), seg=12)
+    it.box((0.55, 0.14, 0.07), 'Iron', xf((0.45, 0, 0.1)), bevel=0.006, seg=1)
+    it.collide((-0.2, -0.46, 0.0), (0.75, 0.46, 0.16))
+    return it.finish()
+
+
 scene()
 for fn in (stove, wood, lighter, canned_food, can_open, coat, pants, gloves, hat_boots, gas_stove, canister, snow_sill,
            curtains, wall_clock, hook_rail, kettle, table_set, blanket, door_mat, frost_pane,
            snow_drift_long, snow_drift_short, snow_bank, icicles,
-           crowbar, jack, roller_shutter, shutter_ice, shutter_box, fuel_can, fuel_tank, ledger, recorder, pickaxe, fuse, generator_switch, lambda: fuse(True), battery, charger, first_aid, clipboard):
+           crowbar, jack, roller_shutter, shutter_ice, shutter_box, fuel_can, fuel_tank, ledger, recorder, pickaxe, fuse, generator_switch, lambda: fuse(True), battery, charger, first_aid, clipboard, blade_body, blade_pin, ice_blade):
     fn()
 cup('Cup')
 cup('CupSnow', 'Snow')
