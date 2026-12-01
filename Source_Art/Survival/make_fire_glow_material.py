@@ -57,5 +57,7 @@ for a in eas.get_all_level_actors():
             a.set_editor_property('glow_slot_name', slot)
             # the flame light sits in front of the fire door (+X of the stove): inside the iron body it was shadowed by its own stove
             a.get_component_by_class(unreal.PointLightComponent).set_editor_property('relative_location', unreal.Vector(34, 0, 48))
+            # reach further into the room (was 500 cm: only the stove corner lit at night)
+            a.get_component_by_class(unreal.PointLightComponent).set_editor_property('attenuation_radius', 900.0)
             count += 1
 print('fires updated', count)

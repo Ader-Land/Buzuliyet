@@ -68,6 +68,7 @@ for label, lx, ly, day, radius in (('ArazHouse_Fill_Main', -1.4, -0.3, 500.0, 65
     a = eas.spawn_actor_from_class(fill, world(lx, ly, 2.2))
     a.set_editor_property('day_intensity', day)
     a.set_editor_property('radius', radius)
+    a.set_editor_property('night_intensity', day * 0.08)       # a very faint moonlit fill so the room is not pitch black at night
     a.set_actor_label(label)
     a.set_folder_path(FOLDER)
 
