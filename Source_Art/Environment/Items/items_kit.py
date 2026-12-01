@@ -855,11 +855,35 @@ def pickaxe():
     return it.finish()
 
 
+def fuse(blown=False):
+    """A cartridge fuse for the generator's fuse box (2.2 cm x 8 cm, lying along X); blown: the glass body is black with soot. Origin at the base centre."""
+    it = Item('FuseBlown' if blown else 'Fuse')
+    r = 0.012
+    body = 'Bark' if blown else 'Enamel'
+    cap = 'Iron' if blown else 'Brass'
+    it.cyl(r, 0.05, body, xf((0, 0, r + 0.001), (0, 90, 0)), seg=12)
+    for sx in (-1, 1):
+        it.cyl(r + 0.0015, 0.016, cap, xf((sx * 0.033, 0, r + 0.001), (0, 90, 0)), seg=12)
+    it.collide((-0.045, -0.015, 0.0), (0.045, 0.015, 0.03))
+    return it.finish()
+
+
+def generator_switch():
+    """The lever of the generator's main switch (the plate is part of the shed model). Pivot at the origin (the lever's foot), the arm points up (+Z);
+    the actor ABuzGenerator rolls it about X. Front along +X."""
+    it = Item('GeneratorSwitch')
+    it.cyl(0.024, 0.03, 'Metal', xf((0.015, 0, 0), (0, 90, 0)), seg=12)
+    it.box((0.025, 0.03, 0.22), 'Paint', xf((0.03, 0, 0.11)), bevel=0.008, seg=1)
+    it.cyl(0.024, 0.05, 'Rubber', xf((0.03, 0, 0.245)), seg=10)
+    it.collide((0.0, -0.03, -0.02), (0.06, 0.03, 0.28))
+    return it.finish()
+
+
 scene()
 for fn in (stove, wood, lighter, canned_food, can_open, coat, pants, gloves, hat_boots, gas_stove, canister, snow_sill,
            curtains, wall_clock, hook_rail, kettle, table_set, blanket, door_mat, frost_pane,
            snow_drift_long, snow_drift_short, snow_bank, icicles,
-           crowbar, jack, roller_shutter, shutter_ice, shutter_box, fuel_can, fuel_tank, ledger, recorder, pickaxe):
+           crowbar, jack, roller_shutter, shutter_ice, shutter_box, fuel_can, fuel_tank, ledger, recorder, pickaxe, fuse, generator_switch, lambda: fuse(True)):
     fn()
 cup('Cup')
 cup('CupSnow', 'Snow')

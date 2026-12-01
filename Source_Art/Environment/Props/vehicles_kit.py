@@ -167,7 +167,8 @@ def pickup(name='SM_P_Pickup'):
 
 
 # ================================================================================================= minibus (dolmus)
-def minibus(name='SM_P_Minibus'):
+def minibus(name='SM_P_Minibus', ambulance=False):
+    """ambulance: the hospital's ambulance: white with a red stripe and cross, roof beacon bar, the rear doors swung open on a bare cargo bay (the spare fuse lies in it)."""
     c = Car(name)
     keys = [(-2.70, 0.40, 1.05, 2.15, 0.90, 0.80, 0.0), (-2.66, 0.32, 1.10, 2.30, 0.94, 0.86, 0.02), (-2.55, 0.30, 1.10, 2.34, 0.95, 0.88, 0.03),
             (1.30, 0.30, 1.10, 2.34, 0.95, 0.88, 0.03), (1.62, 0.30, 1.10, 2.16, 0.95, 0.90, 0.02), (1.92, 0.30, 1.10, 1.52, 0.95, 0.92, 0.01),
@@ -175,7 +176,10 @@ def minibus(name='SM_P_Minibus'):
     xs = sorted(set([k[0] for k in keys] + [round(-2.4 + 0.3 * i, 3) for i in range(14)] + [-2.45, -2.1, 1.1, 1.5, 1.75, 2.15, 2.3]))
     c.adopt(c.loft(xs, lambda x: section(*interp(keys, x), rl=0.1, rt=0.14)))
     WX, R = (1.70, -1.55), 0.36
-    c.cut(arch_cutters(WX, (0.82, -0.82), R, 0.5))
+    cut = arch_cutters(WX, (0.82, -0.82), R, 0.5)
+    if ambulance:
+        box_cutter(-2.95, -1.95, -0.72, 0.72, 0.50, 2.05, 'Interior', cut)       # the cargo bay, dark inside
+    c.cut(cut)
     # glass: windscreen (big), passenger band, cab door windows, rear door windows
     c.inset_glass(lambda f, p: p.z > 1.3 and f.normal.x > 0.3 and f.normal.z > 0.2 and 1.62 < p.x < 2.0, 0.05, -0.012)
     c.inset_glass(lambda f, p: 1.18 < p.z < 1.55 and abs(f.normal.y) > 0.6 and (-2.30 < p.x < -1.12 or -0.98 < p.x < -0.18 or 0.0 < p.x < 0.9), 0.04, -0.012)
@@ -184,12 +188,44 @@ def minibus(name='SM_P_Minibus'):
     # door panels: sliding door, cab door, rear doors
     c.inset_glass(lambda f, p: 0.45 < p.z < 1.02 and abs(f.normal.y) > 0.6 and -0.06 < p.x < 1.0, 0.016, -0.012, 'Paint')
     c.inset_glass(lambda f, p: 0.45 < p.z < 1.02 and abs(f.normal.y) > 0.6 and 1.12 < p.x < 1.78, 0.016, -0.012, 'Paint')
-    c.inset_glass(lambda f, p: 0.5 < p.z < 2.0 and f.normal.x < -0.8 and p.x < -2.5 and abs(p.y) < 0.86, 0.02, -0.012, 'Paint')
-    # rear doors: centre seam, two windows, handle
-    c.box(-2.725, -2.69, -0.006, 0.006, 0.46, 2.14, 'Interior')
-    for s in (-1, 1):
-        c.box(-2.735, -2.69, s * 0.12 if s > 0 else s * 0.70, s * 0.70 if s > 0 else s * 0.12, 1.30, 1.95, 'Glass')
-        c.box(-2.74, -2.70, s * 0.05 - 0.015, s * 0.05 + 0.015, 1.0, 1.2, 'Chrome', bevel=0.004)
+    if not ambulance:
+        c.inset_glass(lambda f, p: 0.5 < p.z < 2.0 and f.normal.x < -0.8 and p.x < -2.5 and abs(p.y) < 0.86, 0.02, -0.012, 'Paint')
+        # rear doors: centre seam, two windows, handle
+        c.box(-2.725, -2.69, -0.006, 0.006, 0.46, 2.14, 'Interior')
+        for s in (-1, 1):
+            c.box(-2.735, -2.69, s * 0.12 if s > 0 else s * 0.70, s * 0.70 if s > 0 else s * 0.12, 1.30, 1.95, 'Glass')
+            c.box(-2.74, -2.70, s * 0.05 - 0.015, s * 0.05 + 0.015, 1.0, 1.2, 'Chrome', bevel=0.004)
+    else:
+        # the rear doors stand open: two leaves hinged at the outer rear corners, swung out about 100 degrees
+        for s in (-1, 1):
+            M_leaf = xf((-2.78, s * 0.87, 0.0), (0, 0, -s * 100))
+            bmx = bmesh.new()
+            bmesh.ops.create_cube(bmx, size=1.0)
+            for v in bmx.verts:
+                v.co = Vector((v.co.x * 0.05, -s * (v.co.y + 0.5) * 0.74, 0.5 + (v.co.z + 0.5) * 1.55))
+            c.part(bmx, 'Paint', M_leaf)
+            bmw = bmesh.new()
+            bmesh.ops.create_cube(bmw, size=1.0)
+            for v in bmw.verts:
+                v.co = Vector((v.co.x * 0.07, -s * (0.12 + (v.co.y + 0.5) * 0.5), 1.35 + (v.co.z + 0.5) * 0.6))
+            c.part(bmw, 'Glass', M_leaf)
+        # stripe along the flanks, red cross on both sides, roof beacon bar, white-on-red lettering block
+        for s in (-1, 1):
+            c.box(-2.60, 2.50, s * 0.955, s * 0.975, 0.56, 0.64, 'TailRed')
+            c.box(-1.60, -1.20, s * 0.955, s * 0.975, 0.80, 0.90, 'TailRed')        # the cross sits on the door panel below the windows
+            c.box(-1.45, -1.35, s * 0.955, s * 0.975, 0.68, 1.02, 'TailRed')
+        c.box(1.55, 1.85, -0.55, 0.55, 2.36, 2.46, 'Interior')
+        for s in (-1, 1):
+            c.box(1.58, 1.82, s * 0.30 - 0.12, s * 0.30 + 0.12, 2.46, 2.54, 'TailRed' if s > 0 else 'Amber')
+        # the cargo bay inside: floor, a stretcher on its rails, a medical cabinet, the shelf the fuse sits on
+        c.box(-2.9, -1.95, -0.70, 0.70, 0.50, 0.53, 'Interior')
+        c.box(-2.75, -2.05, -0.30, 0.30, 0.66, 0.72, 'Metal')
+        c.box(-2.75, -2.05, -0.28, 0.28, 0.72, 0.80, 'Interior', bevel=0.02, seg=1)
+        for y in (-0.26, 0.26):
+            c.box(-2.75, -2.05, y - 0.02, y + 0.02, 0.5, 0.66, 'Metal')
+        c.box(-2.25, -2.0, 0.40, 0.70, 0.53, 1.05, 'Metal')
+        c.box(-2.25, -2.0, 0.40, 0.70, 1.05, 1.07, 'Interior')
+        c.box(-2.25, -2.0, -0.70, -0.40, 0.53, 0.60, 'TailRed')
     # bumpers, grille, lamps, plates
     c.box(2.58, 2.82, -0.98, 0.98, 0.34, 0.58, 'Rubber', bevel=0.04)
     c.box(-2.82, -2.58, -0.98, 0.98, 0.34, 0.56, 'Rubber', bevel=0.04)
@@ -232,7 +268,13 @@ def minibus(name='SM_P_Minibus'):
     for x in WX:
         for s in (-1, 1):
             wheel(c, x, s * 0.83, R, 0.22, s)
-    c.finish([(-2.84, 2.84, -0.98, 0.98, 0.32, 1.1), (-2.7, 1.9, -0.94, 0.94, 1.1, 2.34), (1.9, 2.7, -0.9, 0.9, 1.1, 1.5)])
+    if ambulance:
+        # the cargo bay stays open and reachable: floor, flank walls, roof and the bulkhead behind the cab
+        c.finish([(-2.84, 2.84, -0.98, 0.98, 0.32, 0.5), (-2.84, -1.9, 0.72, 0.98, 0.5, 2.34), (-2.84, -1.9, -0.98, -0.72, 0.5, 2.34),
+                  (-2.84, -1.9, -0.98, 0.98, 2.05, 2.34), (-1.95, -1.8, -0.98, 0.98, 0.5, 2.34), (-1.8, 2.84, -0.98, 0.98, 0.5, 1.1),
+                  (-1.8, 1.9, -0.94, 0.94, 1.1, 2.34), (1.9, 2.7, -0.9, 0.9, 1.1, 1.5)])
+    else:
+        c.finish([(-2.84, 2.84, -0.98, 0.98, 0.32, 1.1), (-2.7, 1.9, -0.94, 0.94, 1.1, 2.34), (1.9, 2.7, -0.9, 0.9, 1.1, 1.5)])
 
 
 # ================================================================================================= tractor
@@ -293,7 +335,11 @@ def sedan_open_trunk():
     sedan('SM_P_Car_Sedan_OpenTrunk', open_trunk=True)
 
 
-for fn_name in ('sedan', 'sedan_open_trunk', 'pickup', 'minibus', 'tractor'):
+def ambulance():
+    minibus('SM_P_Ambulance', ambulance=True)
+
+
+for fn_name in ('sedan', 'sedan_open_trunk', 'pickup', 'minibus', 'ambulance', 'tractor'):
     if not WANT or fn_name.capitalize() in WANT:
         clear()
         globals()[fn_name]()
