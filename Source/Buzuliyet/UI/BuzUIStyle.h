@@ -50,6 +50,9 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Colour") FLinearColor Panel;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Colour") FLinearColor Text;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Colour") FLinearColor Secondary;
+	/** Subtitle tint of the mother's and father's voices in the recorded message. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Colour") FLinearColor MotherColor = FLinearColor(0.91f, 0.64f, 0.35f);
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Colour") FLinearColor FatherColor = FLinearColor(0.78f, 0.84f, 0.90f);
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Colour") FLinearColor Muted;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Colour") FLinearColor Warm;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Colour") FLinearColor Danger;

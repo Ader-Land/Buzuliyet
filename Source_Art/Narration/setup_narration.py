@@ -1,5 +1,6 @@
-"""Creates the Phase 4 narration content in the editor (idempotent): radio static sound, ST_UI strings, DT_VoiceLines, DA_Item_Radio.
-Inner-voice lines were approved 2026-11-25 (GDD "Metin taslaklari"); radio texts come from the GDD broadcast table."""
+"""Creates the narration content in the editor (idempotent): radio static sound, ST_UI strings, DT_VoiceLines, DA_Item_Radio.
+Inner-voice lines were approved 2026-11-25 and the Phase 5 lines (market, family house, voice message, Broadcasts 3 and 5) on 2026-12-01
+(GDD "Metin taslaklari"); radio texts come from the GDD broadcast table. LINES is the complete table: the data table is rebuilt from it."""
 import unreal
 
 HERE = r"C:\Users\Windows\Documents\Unreal Projects\Buzuliyet\Source_Art"
@@ -32,10 +33,32 @@ LINES = {
     'Radio_B1_3': ('Radio', 4.4, 0.8, 'S\u0131\u011f\u0131nabilecek durumdaysan\u0131z i\u00e7eride kal\u0131n.'),
     'Radio_B2_1': ('Radio', 8.0, 0.6, 'Bilim insanlar\u0131 y\u0131llard\u0131r, \u0131s\u0131nan iklimle birlikte Atlantik\'teki b\u00fcy\u00fck okyanus ak\u0131nt\u0131 sisteminin zay\u0131flayaca\u011f\u0131n\u0131 s\u00f6yl\u00fcyordu.'),
     'Radio_B2_2': ('Radio', 4.4, 0.8, 'Ama bu h\u0131zda bir k\u0131r\u0131lmay\u0131 kimse beklemiyordu.'),
+    # ---- Phase 5 (approved 2026-12-01). Broadcast 3: first market entry; Broadcast 5: leaving the family house after the message
+    'Radio_B3_1': ('Radio', 3.0, 0.8, 'Meydandayız, kimse var mı?'),
+    'Radio_B3_2': ('Radio', 4.4, 0.6, 'Çıkış yolu hâlâ açık ama uzun sürmez...'),
+    'Radio_B5_1': ('Radio', 8.4, 0.8, 'Bilim insanlarına göre emisyonların hızla azaltılması, bu akıntı sisteminin zayıflamasını yavaşlatma ve ani bir kırılma riskini azaltma şansı veriyordu.'),
+    'Radio_B5_2': ('Radio', 4.8, 0.8, 'Yıllarca süren emisyonlar bu tür kırılma risklerini artırıyordu.'),
+    'Radio_B5_3': ('Radio', 3.2, 0.6, 'Bunu bir uyarı olarak duyun.'),
+    # the parents' recorded message (kind Recording, speaker as the 5th element)
+    'Message_1': ('Recording', 5.6, 0.7, 'Araz... oğlum... kapına gittik, yüz kere vurdum. Sesimi duymadın mı?', 'Mother'),
+    'Message_2': ('Recording', 3.8, 0.7, 'Sakin ol Ayşe. Uyuyordur, çok derin uyur.', 'Father'),
+    'Message_3': ('Recording', 3.6, 0.7, 'Bırakıp gidemem Mehmet, bırakamam!', 'Mother'),
+    'Message_4': ('Recording', 8.0, 0.8, 'Yol kapanıyor. Duydun radyoyu. Araz... bunu dinliyorsan çıkışın tarafındayız. Ne yapıp yapıp çık oğlum.', 'Father'),
+    'Message_5': ('Recording', 5.4, 0.0, 'Seni seviyoruz Araz. Sakın üşüme... sakın...', 'Mother'),
+    # inner voice
+    'Shutter_Stuck': ('InnerVoice', 3.6, 0.5, 'Kepenk buzla kaynamış. Bir şeyle ayırmam lazım.'),
+    'Shutter_NeedsSupport': ('InnerVoice', 3.8, 0.5, 'Tek başıma kaldıramam. Altına bir destek lazım.'),
+    'Market_FirstEntry': ('InnerVoice', 3.6, 0.5, 'Raflar bomboş. Herkes aceleyle toplamış.'),
+    'FamilyHouse_Call': ('InnerVoice', 2.4, 1.2, 'Anne? Baba?'),
+    'FamilyHouse_Empty': ('InnerVoice', 2.2, 0.5, 'Kimse yok.'),
+    'FamilyHouse_Lamp': ('InnerVoice', 4.2, 0.5, 'Lambanın yağı bitmek üzere. Gideli çok olmamış.'),
+    'Message_After_1': ('InnerVoice', 3.2, 1.0, 'Kapıyı çalmışlar. Duymadım.'),
+    'Message_After_2': ('InnerVoice', 4.0, 0.5, 'Çıkışa gidiyorlar. Ben de gideceğim.'),
+    'Barrier_NeedsTool': ('InnerVoice', 3.0, 0.5, 'Bu buzu elle açamam.'),
 }
 st = unreal.load_asset('/Game/Buzuliyet/UI/ST_UI')
-for k, (_kind, _s, _g, text) in LINES.items():
-    unreal.BuzTextTools.set_string_table_entry(st, 'Voice_' + k, text)
+for k, row in LINES.items():
+    unreal.BuzTextTools.set_string_table_entry(st, 'Voice_' + k, row[3])
 unreal.BuzTextTools.set_string_table_entry(st, 'Subtitle_Radio', '{0}')
 unreal.BuzTextTools.set_string_table_entry(st, 'Item_Radio', 'El radyosu')
 lib.save_loaded_asset(st)
@@ -47,8 +70,8 @@ if not lib.does_asset_exist(DT):
     f.set_editor_property('struct', unreal.BuzVoiceLineRow.static_struct())
     tools.create_asset('DT_VoiceLines', '/Game/Buzuliyet/Narration', unreal.DataTable, f)
 dt = unreal.load_asset(DT)
-csv = 'Name,TextKey,Kind,Seconds,GapAfter,Sound\n' + '\n'.join(
-    '%s,Voice_%s,%s,%s,%s,' % (k, k, kind, s, g) for k, (kind, s, g, _t) in LINES.items())
+csv = 'Name,TextKey,Kind,Speaker,Seconds,GapAfter,Sound\n' + '\n'.join(
+    '%s,Voice_%s,%s,%s,%s,%s,' % (k, k, r[0], r[4] if len(r) > 4 else 'None', r[1], r[2]) for k, r in LINES.items())
 ok = unreal.DataTableFunctionLibrary.fill_data_table_from_csv_string(dt, csv)
 print('csv ok', ok, [str(n) for n in dt.get_row_names()])
 lib.save_asset(DT)

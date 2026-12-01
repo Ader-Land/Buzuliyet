@@ -142,3 +142,22 @@ float ABuzuliyetGameState::GetFootstepVolumeMultiplier() const
 {
 	return 1.f - (WeatherSettings ? WeatherSettings->StormFootstepVolumeReduction : 0.f) * StormIntensity;
 }
+
+void ABuzuliyetGameState::SetStoryFlag(FName Flag)
+{
+	if (Flag.IsNone() || StoryFlags.Contains(Flag))
+	{
+		return;
+	}
+	StoryFlags.Add(Flag);
+	OnStoryFlagSet.Broadcast(Flag);
+}
+
+void ABuzuliyetGameState::ReplaceStoryFlags(const TArray<FName>& Flags)
+{
+	StoryFlags.Reset();
+	for (const FName Flag : Flags)
+	{
+		SetStoryFlag(Flag);
+	}
+}

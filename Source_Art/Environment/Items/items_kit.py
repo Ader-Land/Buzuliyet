@@ -670,10 +670,95 @@ def icicles():
     return it.finish()
 
 
+# ==================================================================== market shutter problem (Phase 5.B)
+def crowbar():
+    """A 78 cm steel crowbar lying on its side: curved claw at +X, flat chisel end at -X. Origin at the base centre."""
+    it = Item('Crowbar')
+    r = 0.011
+    it.cyl(r, 0.64, 'Metal', xf((-0.02, 0, r), (0, 90, 0)), seg=8)                     # shaft
+    R_ = 0.085
+    cx, cz = 0.30, r + R_                                                                # centre of the bend (arc turns upwards)
+    n = 6
+    for k in range(n):
+        a = math.radians(5 + k * 13)
+        px, pz = cx + R_ * math.sin(a), cz - R_ * math.cos(a)
+        it.cyl(r, 0.04, 'Metal', xf((px, 0, pz), (0, 90 - math.degrees(a), 0)), seg=8)
+    a = math.radians(5 + (n - 1) * 13 + 8)
+    ex, ez = cx + R_ * math.sin(a), cz - R_ * math.cos(a)
+    # the claw: a flat blade with a slot, two prongs
+    for s in (-1, 1):
+        it.box((0.075, 0.011, 0.007), 'Iron', xf((ex + 0.03 * math.cos(a), s * 0.0105, ez + 0.03 * math.sin(a)), (0, -math.degrees(a), 0)), bevel=0.001, seg=1)
+    it.box((0.03, 0.03, 0.01), 'Iron', xf((-0.355, 0, 0.012), (0, -8, 0)), bevel=0.002, seg=1)    # flat chisel end
+    it.box((0.12, 0.0145, 0.0145), 'Iron', xf((-0.28, 0, r), (0, 0, 0)), bevel=0.002, seg=1)     # worn paint band near the end
+    it.collide((-0.38, -0.045, 0.0), (0.42, 0.045, 0.13))      # generous: the bar is thin and has to be aimed at
+    return it.finish()
+
+
+def jack():
+    """A squat 20 cm hydraulic bottle jack with its pump lever lying alongside. Origin at the base centre."""
+    it = Item('Jack')
+    it.box((0.15, 0.11, 0.02), 'Iron', xf((0, 0, 0.01)), bevel=0.004, seg=1)             # base plate
+    it.cyl(0.046, 0.125, 'Paint', xf((0, 0, 0.0825)), seg=16, bevel=0.004)               # reservoir
+    it.cyl(0.03, 0.06, 'Metal', xf((0, 0, 0.175)), seg=12)                                # ram
+    it.cyl(0.037, 0.012, 'Metal', xf((0, 0, 0.211)), seg=12, bevel=0.002)                # saddle
+    it.cyl(0.011, 0.03, 'Metal', xf((0, 0.055, 0.05), (90, 0, 0)), seg=8)                 # release screw
+    it.cyl(0.018, 0.03, 'Iron', xf((0.038, 0, 0.045), (0, 90, 0)), seg=8)                 # pump socket
+    it.cyl(0.0095, 0.34, 'Metal', xf((0.21, 0, 0.055), (0, 90 - 8, 0)), seg=8)            # pump lever
+    it.cyl(0.013, 0.07, 'Rubber', xf((0.375, 0, 0.0675), (0, 90 - 8, 0)), seg=8)          # grip
+    it.collide((-0.075, -0.055, 0.0), (0.41, 0.055, 0.225))
+    return it.finish()
+
+
+def roller_shutter():
+    """Corrugated steel roller shutter, 2.2 m wide, hanging 2.45 m from its pivot (the top centre). The market rolls it up by squashing it
+    towards the pivot (the housing is a separate mesh). Front along +X. No collision (ABuzShutter blocks the doorway)."""
+    it = Item('RollerShutter')
+    W_, H_ = 2.2, 2.45
+    n = 41
+    h = H_ / n
+    for k in range(n):
+        it.box((0.02 + 0.006 * (k % 2), W_ - 0.1, h * 0.92), 'Metal', xf((0, 0, -(k + 0.5) * h)))   # alternate slats stand proud: ribbed look
+    for s in (-1, 1):
+        it.box((0.08, 0.06, H_ + 0.05), 'Iron', xf((0, s * (W_ / 2 + 0.01), -H_ / 2)), bevel=0.004, seg=1)   # guide rails
+    it.box((0.055, W_ - 0.04, 0.075), 'Iron', xf((0.012, 0, -H_ + 0.0375)), bevel=0.004, seg=1)             # bottom bar
+    it.box((0.03, 0.09, 0.035), 'Iron', xf((0.05, 0.55, -H_ + 0.04)), bevel=0.003, seg=1)                    # lock handle
+    return it.finish()
+
+
+def shutter_ice():
+    """The ice crust that welds the shutter to the ground: a thick lump along the bottom bar plus hanging icicles. Same pivot as the shutter."""
+    it = Item('ShutterIce')
+    W_, H_ = 2.2, 2.45
+    rng = random.Random(31)
+    x = -W_ / 2 + 0.12
+    k = 0
+    while x < W_ / 2 - 0.05:
+        wid = 0.22 + 0.14 * rng.random()
+        ht = 0.14 + 0.17 * rng.random()
+        it.blob((0.12 + 0.05 * rng.random(), wid * 1.15, ht), 'Frost', xf((0.04, x + wid / 2, -H_ + ht / 2 - 0.02)), level=1, amp=0.012, freq=6.0, seed=k + 3, flat_bottom=False, cuts=0)
+        x += wid * 0.6
+        k += 1
+    for j in range(14):
+        ln = 0.06 + 0.2 * rng.random() ** 1.4
+        y = -W_ / 2 + 0.1 + rng.random() * (W_ - 0.2)
+        it.cyl(0.014, ln, 'Frost', xf((0.05, y, -H_ + 0.16 - ln / 2), (180, 0, 0)), seg=6, r2=0.003)
+    return it.finish()
+
+
+def shutter_box():
+    """The rolled-up shutter's housing above the doorway, 2.35 m wide. Pivot at the shutter's top centre; the box sits above it."""
+    it = Item('ShutterBox')
+    W_ = 2.2
+    it.box((0.3, W_ + 0.18, 0.32), 'Iron', xf((0.09, 0, 0.16)), bevel=0.012, seg=2)
+    it.box((0.31, W_ + 0.2, 0.02), 'Metal', xf((0.09, 0, 0.01)), bevel=0.004, seg=1)
+    return it.finish()
+
+
 scene()
 for fn in (stove, wood, lighter, canned_food, can_open, coat, pants, gloves, hat_boots, gas_stove, canister, snow_sill,
            curtains, wall_clock, hook_rail, kettle, table_set, blanket, door_mat, frost_pane,
-           snow_drift_long, snow_drift_short, snow_bank, icicles):
+           snow_drift_long, snow_drift_short, snow_bank, icicles,
+           crowbar, jack, roller_shutter, shutter_ice, shutter_box):
     fn()
 cup('Cup')
 cup('CupSnow', 'Snow')

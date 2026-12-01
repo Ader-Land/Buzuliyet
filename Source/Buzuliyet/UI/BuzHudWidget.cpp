@@ -225,10 +225,24 @@ void UBuzHudWidget::TickSubtitle(float Dt)
 	const ABuzuliyetCharacter* Character = Cast<ABuzuliyetCharacter>(GetOwningPlayerPawn());
 	FText Line;
 	bool bRadio = false;
+	FLinearColor Tint = Style->Text;
+	bool bRecording = false;
+	int32 StyleKey = 0;
 	if (const UBuzNarrationComponent* Narration = Character ? Character->GetNarration() : nullptr)
 	{
 		Line = Narration->GetSubtitle();
 		bRadio = !Line.IsEmpty() && Narration->GetSubtitleKind() == EBuzVoiceKind::Radio;
+		bRecording = !Line.IsEmpty() && Narration->GetSubtitleKind() == EBuzVoiceKind::Recording;
+		if (bRecording)
+		{
+			const EBuzVoiceSpeaker Speaker = Narration->GetSubtitleSpeaker();
+			Tint = Speaker == EBuzVoiceSpeaker::Mother ? Style->MotherColor : Speaker == EBuzVoiceSpeaker::Father ? Style->FatherColor : Style->Text;
+			StyleKey = 2 + static_cast<int32>(Speaker);
+		}
+		else if (bRadio)
+		{
+			StyleKey = 1;
+		}
 	}
 	// hints speak in Araz's own voice, in the same strip, only when nothing else is being said
 	if (Line.IsEmpty() && Character && Character->GetHints())
@@ -236,15 +250,15 @@ void UBuzHudWidget::TickSubtitle(float Dt)
 		Line = Character->GetHints()->GetActiveHint();
 	}
 
-	if (!Line.IsEmpty() && (!Line.EqualTo(ShownSubtitle) || bRadio != bShownIsRadio))
+	if (!Line.IsEmpty() && (!Line.EqualTo(ShownSubtitle) || StyleKey != ShownSubtitleStyle))
 	{
 		ShownSubtitle = Line;
-		bShownIsRadio = bRadio;
+		ShownSubtitleStyle = StyleKey;
 		SubtitleText->SetText(ShownSubtitle);
 		const UBuzGameUserSettings* Options = UBuzGameUserSettings::Get();
 		const int32 Size = FMath::RoundToInt(Style->SubtitleFontSize * (Options ? Options->SubtitleScale : 1.f));
-		SubtitleText->SetFont(Style->BodyFontInfo(Size, bRadio ? TEXT("Regular") : TEXT("Italic")));
-		SubtitleText->SetColorAndOpacity(bRadio ? Style->Secondary : Style->Text);
+		SubtitleText->SetFont(Style->BodyFontInfo(Size, (bRadio || bRecording) ? TEXT("Regular") : TEXT("Italic")));
+		SubtitleText->SetColorAndOpacity(bRadio ? Style->Secondary : Tint);
 		ShowIf(SubtitleIcon, bRadio);
 	}
 	SubtitleAlpha = FMath::FInterpConstantTo(SubtitleAlpha, Line.IsEmpty() ? 0.f : 1.f, Dt, 1.f / Style->SubtitleFadeSeconds);

@@ -35,8 +35,10 @@ void UBuzInteractionComponent::TickComponent(float DeltaTime, ELevelTick TickTyp
 	}
 
 	HoldTime += DeltaTime;
-	HoldProgress = HoldDuration > 0.f ? FMath::Clamp(HoldTime / HoldDuration, 0.f, 1.f) : 1.f;
-	if (HoldProgress >= 1.f)
+	const float Done = HoldDuration > 0.f ? FMath::Clamp(HoldTime / HoldDuration, 0.f, 1.f) : 1.f;
+	HoldProgress = HoldResume + (1.f - HoldResume) * Done;
+	IBuzInteractable::Execute_OnHoldTick(Focus, GetOwner(), DeltaTime);
+	if (Done >= 1.f)
 	{
 		ExecuteInteraction();
 		// Require a fresh key press for the next interaction.
@@ -126,8 +128,10 @@ void UBuzInteractionComponent::BeginInteract()
 
 	bHolding = true;
 	HoldTime = 0.f;
-	HoldProgress = 0.f;
+	HoldResume = FMath::Clamp(IBuzInteractable::Execute_GetHoldResumeFraction(Focus, GetOwner()), 0.f, 0.99f);
+	HoldProgress = HoldResume;
 	HoldDuration = Duration;
+	HoldTarget = Focus;
 }
 
 void UBuzInteractionComponent::EndInteract()
@@ -139,6 +143,10 @@ void UBuzInteractionComponent::CancelHold()
 {
 	if (bHolding)
 	{
+		if (AActor* Target = HoldTarget.Get())
+		{
+			IBuzInteractable::Execute_OnHoldCancelled(Target, GetOwner());
+		}
 		// a hold let go early: the hands drop the action they started
 		if (UBuzFPArmsComponent* FPArms = GetOwner() ? GetOwner()->FindComponentByClass<UBuzFPArmsComponent>() : nullptr)
 		{
@@ -154,6 +162,8 @@ void UBuzInteractionComponent::ResetHold()
 	HoldTime = 0.f;
 	HoldProgress = 0.f;
 	HoldDuration = 0.f;
+	HoldResume = 0.f;
+	HoldTarget.Reset();
 }
 
 void UBuzInteractionComponent::ExecuteInteraction()

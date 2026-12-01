@@ -9,7 +9,8 @@ WANT = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 
 
 # ================================================================================================= sedan
-def sedan(name='SM_P_Car_Sedan'):
+def sedan(name='SM_P_Car_Sedan', open_trunk=False):
+    """open_trunk: the boot is cut open and its lid stands up (the abandoned car by the market: crowbar and jack lie in the boot)."""
     c = Car(name)
     # (x, z_bottom, belt, top, half-width at the belt, half-width at the roof, crown)
     keys = [(-2.10, 0.34, 0.74, 0.80, 0.58, 0.54, 0.0), (-2.07, 0.30, 0.78, 0.88, 0.70, 0.64, 0.0), (-1.98, 0.27, 0.82, 0.95, 0.79, 0.72, 0.0),
@@ -22,6 +23,8 @@ def sedan(name='SM_P_Car_Sedan'):
     # wheel arches
     WX, WY, R = (1.32, -1.25), (0.74,), 0.31
     cut = arch_cutters(WX, (0.76, -0.76), R, 0.5)
+    if open_trunk:
+        box_cutter(-2.02, -1.20, -0.70, 0.70, 0.50, 1.2, 'Interior', cut)        # the boot, dark inside
     c.cut(cut)
     # glass: windscreen, rear window, side windows (pillars stay paint); door panels
     belt = 0.85
@@ -58,6 +61,24 @@ def sedan(name='SM_P_Car_Sedan'):
         c.box(0.78, 0.98, s - 0.005, s + 0.005, 0.99, 1.005, 'Interior')
     c.box(-1.55, -1.45, 0.60, 0.70, 0.80, 0.84, 'Metal')
     c.cyl('x', (-2.18, -0.52, 0.30), 0.032, 0.18, 'Metal', seg=8)
+    if open_trunk:
+        # boot floor carpet, a spare wheel lying in it, and the lid hinged at the rear window base, stood up at 68 degrees
+        c.box(-2.0, -1.22, -0.68, 0.68, 0.48, 0.5, 'Interior')
+        c.cyl('z', (-1.62, 0.18, 0.60), 0.29, 0.17, 'Rubber', seg=18)
+        c.cyl('z', (-1.62, 0.18, 0.68), 0.16, 0.02, 'Metal', seg=14)
+        bm = bmesh.new()
+        bmesh.ops.create_cube(bm, size=1.0)
+        for v in bm.verts:
+            v.co = Vector((-0.45 + v.co.x * 0.9, v.co.y * 1.5, 0.02 + v.co.z * 0.05))
+        bmesh.ops.bevel(bm, geom=list(bm.edges), offset=0.012, segments=1, profile=0.5, affect='EDGES', clamp_overlap=True)
+        c.part(bm, 'Paint', xf((-1.19, 0.0, 0.99), (0, 68, 0)))
+        bm2 = bmesh.new()
+        bmesh.ops.create_cube(bm2, size=1.0)
+        for v in bm2.verts:
+            v.co = Vector((-0.45 + v.co.x * 0.84, v.co.y * 1.4, -0.012 + v.co.z * 0.01))
+        c.part(bm2, 'Interior', xf((-1.19, 0.0, 0.99), (0, 68, 0)))          # the lid's lining
+        for s_ in (-1, 1):
+            c.box(-1.24, -1.16, s_ * 0.62 - 0.03, s_ * 0.62 + 0.03, 0.97, 1.0, 'Metal')    # hinges
     # interior: floor, seats, dashboard, steering wheel, headliner, rear shelf (the shell is solid, so this is what shows through the glass)
     c.box(-1.0, 1.0, -0.72, 0.72, 0.36, 0.40, 'Interior')
     c.box(-0.15, 0.55, -0.58, 0.58, 0.60, 0.62, 'Interior')
@@ -73,7 +94,13 @@ def sedan(name='SM_P_Car_Sedan'):
     for x in WX:
         for s in (-1, 1):
             wheel(c, x, s * 0.725, R, 0.20, s)
-    c.finish([(-2.15, 2.15, -0.84, 0.84, 0.26, 0.96), (-1.05, 0.68, -0.72, 0.72, 0.96, 1.42)])
+    if open_trunk:
+        # the boot is open: only its floor, side walls and tail panel collide, so the crowbar and jack inside can be seen and reached
+        body = [(-1.2, 2.15, -0.84, 0.84, 0.26, 0.96), (-2.15, -2.0, -0.84, 0.84, 0.26, 0.96), (-2.0, -1.2, -0.84, -0.70, 0.26, 0.96),
+                (-2.0, -1.2, 0.70, 0.84, 0.26, 0.96), (-2.0, -1.2, -0.70, 0.70, 0.26, 0.48)]
+    else:
+        body = [(-2.15, 2.15, -0.84, 0.84, 0.26, 0.96)]
+    c.finish(body + [(-1.05, 0.68, -0.72, 0.72, 0.96, 1.42)])
 
 
 
@@ -262,7 +289,11 @@ def tractor(name='SM_P_Tractor'):
     c.finish([(-1.9, 1.8, -0.5, 0.5, 0.4, 1.2), (-1.5, -0.3, -0.56, 0.56, 1.2, 2.44)])
 
 
-for fn_name in ('sedan', 'pickup', 'minibus', 'tractor'):
+def sedan_open_trunk():
+    sedan('SM_P_Car_Sedan_OpenTrunk', open_trunk=True)
+
+
+for fn_name in ('sedan', 'sedan_open_trunk', 'pickup', 'minibus', 'tractor'):
     if not WANT or fn_name.capitalize() in WANT:
         clear()
         globals()[fn_name]()

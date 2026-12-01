@@ -33,7 +33,8 @@ class BUZULIYET_API UBuzSaveGame : public USaveGame
 	GENERATED_BODY()
 
 public:
-	UPROPERTY() int32 Version = 1;
+	/** 2: story flags added (older saves load with no flags). */
+	UPROPERTY() int32 Version = 2;
 
 	UPROPERTY() FTransform PlayerTransform;
 	UPROPERTY() FRotator ControlRotation = FRotator::ZeroRotator;
@@ -53,6 +54,9 @@ public:
 
 	/** Voice lines already played, so the wake-up and one-shot thoughts never repeat after loading. */
 	UPROPERTY() TArray<FName> PlayedVoiceLines;
+
+	/** Story progress (ABuzuliyetGameState flags). */
+	UPROPERTY() TArray<FName> StoryFlags;
 
 	UPROPERTY() TArray<FBuzSavedActor> Actors;
 };

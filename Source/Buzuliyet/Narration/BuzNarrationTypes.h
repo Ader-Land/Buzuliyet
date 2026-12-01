@@ -12,7 +12,18 @@ enum class EBuzVoiceKind : uint8
 	/** Araz's own thoughts. */
 	InnerVoice,
 	/** Heard through the hand radio (adds the static layer and a speaker prefix on the subtitle). */
-	Radio
+	Radio,
+	/** A recording played from a device (the parents' voice message): faint tape hiss, the subtitle is tinted by the speaker. */
+	Recording
+};
+
+/** Who speaks a Recording line; picks the subtitle colour (DA_UIStyle MotherColor / FatherColor). */
+UENUM(BlueprintType)
+enum class EBuzVoiceSpeaker : uint8
+{
+	None,
+	Mother,
+	Father
 };
 
 /** One spoken line: DT_VoiceLines row. The row name is an English id; the text itself lives in ST_UI under TextKey. */
@@ -27,6 +38,10 @@ struct FBuzVoiceLineRow : public FTableRowBase
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Voice")
 	EBuzVoiceKind Kind = EBuzVoiceKind::InnerVoice;
+
+	/** Only for Recording lines. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Voice")
+	EBuzVoiceSpeaker Speaker = EBuzVoiceSpeaker::None;
 
 	/** How long the line stays on screen (becomes the clip length when real voice-over exists). */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Voice", meta = (ClampMin = "0.5"))

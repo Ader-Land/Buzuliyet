@@ -94,7 +94,8 @@ private:
 	float Clock = 0.f;
 	float SubtitleAlpha = 0.f;
 	FText ShownSubtitle;
-	bool bShownIsRadio = false;
+	/** Look of the subtitle on screen: kind and speaker, so a change of either restyles it. */
+	int32 ShownSubtitleStyle = -1;
 	float ToastRemaining = 0.f;
 	float KeyRefresh = 0.f;
 	FText InteractKeyText;

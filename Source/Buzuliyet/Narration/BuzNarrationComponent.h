@@ -51,6 +51,9 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Narration")
 	EBuzVoiceKind GetSubtitleKind() const { return CurrentKind; }
 
+	UFUNCTION(BlueprintPure, Category = "Narration")
+	EBuzVoiceSpeaker GetSubtitleSpeaker() const { return CurrentSpeaker; }
+
 	/** Id of the line on screen, or None. */
 	UFUNCTION(BlueprintPure, Category = "Narration")
 	FName GetCurrentLineId() const { return bSpeaking ? CurrentLine : NAME_None; }
@@ -112,6 +115,7 @@ private:
 	FName CurrentLine;
 	FText CurrentText;
 	EBuzVoiceKind CurrentKind = EBuzVoiceKind::InnerVoice;
+	EBuzVoiceSpeaker CurrentSpeaker = EBuzVoiceSpeaker::None;
 	float LineRemaining = 0.f;
 	float GapRemaining = 0.f;
 	float PendingGap = 0.f;

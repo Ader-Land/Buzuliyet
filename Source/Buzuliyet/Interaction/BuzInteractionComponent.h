@@ -77,4 +77,8 @@ private:
 	float HoldTime = 0.f;
 	float HoldDuration = 0.f;
 	float HoldProgress = 0.f;
+	/** Part of the job done before this hold started (IBuzInteractable::GetHoldResumeFraction). */
+	float HoldResume = 0.f;
+	/** The actor the running hold belongs to (focus may already have moved on when it is cancelled). */
+	TWeakObjectPtr<AActor> HoldTarget;
 };

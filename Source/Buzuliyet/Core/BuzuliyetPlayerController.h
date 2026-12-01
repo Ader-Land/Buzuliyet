@@ -89,6 +89,10 @@ public:
 	UFUNCTION(Exec)
 	void BuzFire(int32 bOn);
 
+	/** BuzFlag Midpoint : set a story flag for testing; BuzFlag alone lists the flags. */
+	UFUNCTION(Exec)
+	void BuzFlag(const FString& FlagName);
+
 	/** BuzSave : write the save slot now. */
 	UFUNCTION(Exec)
 	void BuzSave();

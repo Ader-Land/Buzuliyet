@@ -102,6 +102,7 @@ bool UBuzSaveSubsystem::SaveGame()
 		Data->GameTimeHours = GameState->GameTimeHours;
 		Data->StormClockSeconds = GameState->StormClockSeconds;
 		Data->NextStormStartSeconds = GameState->NextStormStartSeconds;
+		Data->StoryFlags = GameState->GetStoryFlagList();
 	}
 
 	for (TActorIterator<AActor> It(World); It; ++It)
@@ -216,6 +217,7 @@ bool UBuzSaveSubsystem::LoadGame()
 		GameState->GameTimeHours = Data->GameTimeHours;
 		GameState->StormClockSeconds = Data->StormClockSeconds;
 		GameState->NextStormStartSeconds = Data->NextStormStartSeconds;
+		GameState->ReplaceStoryFlags(Data->StoryFlags);
 	}
 
 	// 4. Player.

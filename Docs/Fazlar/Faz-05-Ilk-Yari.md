@@ -6,14 +6,14 @@
 
 ## Görevler
 
-- [ ] Market dış mekanı ve terk edilmiş araç (bagajda levye ve kriko)
-- [ ] Market kepenk problemi: levye ile buz kırma, kriko ile kaldırma (basılı tutma ~30-40 sn, ısı baskısı)
+- [x] Market dış mekanı ve terk edilmiş araç (bagajda levye ve kriko)
+- [x] Market kepenk problemi: levye ile buz kırma, kriko ile kaldırma (basılı tutma ~30-40 sn, ısı baskısı)
 - [ ] Market iç mekanı: boşalmış raflar, yiyecek, giysi, gaz ocak ve tüp, arka depo yakıt tankı ve bidon; panik/hırs tonu
 - [ ] Market kaynakları ve taşıma dengesi (orta kıtlık)
 - [ ] Aile evinin kapısını gaz ocakla eritme (~45 sn)
 - [ ] Aile evi iç mekanı: boş ev, lamba (yağı bitmek üzere), babanın ses kayıt cihazı
 - [ ] Ailenin sesli mesajı sahnesi (5 satır; seslendirme yöntemi belli değilse yer tutucu ses + altyazı)
-- [ ] Garajda babanın kazması; tamirhane/çıkış buz yığınının kazmayla açılması
+- [ ] Garajda babanın kazması; tamirhane yolundaki buz yığınının kazmayla açılması (karar 2026-12-01: garaj = aile evinin güneyindeki mevcut kulübe (261,30); çıkıştaki buz duvarı (250,497) finale kalır)
 - [ ] Orta nokta geçişi: ışık/hava tonu soğur, aile evi yeni üs ve kayıt noktası olur, iç ses/radyo tavrı "kararlılık"a döner
 - [ ] Yayın 3 (market girişi) ve Yayın 5 (mesajdan sonra, evden çıkarken) tetikleri, yer tutucu sesle
 - [ ] Twist koruması denetimi: orta noktadan önce ailenin gittiği ima edilmiyor
@@ -30,4 +30,6 @@
 
 ## Notlar
 
--
+- **Plan ve kararlar (2026-12-01):** Alt adımlar 0, 5.A-5.G (plan `~/.claude/plans`'te). Metinler (Yayın 3, Yayın 5, ailenin mesajı, yeni iç ses/etiket/eşya açıklamaları) 2026-12-01'de onaylandı ve GDD "Metin taslakları"na işlendi. Yayın 5 CLAUDE.md §4'e uygun yeniden yazıldı (kaynak: IPCC AR6, SROCC; künyeler Faz 9'da doğrulanır).
+- **5.A tamam (2026-12-01):** `ABuzuliyetGameState` hikâye bayrakları (`Core/BuzStoryFlags.h`: MarketOpened, FamilyDoorOpen, MessageHeard, Midpoint, PickaxeTaken, WorkshopRoadOpen; `SetStoryFlag/HasStoryFlag`, `OnStoryFlagSet`; konsol `BuzFlag <Ad>`), kayıt sürümü 2 (`StoryFlags`; eski kayıt bayraksız yüklenir), `IBuzInteractable`'a `GetHoldResumeFraction/OnHoldTick/OnHoldCancelled` (kısmi hold ilerlemesi), `EBuzVoiceKind::Recording` + `EBuzVoiceSpeaker` (anne/baba altyazı rengi `DA_UIStyle` `MotherColor/FatherColor`, kayıt için cızırtı ×0,4), `DT_VoiceLines` Faz 5 satırlarıyla (30 satır) yeniden kuruldu (`setup_narration.py`). PIE'de bayrak kaydet/yükle ve baba altyazısı doğrulandı.
+- **5.B tamam (2026-12-01):** `ABuzShutter` (`World/BuzShutter.*`): aşama 1 levye ile buzu kır (4 sn basılı tut), aşama 2 kriko ile kaldır (35 sn, kısmi ilerleme korunur: bırakınca kalan süreden devam, halka kaldığı yerden başlar); araçsız denemede iç ses (`Shutter_Stuck`, `Shutter_NeedsSupport`); açılınca `MarketOpened` bayrağı, içeri ilk adımda `Market_FirstEntry` + Yayın 3 (`Radio_B3_1/2`, konum sorgusuyla). Kayıt-yükle doğrulandı. Yeni Blender varlıkları: levye, kriko, kepenk (perde, buz kabuğu, kasa), bagajı açık sedan (`SM_P_Car_Sedan_OpenTrunk`, açık bagajda çarpışma yok); simgeler kendi modellerimizden (`make_item_icons.py`). Yerleşim: `Source_Art/Environment/Town/place_market_shutter.py` (Town/Market/Shutter): kepenk marketin çift kapısının önünde, araç kuzey sokakta (-6,5, -44,5) bagajı markete dönük. PIE'de levye alma, buz kırma, 70% kaldırma görüntüsü, devam etme ve açılış doğrulandı. Açık: oyun testi (kepenk hissi, kriko süresi, araç görünürlüğü).

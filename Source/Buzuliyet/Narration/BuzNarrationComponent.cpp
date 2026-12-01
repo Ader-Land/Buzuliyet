@@ -113,12 +113,18 @@ void UBuzNarrationComponent::StartNext()
 
 		FText Text = BuzText::Get(*Row->TextKey.ToString());
 		CurrentKind = Row->Kind;
+		CurrentSpeaker = Row->Speaker;
 		if (Row->Kind == EBuzVoiceKind::Radio)
 		{
 			Text = BuzText::Format(TEXT("Subtitle_Radio"), Text);
+		}
+		if (Row->Kind == EBuzVoiceKind::Radio || Row->Kind == EBuzVoiceKind::Recording)
+		{
+			// a recording gets the same hiss, quieter (placeholder until the real voice-over and room tone, Phase 7)
 			if (RadioStaticSound && !StaticLoop)
 			{
-				StaticLoop = UGameplayStatics::SpawnSound2D(this, RadioStaticSound, RadioStaticVolume, 1.f, 0.f, nullptr, false, false);
+				const float Volume = Row->Kind == EBuzVoiceKind::Recording ? RadioStaticVolume * 0.4f : RadioStaticVolume;
+				StaticLoop = UGameplayStatics::SpawnSound2D(this, RadioStaticSound, Volume, 1.f, 0.f, nullptr, false, false);
 			}
 		}
 		if (USoundBase* Voice = Row->Sound.LoadSynchronous())
@@ -150,7 +156,7 @@ void UBuzNarrationComponent::FinishCurrent()
 	{
 		if (const FBuzVoiceLineRow* NextRow = VoiceLines->FindRow<FBuzVoiceLineRow>(Queue[0].Id, TEXT("Narration")))
 		{
-			bRadioNext = NextRow->Kind == EBuzVoiceKind::Radio;
+			bRadioNext = NextRow->Kind == EBuzVoiceKind::Radio || NextRow->Kind == EBuzVoiceKind::Recording;
 		}
 	}
 	if (StaticLoop && !bRadioNext)

@@ -27,10 +27,25 @@ public:
 	FText GetInteractionLabel(AActor* Interactor) const;
 	virtual FText GetInteractionLabel_Implementation(AActor* Interactor) const { return FText::GetEmpty(); }
 
-	/** Seconds the key must be held; 0 means instant. */
+	/** Seconds the key must be held; 0 means instant. With a resume fraction this is the time that is left. */
 	UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Interaction")
 	float GetHoldDuration(AActor* Interactor) const;
 	virtual float GetHoldDuration_Implementation(AActor* Interactor) const { return 0.f; }
+
+	/** Fraction (0-1) of a long job already done when a hold begins, so an interrupted lift resumes where it stopped (the progress ring starts there). */
+	UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Interaction")
+	float GetHoldResumeFraction(AActor* Interactor) const;
+	virtual float GetHoldResumeFraction_Implementation(AActor* Interactor) const { return 0.f; }
+
+	/** Every frame of a hold with that frame's seconds, so the actor can bank partial progress. */
+	UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Interaction")
+	void OnHoldTick(AActor* Interactor, float DeltaSeconds);
+	virtual void OnHoldTick_Implementation(AActor* Interactor, float DeltaSeconds) {}
+
+	/** A hold ended before it completed (key released, looked away). */
+	UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Interaction")
+	void OnHoldCancelled(AActor* Interactor);
+	virtual void OnHoldCancelled_Implementation(AActor* Interactor) {}
 
 	UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Interaction")
 	void Interact(AActor* Interactor);

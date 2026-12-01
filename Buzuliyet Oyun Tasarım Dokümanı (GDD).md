@@ -341,7 +341,7 @@ Aşağıdaki metinler ilk taslaktır ve kasaba adı verilmediği için hiçbirin
 | 2 | Evden çıkış | Uzman (kısa) | "Bilim insanları yıllardır, ısınan iklimle birlikte Atlantik'teki büyük okyanus akıntı sisteminin zayıflayacağını söylüyordu. Ama bu hızda bir kırılmayı kimse beklemiyordu." |
 | 3 | Market sonrası | Kasaba sakini (telsiz) | "Meydandayız, kimse var mı? Çıkış yolu hâlâ açık ama uzun sürmez..." (kesilir) |
 | 4 | Fırtına öncesi | Spiker | "Son tahliye çağrısı. Bölgeden çıkabilecek herkes hemen yola çıksın." |
-| 5 | Boş evden sonra | Uzman | "Araştırmalar, emisyonlar azaltılırsa bu akıntı sisteminin çöküşünün uzun vadede önlenebileceğini gösteriyordu. Bu felaket bir gecede doğmadı; yıllarca süren emisyonların birikimiydi. Bunu bir uyarı olarak duyun." |
+| 5 | Boş evden sonra | Uzman | "Bilim insanlarına göre emisyonların hızla azaltılması, bu akıntı sisteminin zayıflamasını yavaşlatma ve ani bir kırılma riskini azaltma şansı veriyordu. Yıllarca süren emisyonlar bu tür kırılma risklerini artırıyordu. Bunu bir uyarı olarak duyun." (2026-12-01 yeniden yazım: ilk taslak çöküşün önlenebileceğini ve kurgusal "bir gecede" felaketin emisyon kaynaklı olduğunu söylüyordu; CLAUDE.md §4. Kaynak: IPCC AR6 WG1 okyanus/kriyosfer bölümü ve SROCC 2019 Bölüm 6: AMOC'un 21. yüzyılda zayıflaması çok olası, ani çöküş konusunda düşük güven. Künyeler Faz 9'da doğrulanır) |
 | 6 | Final | Kurtarma ekibi (net sinyal) | "Sesinizi duyan var mı? Kurtarma ekibi yoldadır. Yaklaşıyoruz." |
 
 **Kasaba halkının ses kayıtları** (4-6 kısa kayıt)
@@ -363,6 +363,15 @@ Aşağıdaki metinler ilk taslaktır ve kasaba adı verilmediği için hiçbirin
 - **İç ses:** Radyo alınmadan kapıda "Radyoyu almadan çıkmamalıyım."; aile evinin kapısı sıcak suyla denenince "Bu buz sıcak suyla çözülmez. Daha güçlü bir ısı lazım."
 - **Ana menü:** Slogan "BİR GECEDE DONAN DÜNYA"; Devam et · Yeni oyun · Ayarlar · Çıkış. Duraklatma: DURAKLATILDI · Oyuna dön · Ayarlar · Son kayda dön · Ana menü · Çıkış.
 - **Eşya açıklamaları (Araz'ın sesiyle, çözüm öğretmez):** Mont "Kalın, eski bir mont. Rüzgârı keser."; kalın mont "Kaz tüyü dolgulu, ağır bir mont."; pantolon "Yün astarlı kalın pantolon."; eldiven "Yün eldiven. Parmaklarım bunlarsız uyuşuyor."; bere/bot "Bere ve kar botu."; çakmak "Eski bir çakmak. Gazı ne kadar kaldı, bilmiyorum."; odun "Kuru odun."; konserve "Donmuş bir konserve."; sıcak konserve "Sıcak konserve. Kokusu bile iyi geliyor."; boş kap "Boş bir kap."; karlı kap "Bir kap dolusu kar."; sıcak su "Buğusu tütüyor."; gaz ocağı "Küçük, katlanır bir gaz ocağı."; gaz tüpü "Gaz tüpü."; el radyosu "El radyosu. Hâlâ çekiyor."
+
+**Faz 5 metinleri (kullanıcı onayı 2026-12-01; metnin kaynağı `ST_UI`, satır anahtarı `DT_VoiceLines`)**
+
+- **Yayın 3 (market girişi, kasaba sakini, telsiz):** `Radio_B3_1` "Meydandayız, kimse var mı?" · `Radio_B3_2` "Çıkış yolu hâlâ açık ama uzun sürmez..." (kesilir).
+- **Yayın 5 (mesajdan sonra, uzman):** `Radio_B5_*`, yukarıdaki tablodaki yeniden yazılmış metin (üç cümle üç satır).
+- **Ailenin sesli mesajı:** `Message_1..5`, tür `Recording`; konuşmacı rengi anne ve baba için ayrı (`DA_UIStyle`). Satırlar "Metin taslakları" başındaki beş satırdır, değişmedi.
+- **İç ses (yalnızca takılınca ya da duygu anında):** `Shutter_Stuck` "Kepenk buzla kaynamış. Bir şeyle ayırmam lazım." · `Shutter_NeedsSupport` "Tek başıma kaldıramam. Altına bir destek lazım." · `Market_FirstEntry` "Raflar bomboş. Herkes aceleyle toplamış." · `FamilyHouse_Call` "Anne? Baba?" · `FamilyHouse_Empty` "Kimse yok." · `FamilyHouse_Lamp` "Lambanın yağı bitmek üzere. Gideli çok olmamış." · `Message_After_1` "Kapıyı çalmışlar. Duymadım." · `Message_After_2` "Çıkışa gidiyorlar. Ben de gideceğim." · `Barrier_NeedsTool` "Bu buzu elle açamam."
+- **Etkileşim etiketleri:** "Buzu kır", "Kaldır", "Doldur", "Dinle", "Kaz".
+- **Eşya açıklamaları (Araz'ın sesiyle, çözüm öğretmez):** levye "Ağır bir levye. Buza vurunca çınlıyor."; kriko "Eski bir kriko. Pas tutmuş ama pompası çalışıyor."; boş bidon "Boş bir yakıt bidonu."; dolu bidon "Ağır, dolu bir bidon. Kokusu keskin."; kayıt cihazı "Babamın eski ses kayıt cihazı."; kazma "Babamın kazması."
 
 ## Açık noktalar ve sonraki adımlar
 

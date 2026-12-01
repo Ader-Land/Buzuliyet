@@ -6,6 +6,8 @@
 
 class UBuzWeatherSettings;
 
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FBuzStoryFlagSet, FName, Flag);
+
 /**
  * Single source of truth for world conditions read by survival, audio, visibility and lighting.
  * It owns the in-game clock and the storm schedule; every other system only reads the derived values.
@@ -102,8 +104,29 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "World")
 	float NextStormStartSeconds = 900.f;
 
+	// ---- story progress (single source: doors, lights, radio and the save read these flags, nothing keeps a copy)
+
+	/** Marks a story flag (see Core/BuzStoryFlags.h). Fires OnStoryFlagSet the first time only. */
+	UFUNCTION(BlueprintCallable, Category = "Story")
+	void SetStoryFlag(FName Flag);
+
+	UFUNCTION(BlueprintPure, Category = "Story")
+	bool HasStoryFlag(FName Flag) const { return StoryFlags.Contains(Flag); }
+
+	UFUNCTION(BlueprintPure, Category = "Story")
+	TArray<FName> GetStoryFlagList() const { return StoryFlags.Array(); }
+
+	/** Replaces all flags (loading a save); every flag in the list counts as newly set so listeners catch up. */
+	void ReplaceStoryFlags(const TArray<FName>& Flags);
+
+	/** Fired when a flag is set for the first time. */
+	UPROPERTY(BlueprintAssignable, Category = "Story")
+	FBuzStoryFlagSet OnStoryFlagSet;
+
 private:
 	void UpdateDerivedState();
+
+	TSet<FName> StoryFlags;
 
 	bool bWeatherPaused = false;
 	float TimeScale = 1.f;

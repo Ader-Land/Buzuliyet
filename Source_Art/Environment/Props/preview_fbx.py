@@ -26,7 +26,7 @@ y = 0.0
 extent = 0.0
 for n in names:
     before = set(bpy.data.objects)
-    bpy.ops.import_scene.fbx(filepath=os.path.join(FBX, n + '.fbx'))
+    bpy.ops.import_scene.fbx(filepath=(os.path.join(os.path.dirname(FBX), '..', 'Items', 'FBX', n[6:] + '.fbx') if n.startswith('items/') else os.path.join(FBX, n + '.fbx')))
     new = [o for o in bpy.data.objects if o not in before and o.type == 'MESH' and not o.name.startswith('UCX')]
     for o in bpy.data.objects:
         if o.name.startswith('UCX'):
@@ -39,7 +39,12 @@ for n in names:
                 b = next((x for x in m.node_tree.nodes if x.type == 'BSDF_PRINCIPLED'), None)
                 if b:
                     m.diffuse_color = b.inputs['Base Color'].default_value
+    from mathutils import Vector as _V
+    minz = min((o.matrix_world @ _V(c)).z for o in new for c in o.bound_box)
+    for o in new:
+        o.location.z -= minz
     dim = max(max(o.dimensions) for o in new)
+    tall = max(tall, max(o.dimensions.z for o in new)) if 'tall' in globals() else max(o.dimensions.z for o in new)
     y += dim * 1.0
     extent = max(extent, dim)
 cx, cy = 0.0, (y - extent) / 2
@@ -47,10 +52,11 @@ cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam'))
 sc.collection.objects.link(cam)
 sc.camera = cam
 cam.data.lens = 50
-d = max(extent * 2.2, (y) * 1.15)
+d = max(extent * 2.2, (y) * 1.15, 1.0)
 a, e = math.radians(yaw), math.radians(elev)
-cam.location = Vector((cx + math.cos(a) * math.cos(e) * d, cy + math.sin(a) * math.cos(e) * d, math.sin(e) * d + 0.8))
-cam.rotation_euler = (Vector((cx, cy, 0.8)) - cam.location).to_track_quat('-Z', 'Y').to_euler()
+zt = max(0.3, tall * 0.5)
+cam.location = Vector((cx + math.cos(a) * math.cos(e) * d, cy + math.sin(a) * math.cos(e) * d, math.sin(e) * d + zt))
+cam.rotation_euler = (Vector((cx, cy, zt)) - cam.location).to_track_quat('-Z', 'Y').to_euler()
 sc.render.filepath = out
 bpy.ops.render.render(write_still=True)
 print('rendered', out)

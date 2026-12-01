@@ -1,6 +1,7 @@
 #include "Core/BuzuliyetPlayerController.h"
 
 #include "Core/BuzuliyetGameState.h"
+#include "Engine/Engine.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "Weather/BuzWeatherActor.h"
@@ -247,6 +248,26 @@ void ABuzuliyetPlayerController::BuzLoad()
 	if (UBuzSaveSubsystem* Save = GetGameInstance()->GetSubsystem<UBuzSaveSubsystem>())
 	{
 		Save->LoadGame();
+	}
+}
+
+void ABuzuliyetPlayerController::BuzFlag(const FString& FlagName)
+{
+	if (ABuzuliyetGameState* GameState = GetWorld()->GetGameState<ABuzuliyetGameState>())
+	{
+		if (!FlagName.IsEmpty())
+		{
+			GameState->SetStoryFlag(FName(*FlagName));
+		}
+		FString List;
+		for (const FName Flag : GameState->GetStoryFlagList())
+		{
+			List += Flag.ToString() + TEXT(" ");
+		}
+		if (GEngine)
+		{
+			GEngine->AddOnScreenDebugMessage(9201, 5.f, FColor::Yellow, FString::Printf(TEXT("Story flags: %s"), List.IsEmpty() ? TEXT("(none)") : *List));
+		}
 	}
 }
 
