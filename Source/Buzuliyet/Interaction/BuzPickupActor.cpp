@@ -1,6 +1,7 @@
 #include "Interaction/BuzPickupActor.h"
 
 #include "Components/StaticMeshComponent.h"
+#include "Core/BuzuliyetGameState.h"
 #include "Engine/StaticMesh.h"
 #include "Survival/BuzInventoryComponent.h"
 #include "Survival/BuzItemDefinition.h"
@@ -65,7 +66,15 @@ void ABuzPickupActor::Interact_Implementation(AActor* Interactor)
 		return;
 	}
 
-	Count -= Inventory->AddItem(Item, Count);
+	const int32 Taken = Inventory->AddItem(Item, Count);
+	Count -= Taken;
+	if (Taken > 0 && !FlagOnPickup.IsNone())
+	{
+		if (ABuzuliyetGameState* GameState = GetWorld() ? GetWorld()->GetGameState<ABuzuliyetGameState>() : nullptr)
+		{
+			GameState->SetStoryFlag(FlagOnPickup);
+		}
+	}
 	if (Count <= 0)
 	{
 		Destroy();

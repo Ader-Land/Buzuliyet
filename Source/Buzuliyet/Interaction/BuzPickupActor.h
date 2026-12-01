@@ -37,6 +37,10 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Pickup", meta = (ClampMin = "0.0"))
 	float HoldSeconds = 0.f;
 
+	/** Story flag set when the item is taken (the father's pickaxe); empty means none. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Pickup")
+	FName FlagOnPickup;
+
 protected:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Pickup")
 	TObjectPtr<UStaticMeshComponent> Mesh;

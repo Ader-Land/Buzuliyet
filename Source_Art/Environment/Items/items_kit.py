@@ -826,11 +826,40 @@ def recorder():
     return it.finish()
 
 
+def pickaxe():
+    """The father's pickaxe lying on its side: a 90 cm wooden shaft along X, the double-pointed steel head across its +X end (the points curve
+    towards -Z-less, i.e. gently down in the lying pose). Origin at the base centre."""
+    it = Item('Pickaxe')
+    r = 0.017
+    it.cyl(r, 0.9, 'WoodLight', xf((-0.02, 0, r + 0.01), (0, 90, 0)), seg=10)                                  # shaft
+    it.cyl(r * 1.25, 0.12, 'Leather', xf((-0.40, 0, r + 0.01), (0, 90, 0)), seg=10)                           # worn grip wrap
+    hx, hz = 0.43, r + 0.01
+    it.box((0.05, 0.07, 0.055), 'Iron', xf((hx, 0, hz)), bevel=0.006, seg=1)                                    # eye of the head
+    # two tapering prongs along a shallow arc (radius 0.7 m) that bends down at both ends
+    R_, n = 0.7, 8
+    span = math.radians(26)
+    for s_ in (-1, 1):
+        prev = (0.0, 0.0)
+        for k in range(1, n + 1):
+            th = span * k / n
+            cur = (R_ * math.sin(th), R_ * (1 - math.cos(th)))          # (outwards, down)
+            t0, t1 = (k - 1) / n, k / n
+            r0, r1 = 0.026 * (1 - t0) + 0.004, 0.026 * (1 - t1) + 0.004
+            dy, dz = cur[0] - prev[0], -(cur[1] - prev[1])
+            L_ = math.hypot(dy, dz)
+            ang = math.degrees(math.atan2(-s_ * dy, dz))                # the cylinder's Z axis turned about X to run along the segment
+            mid = ((cur[0] + prev[0]) / 2, -(cur[1] + prev[1]) / 2)
+            it.cyl(r0, L_ * 1.04, 'Iron', xf((hx, s_ * (0.03 + mid[0]), hz + mid[1]), (ang, 0, 0)), seg=8, r2=r1)
+            prev = cur
+    it.collide((-0.47, -0.34, 0.0), (0.5, 0.34, 0.09))
+    return it.finish()
+
+
 scene()
 for fn in (stove, wood, lighter, canned_food, can_open, coat, pants, gloves, hat_boots, gas_stove, canister, snow_sill,
            curtains, wall_clock, hook_rail, kettle, table_set, blanket, door_mat, frost_pane,
            snow_drift_long, snow_drift_short, snow_bank, icicles,
-           crowbar, jack, roller_shutter, shutter_ice, shutter_box, fuel_can, fuel_tank, ledger, recorder):
+           crowbar, jack, roller_shutter, shutter_ice, shutter_box, fuel_can, fuel_tank, ledger, recorder, pickaxe):
     fn()
 cup('Cup')
 cup('CupSnow', 'Snow')

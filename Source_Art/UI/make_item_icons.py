@@ -1,6 +1,6 @@
 """Renders inventory icons straight from our own item models: white flat silhouette on transparent, 256 px (runs in headless Blender).
 Writes Icons/png/T_Icon_<Name>.png (same place and format as make_icons.py; import_icons.py brings them into Unreal). No third-party art.
-Run: blender.exe -b --factory-startup --python make_item_icons.py -- Crowbar:35 Jack:0   (Name:tilt in degrees about the view axis)"""
+Run: blender.exe -b --factory-startup --python make_item_icons.py -- Crowbar:35 Jack:0   (Name:tilt[:xrot] in degrees; tilt about the view axis, xrot about X before it)"""
 import bpy, sys, os, math
 from mathutils import Vector
 
@@ -12,8 +12,9 @@ SIZE = 256
 args = sys.argv[sys.argv.index('--') + 1:]
 
 for spec in args:
-    name, _, tilt = spec.partition(':')
-    tilt = float(tilt or 0)
+    name, _, rest = spec.partition(':')
+    tilt_s, _, xrot_s = rest.partition(':')
+    tilt, xrot = float(tilt_s or 0), float(xrot_s or 0)      # xrot: turn the model about X first (to show a flat top, e.g. the pickaxe head)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
     ids = [i.identifier for i in bpy.types.RenderSettings.bl_rna.properties['engine'].enum_items]
@@ -35,7 +36,7 @@ for spec in args:
             bpy.data.objects.remove(o, do_unlink=True)
     # view from -Y (the X-Z plane faces the camera), tilted about Y so long items fill the square
     for o in objs:
-        o.rotation_euler = (0, math.radians(-tilt), 0)
+        o.rotation_euler = (math.radians(xrot), math.radians(-tilt), 0)
     bpy.context.view_layer.update()
     pts = [o.matrix_world @ Vector(c) for o in objs for c in o.bound_box]
     xs, zs = [p.x for p in pts], [p.z for p in pts]
