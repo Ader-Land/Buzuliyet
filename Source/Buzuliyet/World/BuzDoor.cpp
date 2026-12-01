@@ -1,5 +1,8 @@
 #include "World/BuzDoor.h"
 
+#include "Core/BuzuliyetCharacter.h"
+#include "Narration/BuzNarrationComponent.h"
+
 #include "Components/SceneComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "UI/BuzText.h"
@@ -96,6 +99,15 @@ void ABuzDoor::Interact_Implementation(AActor* Interactor)
 	else if (!bLocked)
 	{
 		Open(Interactor);
+	}
+	else if (!LockedLine.IsNone())
+	{
+		const ABuzuliyetCharacter* Character = Cast<ABuzuliyetCharacter>(Interactor);
+		UBuzNarrationComponent* Narration = Character ? Character->GetNarration() : nullptr;
+		if (Narration && !Narration->IsSpeaking())
+		{
+			Narration->QueueLine(LockedLine, false);
+		}
 	}
 }
 

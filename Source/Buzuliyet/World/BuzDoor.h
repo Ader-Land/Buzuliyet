@@ -58,6 +58,10 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Door")
 	bool bStartsOpen = false;
 
+	/** Inner-voice line when a locked door is tried (empty: silent). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Door")
+	FName LockedLine;
+
 	/** Swing direction used when opened without an interactor: +1 or -1. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Door")
 	float DefaultSwingSign = 1.f;
