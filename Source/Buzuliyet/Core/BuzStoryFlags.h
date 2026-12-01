@@ -20,4 +20,14 @@ namespace BuzStory
 	inline FName PickaxeTaken() { return FName(TEXT("PickaxeTaken")); }
 	/** The ice heap on the workshop road has been cleared. */
 	inline FName WorkshopRoadOpen() { return FName(TEXT("WorkshopRoadOpen")); }
+	/** The hospital's generator runs (fuse fitted, switch on, started): power for the doors and the charger, heat for the building. */
+	inline FName GeneratorOn() { return FName(TEXT("GeneratorOn")); }
+	/** The battery has been charged at the hospital's charger. */
+	inline FName BatteryCharged() { return FName(TEXT("BatteryCharged")); }
+	/** The ice-breaker blade has been assembled at the workshop bench. */
+	inline FName BladeAssembled() { return FName(TEXT("BladeAssembled")); }
+	/** The workshop's main garage door has been chained open from inside. */
+	inline FName GarageOpen() { return FName(TEXT("GarageOpen")); }
+	/** All three parts are fitted to the vehicle: the game is ready for the finale. */
+	inline FName VehicleReady() { return FName(TEXT("VehicleReady")); }
 }

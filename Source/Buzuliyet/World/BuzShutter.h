@@ -65,6 +65,10 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Shutter", meta = (ClampMin = "0.02", ClampMax = "0.5"))
 	float RolledUpScale = 0.06f;
 
+	/** The crowbar leaves the inventory once the ice is broken and the jack once the shutter is up (they are not needed again; frees slots). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Shutter")
+	bool bConsumeTools = true;
+
 	/** Inner voice when the player tries the frozen shutter without the crowbar / the lift without the jack. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Shutter")
 	FName StuckLine = TEXT("Shutter_Stuck");
@@ -105,6 +109,7 @@ private:
 	void ApplyState();
 	void OpenFully(AActor* Interactor);
 	void LoadMeshes();
+	void ConsumeTool(AActor* Interactor, const UBuzItemDefinition* Item) const;
 
 	bool bIceBroken = false;
 	bool bOpen = false;

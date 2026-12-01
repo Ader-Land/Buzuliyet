@@ -56,6 +56,22 @@ LINES = {
     'Message_After_2': ('InnerVoice', 4.0, 0.5, 'Çıkışa gidiyorlar. Ben de gideceğim.'),
     'Barrier_NeedsTool': ('InnerVoice', 3.0, 0.5, 'Bu buzu elle açamam.'),
     'Tank_NeedsCan': ('InnerVoice', 3.4, 0.5, 'Tankta yakıt var. Ama taşıyacak bir şeyim yok.'),
+    # ---- Phase 6 (approved 2026-12-02): hospital generator, charger, workshop and the vehicle parts
+    'Generator_FuseBlown': ('InnerVoice', 3.0, 0.5, 'Sigorta yanmış. Yenisi lazım.'),
+    'Generator_SwitchFirst': ('InnerVoice', 3.0, 0.5, 'Önce şalteri açmalıyım.'),
+    'Generator_Fail_1': ('InnerVoice', 3.0, 0.5, 'Tutmadı. Soğuktan olmalı.'),
+    'Generator_Fail_2': ('InnerVoice', 2.6, 0.5, 'Bir daha deneyeyim.'),
+    'Generator_Running': ('InnerVoice', 3.4, 0.5, 'Çalıştı. Hastane artık ısınır.'),
+    'Hospital_NoPower': ('InnerVoice', 3.2, 0.5, 'Elektrik yok. Kapı açılmıyor.'),
+    'Charger_NoPower': ('InnerVoice', 3.2, 0.5, 'Şarj cihazında elektrik yok.'),
+    'Charger_Charging': ('InnerVoice', 3.2, 0.5, 'Şarj oluyor. Biraz beklemeliyim.'),
+    'Workshop_SideDoorLocked': ('InnerVoice', 3.4, 0.5, 'Kilitli. Başka bir yol lazım.'),
+    'Workshop_GarageFrozen': ('InnerVoice', 4.6, 0.5, 'Büyük kapı buzla kaynamış. İçeriden açılan bir yolu olmalı.'),
+    'Blade_NeedsPin': ('InnerVoice', 2.4, 0.5, 'Pimi eksik.'),
+    'Vehicle_BatteryFitted': ('InnerVoice', 2.4, 0.5, 'Akü yerinde.'),
+    'Vehicle_FuelFitted': ('InnerVoice', 2.4, 0.5, 'Yakıt tamam.'),
+    'Vehicle_BladeFitted': ('InnerVoice', 2.4, 0.5, 'Bıçak takıldı.'),
+    'Vehicle_Ready': ('InnerVoice', 3.4, 0.5, 'Hazır. Sıra çıkışta.'),
 }
 st = unreal.load_asset('/Game/Buzuliyet/UI/ST_UI')
 for k, row in LINES.items():

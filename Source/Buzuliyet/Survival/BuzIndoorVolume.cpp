@@ -1,6 +1,7 @@
 #include "Survival/BuzIndoorVolume.h"
 
 #include "Components/BoxComponent.h"
+#include "Core/BuzuliyetGameState.h"
 #include "EngineUtils.h"
 #include "GameFramework/Pawn.h"
 #include "Kismet/GameplayStatics.h"
@@ -73,6 +74,25 @@ void ABuzIndoorVolume::Tick(float DeltaSeconds)
 		Occupants.Remove(Vitals);
 		Vitals->RemoveIndoorOverlap();
 	}
+
+	// heated by a story flag: counts as standing at a fire while the flag is set and the player is inside
+	bool bShouldWarm = false;
+	if (bInside && !WarmFlag.IsNone())
+	{
+		const ABuzuliyetGameState* GameState = GetWorld() ? GetWorld()->GetGameState<ABuzuliyetGameState>() : nullptr;
+		bShouldWarm = GameState && GameState->HasStoryFlag(WarmFlag);
+	}
+	const bool bWarmTracked = Warmed.Contains(Vitals);
+	if (bShouldWarm && !bWarmTracked)
+	{
+		Warmed.Add(Vitals);
+		Vitals->AddFireOverlap();
+	}
+	else if (!bShouldWarm && bWarmTracked)
+	{
+		Warmed.Remove(Vitals);
+		Vitals->RemoveFireOverlap();
+	}
 }
 
 void ABuzIndoorVolume::EndPlay(const EEndPlayReason::Type EndPlayReason)
@@ -86,5 +106,13 @@ void ABuzIndoorVolume::EndPlay(const EEndPlayReason::Type EndPlayReason)
 		}
 	}
 	Occupants.Reset();
+	for (const TWeakObjectPtr<UBuzVitalsComponent>& Vitals : Warmed)
+	{
+		if (UBuzVitalsComponent* V = Vitals.Get())
+		{
+			V->RemoveFireOverlap();
+		}
+	}
+	Warmed.Reset();
 	Super::EndPlay(EndPlayReason);
 }

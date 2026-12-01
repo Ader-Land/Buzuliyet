@@ -40,6 +40,10 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Barrier", meta = (ClampMin = "0.5"))
 	float DigSeconds = 8.f;
 
+	/** The tool leaves the inventory once the heap is cleared (it is not needed again; frees a slot for the vehicle parts). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Barrier")
+	bool bConsumeTool = true;
+
 	/** Story flag that must be set before the heap can be cleared (the midpoint); empty means none. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Barrier")
 	FName RequiredFlag;

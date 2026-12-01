@@ -113,6 +113,16 @@ void ABuzIceBarrier::Interact_Implementation(AActor* Interactor)
 		return;
 	}
 	Open();
+	if (bConsumeTool)
+	{
+		if (const ABuzuliyetCharacter* Character = Cast<ABuzuliyetCharacter>(Interactor))
+		{
+			if (Character->GetInventory())
+			{
+				Character->GetInventory()->RemoveItem(ToolItem, 1);
+			}
+		}
+	}
 	if (!FlagOnOpen.IsNone())
 	{
 		if (ABuzuliyetGameState* GameState = GetWorld() ? GetWorld()->GetGameState<ABuzuliyetGameState>() : nullptr)

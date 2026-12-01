@@ -93,6 +93,15 @@ bool ABuzShutter::HasCarried(AActor* Interactor, const UBuzItemDefinition* Item)
 	return Item && Character && Character->GetInventory() && Character->GetInventory()->CountOf(Item) > 0;
 }
 
+void ABuzShutter::ConsumeTool(AActor* Interactor, const UBuzItemDefinition* Item) const
+{
+	const ABuzuliyetCharacter* Character = Cast<ABuzuliyetCharacter>(Interactor);
+	if (bConsumeTools && Item && Character && Character->GetInventory())
+	{
+		Character->GetInventory()->RemoveItem(Item, 1);
+	}
+}
+
 void ABuzShutter::Say(AActor* Interactor, FName Line)
 {
 	const ABuzuliyetCharacter* Character = Cast<ABuzuliyetCharacter>(Interactor);
@@ -167,6 +176,7 @@ void ABuzShutter::Interact_Implementation(AActor* Interactor)
 		}
 		bIceBroken = true;
 		ApplyState();
+		ConsumeTool(Interactor, BreakItem);
 		return;
 	}
 	if (!HasCarried(Interactor, LiftItem))
@@ -182,6 +192,7 @@ void ABuzShutter::OpenFully(AActor* Interactor)
 	bOpen = true;
 	LiftProgress = 1.f;
 	ApplyState();
+	ConsumeTool(Interactor, LiftItem);
 	if (ABuzuliyetGameState* GameState = GetWorld() ? GetWorld()->GetGameState<ABuzuliyetGameState>() : nullptr)
 	{
 		GameState->SetStoryFlag(BuzStory::MarketOpened());

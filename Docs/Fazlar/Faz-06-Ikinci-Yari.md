@@ -31,5 +31,4 @@
 - Kapı problemleri tekrar hissi verebilir; her biri farklı mekanik tür (mekanik, elektrik, tırmanış) olarak korunur.
 
 ## Notlar
-
--
+- **6.A tamam (2026-12-02):** Yeni bayraklar `GeneratorOn`, `BatteryCharged`, `BladeAssembled`, `GarageOpen`, `VehicleReady` (`Core/BuzStoryFlags.h`; `HospitalPowered` eklenmedi, `GeneratorOn` okunur). `ABuzIndoorVolume.WarmFlag`: bayrak set ve oyuncu içerideyken ısınma sayacı artar (soba başı gibi, uyku izni); `Hospital_Indoor` `GeneratorOn`'a bağlandı. Anahtar eşyalar iş bitince envanterden çıkar: levye buz kırılınca, kriko kepenk açılınca (`ABuzShutter.bConsumeTools`), kazma buz yığını açılınca (`ABuzIceBarrier.bConsumeTool`). Onaylı Faz 6 iç ses satırları `setup_narration.py` LINES'a işlendi (15 satır), GDD'de "Faz 6 metinleri". PIE: tüketim (levye 0/kriko 0/kazma 0), bayrakla ısınma ve uyku izni, çıkınca sayaç sıfırlanması doğrulandı.

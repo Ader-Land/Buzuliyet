@@ -31,6 +31,11 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Volume")
 	bool bAffectsPlayerHeat = true;
 
+	/** Story flag that heats the whole volume (the hospital while the generator runs): while it is set the player inside is warmed as if
+	 *  standing at a fire (recovery, sleep allowed). Empty means the volume is never a heat source by itself. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Volume")
+	FName WarmFlag;
+
 protected:
 	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 
@@ -39,4 +44,7 @@ protected:
 
 	/** Players currently inside, so enter/exit counts never double up. */
 	TSet<TWeakObjectPtr<UBuzVitalsComponent>> Occupants;
+
+	/** Players currently counted as warmed by WarmFlag, so the fire count never leaks. */
+	TSet<TWeakObjectPtr<UBuzVitalsComponent>> Warmed;
 };

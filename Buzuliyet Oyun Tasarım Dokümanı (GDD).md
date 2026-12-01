@@ -367,6 +367,13 @@ Aşağıdaki metinler ilk taslaktır ve kasaba adı verilmediği için hiçbirin
 - **Ana menü:** Slogan "BİR GECEDE DONAN DÜNYA"; Devam et · Yeni oyun · Ayarlar · Çıkış. Duraklatma: DURAKLATILDI · Oyuna dön · Ayarlar · Son kayda dön · Ana menü · Çıkış.
 - **Eşya açıklamaları (Araz'ın sesiyle, çözüm öğretmez):** Mont "Kalın, eski bir mont. Rüzgârı keser."; kalın mont "Kaz tüyü dolgulu, ağır bir mont."; pantolon "Yün astarlı kalın pantolon."; eldiven "Yün eldiven. Parmaklarım bunlarsız uyuşuyor."; bere/bot "Bere ve kar botu."; çakmak "Eski bir çakmak. Gazı ne kadar kaldı, bilmiyorum."; odun "Kuru odun."; konserve "Donmuş bir konserve."; sıcak konserve "Sıcak konserve. Kokusu bile iyi geliyor."; boş kap "Boş bir kap."; karlı kap "Bir kap dolusu kar."; sıcak su "Buğusu tütüyor."; gaz ocağı "Küçük, katlanır bir gaz ocağı."; gaz tüpü "Gaz tüpü."; el radyosu "El radyosu. Hâlâ çekiyor."
 
+**Faz 6 metinleri (kullanıcı onayı 2026-12-02; metnin kaynağı `ST_UI`, satır anahtarı `DT_VoiceLines`)**
+
+- **Eşya açıklamaları:** sigorta "Yeni bir sigorta. Kutusunda hâlâ ambalajı var."; akü "Ağır bir akü. Şarjı bitmiş."; şarjlı akü "Ağır bir akü. Şarjlı; tutması bile iyi geliyor."; bıçak gövdesi "Kalın çelikten bir bıçak. Bir parçası eksik."; bağlantı pimi "Kalın bir pim. Bir yere oturması gerek."; buz kırıcı bıçak "Ağır ve keskin. Buzu kırmak için yapılmış."
+- **Etkileşim etiketleri:** "Sigortayı tak", "Şalteri aç", "Marş", "Şarja tak", "Aküyü al", "Tırman", "İçeri gir", "Zinciri çek", "Birleştir", "Tak".
+- **İç ses:** `Generator_FuseBlown` "Sigorta yanmış. Yenisi lazım." · `Generator_SwitchFirst` "Önce şalteri açmalıyım." · `Generator_Fail_1/2` "Tutmadı. Soğuktan olmalı." / "Bir daha deneyeyim." (yalnızca ilk 2-3 marş denemesinde) · `Generator_Running` "Çalıştı. Hastane artık ısınır." · `Hospital_NoPower` "Elektrik yok. Kapı açılmıyor." · `Charger_NoPower` "Şarj cihazında elektrik yok." · `Charger_Charging` "Şarj oluyor. Biraz beklemeliyim." · `Workshop_SideDoorLocked` "Kilitli. Başka bir yol lazım." · `Workshop_GarageFrozen` "Büyük kapı buzla kaynamış. İçeriden açılan bir yolu olmalı." · `Blade_NeedsPin` "Pimi eksik." · `Vehicle_BatteryFitted/FuelFitted/BladeFitted` "Akü yerinde." / "Yakıt tamam." / "Bıçak takıldı." · `Vehicle_Ready` "Hazır. Sıra çıkışta."
+- **Karar (2026-12-02):** Akü ve yakıt bidonu boş/dolu iki ayrı eşya (slot sayısı sabit). Levye, kriko ve kazma işleri bitince envanterden çıkar (parçalara slot açılır).
+
 **Faz 5 metinleri (kullanıcı onayı 2026-12-01; metnin kaynağı `ST_UI`, satır anahtarı `DT_VoiceLines`)**
 
 - **Yayın 3 (market girişi, kasaba sakini, telsiz):** `Radio_B3_1` "Meydandayız, kimse var mı?" · `Radio_B3_2` "Çıkış yolu hâlâ açık ama uzun sürmez..." (kesilir).
