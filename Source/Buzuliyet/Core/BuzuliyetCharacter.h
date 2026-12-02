@@ -122,4 +122,10 @@ protected:
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Input")
 	TObjectPtr<UInputAction> SecondaryInteractAction;
+
+	/** Switches the hand radio on or off (IA_Radio; found by path when the Blueprint leaves it empty). */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Input")
+	TObjectPtr<UInputAction> RadioAction;
+
+	void RadioPressed();
 };

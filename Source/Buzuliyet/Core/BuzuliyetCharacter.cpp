@@ -6,6 +6,7 @@
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "InputAction.h"
 #include "InputActionValue.h"
 #include "Camera/PlayerCameraManager.h"
 #include "Core/BuzuliyetGameState.h"
@@ -152,6 +153,14 @@ void ABuzuliyetCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInput
 		{
 			EnhancedInput->BindAction(LookAction, ETriggerEvent::Triggered, this, &ABuzuliyetCharacter::Look);
 		}
+		if (!RadioAction)
+		{
+			RadioAction = LoadObject<UInputAction>(nullptr, TEXT("/Game/Buzuliyet/Core/Input/IA_Radio.IA_Radio"), nullptr, LOAD_NoWarn);
+		}
+		if (RadioAction)
+		{
+			EnhancedInput->BindAction(RadioAction, ETriggerEvent::Started, this, &ABuzuliyetCharacter::RadioPressed);
+		}
 		if (SecondaryInteractAction)
 		{
 			EnhancedInput->BindAction(SecondaryInteractAction, ETriggerEvent::Started, this, &ABuzuliyetCharacter::SecondaryInteractPressed);
@@ -194,6 +203,11 @@ void ABuzuliyetCharacter::InteractReleased()
 void ABuzuliyetCharacter::SecondaryInteractPressed()
 {
 	Interaction->BeginSecondaryInteract();
+}
+
+void ABuzuliyetCharacter::RadioPressed()
+{
+	Narration->ToggleRadio();
 }
 
 void ABuzuliyetCharacter::HandleSleepDenied()

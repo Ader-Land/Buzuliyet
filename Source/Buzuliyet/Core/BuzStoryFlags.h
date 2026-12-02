@@ -30,4 +30,6 @@ namespace BuzStory
 	inline FName GarageOpen() { return FName(TEXT("GarageOpen")); }
 	/** All three parts are fitted to the vehicle: the game is ready for the finale. */
 	inline FName VehicleReady() { return FName(TEXT("VehicleReady")); }
+	/** The ice at the exit has been broken: the way out is open (set by the finale in Phase 8; plays radio broadcast 6). */
+	inline FName ExitOpen() { return FName(TEXT("ExitOpen")); }
 }

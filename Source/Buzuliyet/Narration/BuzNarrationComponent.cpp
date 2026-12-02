@@ -4,6 +4,10 @@
 
 #include "Buzuliyet.h"
 #include "Components/AudioComponent.h"
+#include "Core/BuzStoryFlags.h"
+#include "Core/BuzuliyetGameState.h"
+#include "Survival/BuzInventoryComponent.h"
+#include "Survival/BuzItemDefinition.h"
 #include "Engine/DataTable.h"
 #include "Camera/PlayerCameraManager.h"
 #include "Kismet/GameplayStatics.h"
@@ -17,6 +21,60 @@ UBuzNarrationComponent::UBuzNarrationComponent()
 	// GDD "Ilk 10 dakika": radio wakes Araz, the first thought is "where is everyone?", then the rest of broadcast 1.
 	WakeSequence = { TEXT("Radio_B1_1"), TEXT("Wake_WhereIsEveryone"), TEXT("Radio_B1_2"), TEXT("Radio_B1_3") };
 	ColdLine = TEXT("Cold_Feeling");
+	StormWarningLine = TEXT("Radio_B4_1");
+	ExitLine = TEXT("Radio_B6_1");
+}
+
+bool UBuzNarrationComponent::IsCarryingRadio() const
+{
+	const AActor* Owner = GetOwner();
+	const UBuzInventoryComponent* Inventory = Owner ? Owner->FindComponentByClass<UBuzInventoryComponent>() : nullptr;
+	return Inventory && RadioItem && Inventory->CountOf(RadioItem) > 0;
+}
+
+void UBuzNarrationComponent::ToggleRadio()
+{
+	if (!IsCarryingRadio())
+	{
+		return;
+	}
+	if (!bRadioOn)
+	{
+		bRadioOn = true;
+		UBuzAudioLibrary::PlayCue2D(this, TEXT("radio_on"));
+		return;
+	}
+	bRadioOn = false;
+	UBuzAudioLibrary::PlayCue2D(this, TEXT("radio_off"));
+
+	// switching off cuts the broadcast: the rest of its lines are dropped, the one on air ends now
+	if (VoiceLines)
+	{
+		Queue.RemoveAll([this](const FQueued& Item)
+		{
+			const FBuzVoiceLineRow* Row = VoiceLines->FindRow<FBuzVoiceLineRow>(Item.Id, TEXT("Narration"));
+			return Row && Row->Kind == EBuzVoiceKind::Radio;
+		});
+	}
+	if (bSpeaking && CurrentKind == EBuzVoiceKind::Radio)
+	{
+		if (VoiceAudio)
+		{
+			VoiceAudio->Stop();
+			VoiceAudio = nullptr;
+		}
+		LineRemaining = 0.f;
+		PendingGap = 0.f;
+	}
+}
+
+void UBuzNarrationComponent::HandleStoryFlag(FName Flag)
+{
+	if (Flag == BuzStory::ExitOpen())
+	{
+		bRadioOn = true;
+		QueueLine(ExitLine, true);
+	}
 }
 
 void UBuzNarrationComponent::BeginPlay()
@@ -31,6 +89,10 @@ void UBuzNarrationComponent::BeginPlay()
 	if (!RadioStaticSound)
 	{
 		RadioStaticSound = LoadObject<USoundBase>(nullptr, TEXT("/Game/Buzuliyet/Audio/SW_RadioStatic.SW_RadioStatic"), nullptr, LOAD_NoWarn);
+	}
+	if (!RadioItem)
+	{
+		RadioItem = LoadObject<UBuzItemDefinition>(nullptr, TEXT("/Game/Buzuliyet/Survival/Items/DA_Item_Radio.DA_Item_Radio"), nullptr, LOAD_NoWarn);
 	}
 	if (!VoiceLines)
 	{
@@ -137,6 +199,8 @@ void UBuzNarrationComponent::StartNext()
 		if (Row->Kind == EBuzVoiceKind::Radio)
 		{
 			Text = BuzText::Format(TEXT("Subtitle_Radio"), Text);
+			// a broadcast switches the radio on by itself, whatever the player did before
+			bRadioOn = true;
 		}
 		float Seconds = Row->Seconds;
 		if (Row->Kind == EBuzVoiceKind::Radio || Row->Kind == EBuzVoiceKind::Recording)
@@ -202,6 +266,27 @@ void UBuzNarrationComponent::FinishCurrent()
 void UBuzNarrationComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
 {
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
+
+	// broadcasts 4 and 6 hang on the world state; the game state may appear after BeginPlay, so the hooks are made here
+	if (ABuzuliyetGameState* State = GetWorld() ? GetWorld()->GetGameState<ABuzuliyetGameState>() : nullptr)
+	{
+		if (!bStoryBound)
+		{
+			bStoryBound = true;
+			State->OnStoryFlagSet.AddUniqueDynamic(this, &UBuzNarrationComponent::HandleStoryFlag);
+			if (State->HasStoryFlag(BuzStory::ExitOpen()))
+			{
+				HandleStoryFlag(BuzStory::ExitOpen());
+			}
+		}
+		// the first storm warning (about 30 s ahead) brings the evacuation call
+		if (!bStormLineQueued && !StormWarningLine.IsNone() && State->StormWarning01 > 0.02f)
+		{
+			bStormLineQueued = true;
+			bRadioOn = true;
+			QueueLine(StormWarningLine, true);
+		}
+	}
 
 	if (!bWakeQueued)
 	{

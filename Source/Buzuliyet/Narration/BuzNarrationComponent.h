@@ -6,6 +6,7 @@
 #include "BuzNarrationComponent.generated.h"
 
 class UAudioComponent;
+class UBuzItemDefinition;
 class UDataTable;
 class USoundBase;
 
@@ -43,6 +44,20 @@ public:
 
 	UFUNCTION(BlueprintPure, Category = "Narration")
 	bool HasPlayed(FName LineId) const { return Played.Contains(LineId); }
+
+	/**
+	 * The hand radio's switch (GDD: carried, can be switched off, switches itself on at the broadcast moments). Switching off cuts the broadcast
+	 * that is playing (its remaining lines are dropped); the next broadcast turns the radio on again by itself. Only works while the radio is carried.
+	 */
+	UFUNCTION(BlueprintCallable, Category = "Narration")
+	void ToggleRadio();
+
+	UFUNCTION(BlueprintPure, Category = "Narration")
+	bool IsRadioOn() const { return bRadioOn; }
+
+	/** True when Araz carries the hand radio. */
+	UFUNCTION(BlueprintPure, Category = "Narration")
+	bool IsCarryingRadio() const;
 
 	/** Subtitle of the current line (empty between lines). */
 	UFUNCTION(BlueprintPure, Category = "Narration")
@@ -98,7 +113,24 @@ public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Narration", meta = (ClampMin = "0.0", ClampMax = "1.0"))
 	float RadioStaticVolume = 0.35f;
 
+	/** Broadcast 4: queued once when the first storm warning starts (about 30 s before the storm). */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Narration")
+	FName StormWarningLine;
+
+	/** Broadcast 6: queued when the exit flag is set (the live rescue signal of the finale). */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Narration")
+	FName ExitLine;
+
 private:
+	UFUNCTION()
+	void HandleStoryFlag(FName Flag);
+
+	bool bRadioOn = true;
+	bool bStoryBound = false;
+	bool bStormLineQueued = false;
+	UPROPERTY(Transient)
+	TObjectPtr<UBuzItemDefinition> RadioItem;
+
 	float StaticVolumeNow(EBuzVoiceKind Kind) const;
 	float VoiceVolumeNow(EBuzVoiceKind Kind) const;
 	void StartNext();

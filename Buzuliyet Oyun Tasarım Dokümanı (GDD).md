@@ -290,6 +290,8 @@ Bu değerler prototipte ayarlanmak üzere ilk tahminlerdir. Ölçerler 0-100 ara
 5. Yayın 5: ailenin sesli mesajı bittikten sonra, evden çıkarken.
 6. Yayın 6: çıkıştaki buz kırıldıktan sonra, finalde.
 
+*Uygulama (Faz 7.D, 2026-12-02):* Radyo anahtarı R (gamepad: D-pad yukarı); yalnızca radyo taşınırken çalışır ve tık sesi çıkarır. Yayın çalarken kapatmak o yayını keser (kalan satırları düşer); sonraki yayın radyoyu kendiliğinden açar. Yayın 4 fırtına uyarısı başlayınca (`StormWarning01` > 0), Yayın 6 `ExitOpen` bayrağı set olunca çalar (bayrağı Faz 8'deki final set eder). Ekranda anahtar ipucu gösterilmez.
+
 **Aile yanılgısının kanıtları.** Araz'ın kapısının dışında buzlu yüzeyde ailenin donmuş el izleri vardır. Karda Araz'ın kapısından meydana, meydandan aile evinin ön kapısına giden net ayak izleri görülür; ailenin çıkışını gösteren izleri gece yağan kar örtmüştür. Aile evinin ön penceresinde, sokaktan görünen bir gaz lambası yanar; kapı açılınca lambanın yağının bitmek üzere olduğu görülür.
 
 **Fırtına ayrıntıları.** Rüzgar kasaba boyunca sabit bir yönden (batıdan doğuya) eser ve rüzgar itmesi bu yönde olur. Fırtınada radyo sesi yaklaşık %60 azalır ve cızırtı artar, adım sesleri rüzgarla boğulur, görüş yaklaşık 8 metreye düşer. Uyarı olarak fırtınadan 30 saniye önce rüzgar sesi artar. İlk fırtına oyunun yaklaşık 15. dakikasında gelir, sonrakiler yaklaşık 12 dakikada bir.
