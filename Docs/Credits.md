@@ -25,3 +25,13 @@ Jenerik metni önerisi: "Simgeler: Delapouite, Lorc, Guard13007 ve game-icons.ne
 OFL yazı tiplerinin oyunla birlikte dağıtılmasına izin verir; yazı tipi tek başına satılamaz. Lisans metni oyun dosyalarına eklenir.
 
 Tabela dokuları Blender'da Arial Bold ile PNG'ye basıldı; yazı tipi dosyası oyunla dağıtılmaz. Bu kullanımın lisansı Faz 9'da kontrol edilir; şüphe olursa tabelalar OFL bir yazı tipiyle (ör. Barlow SemiBold) yeniden basılır (`render_signs.py`).
+
+## Sesler
+
+| Kaynak | Lisans | Kullanım |
+| --- | --- | --- |
+| Kenney (kenney.nl): Impact Sounds, RPG Audio, Interface Sounds | CC0 1.0 (atıf zorunlu değil) | Adımlar (kar, ahşap, beton, merdiven), kapı, gıcırtı, darbe, eşya alma/bırakma, arayüz sesleri; dosya eşlemesi `Source_Art/Audio/convert_kenney.py`, ayrıntı `Source_Art/Audio/Downloaded/SOURCES.md` |
+| Freesound (dhallcomposer, SignatureSoundsOrg, BurghRecords, aleclubin, parkersenk, Vanalosswen, Vrymaa, HenKonen, ElevatorFan2020, ReadeOnly) | CC0 (atıf zorunlu değil) | Rüzgâr, kar yağışı, oda tonu, ağır nefes, titreme, buz çatırtısı, ateş, jeneratör, traktör rölantisi; ayrıntı `Source_Art/Audio/Downloaded/SOURCES.md` |
+| Kendi sentezimiz (`Source_Art/Audio/synth_ambience.py`) | Atıf gerekmez | Sakin nefes ve kalan yer tutucular |
+
+Jenerik önerisi: "Ses efektleri: Kenney ve Freesound katkıcıları (CC0)".

@@ -126,15 +126,15 @@ UAudioComponent* UBuzAudioLibrary::StartLoop(const UObject* WorldContext, FName 
 	return Loop;
 }
 
-void UBuzAudioLibrary::RefreshLoop(const UObject* WorldContext, UAudioComponent* Loop, FName CueName, float Scale, float FadeSeconds)
+float UBuzAudioLibrary::RefreshLoop(const UObject* WorldContext, UAudioComponent* Loop, FName CueName, float Scale, float FadeSeconds)
 {
 	const FBuzSoundCue* Cue = FindCue(CueName);
 	if (!Loop || !Cue)
 	{
-		return;
+		return 0.f;
 	}
-	const float Volume = ComputeVolume(WorldContext, *Cue, Scale);
-	Loop->AdjustVolume(FadeSeconds, FMath::Max(Volume, 0.f));
+	const float Volume = FMath::Max(ComputeVolume(WorldContext, *Cue, Scale), 0.f);
+	Loop->AdjustVolume(FadeSeconds, Volume);
 	if (Cue->bMuffledIndoors)
 	{
 		const bool bIndoors = IsListenerIndoors(WorldContext);
@@ -144,4 +144,5 @@ void UBuzAudioLibrary::RefreshLoop(const UObject* WorldContext, UAudioComponent*
 			Loop->SetLowPassFilterFrequency(UBuzAudioSettings::Get()->IndoorLowPassHz);
 		}
 	}
+	return Volume;
 }

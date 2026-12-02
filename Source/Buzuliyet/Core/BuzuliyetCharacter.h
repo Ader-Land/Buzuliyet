@@ -11,6 +11,7 @@ class UBuzFPArmsComponent;
 class UBuzHintComponent;
 class UBuzInteractionComponent;
 class UBuzInventoryComponent;
+class UBuzAmbienceComponent;
 class UBuzNarrationComponent;
 class UBuzSleepComponent;
 class UBuzSurvivalSettings;
@@ -37,6 +38,7 @@ public:
 	UBuzHintComponent* GetHints() const { return Hints; }
 	UBuzFeedbackComponent* GetFeedback() const { return Feedback; }
 	UBuzNarrationComponent* GetNarration() const { return Narration; }
+	UBuzAmbienceComponent* GetAmbience() const { return Ambience; }
 	const UInputAction* GetInteractAction() const { return InteractAction; }
 	const UInputAction* GetSecondaryInteractAction() const { return SecondaryInteractAction; }
 
@@ -95,6 +97,9 @@ protected:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Narration")
 	TObjectPtr<UBuzNarrationComponent> Narration;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Audio")
+	TObjectPtr<UBuzAmbienceComponent> Ambience;
 
 	/** Tunable survival numbers (DA_SurvivalSettings). */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Survival")

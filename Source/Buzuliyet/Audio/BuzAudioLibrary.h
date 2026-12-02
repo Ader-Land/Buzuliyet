@@ -42,9 +42,9 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Audio", meta = (WorldContext = "WorldContext"))
 	static UAudioComponent* StartLoop(const UObject* WorldContext, FName CueName);
 
-	/** Sets the loop's level to the cue and category level times Scale, with the storm and indoor behaviour of the cue. */
+	/** Sets the loop's level to the cue and category level times Scale, with the storm and indoor behaviour of the cue; returns the level set (0 for an unknown cue). */
 	UFUNCTION(BlueprintCallable, Category = "Audio", meta = (WorldContext = "WorldContext"))
-	static void RefreshLoop(const UObject* WorldContext, UAudioComponent* Loop, FName CueName, float Scale = 1.f, float FadeSeconds = 0.25f);
+	static float RefreshLoop(const UObject* WorldContext, UAudioComponent* Loop, FName CueName, float Scale = 1.f, float FadeSeconds = 0.25f);
 
 	/** Level (before the cue's own) a sound of this kind should have right now: category level, storm muffle of muffled cues. */
 	static float ComputeVolume(const UObject* WorldContext, const FBuzSoundCue& Cue, float VolumeScale);
