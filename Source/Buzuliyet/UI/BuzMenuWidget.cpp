@@ -1,5 +1,6 @@
 #include "UI/BuzMenuWidget.h"
 
+#include "Audio/BuzAudioLibrary.h"
 #include "Blueprint/WidgetTree.h"
 #include "Components/HorizontalBox.h"
 #include "Components/HorizontalBoxSlot.h"
@@ -114,6 +115,10 @@ void UBuzMenuWidget::Select(int32 Index)
 	{
 		return;
 	}
+	if (Index != Selected)
+	{
+		UBuzAudioLibrary::PlayCue2D(this, TEXT("ui_select"));
+	}
 	Selected = Index;
 	for (int32 I = 0; I < Entries.Num(); ++I)
 	{
@@ -196,6 +201,7 @@ void UBuzMenuWidget::HandleSettingsClosed()
 
 void UBuzMenuWidget::Activate(EBuzMenuAction Action)
 {
+	UBuzAudioLibrary::PlayCue2D(this, TEXT("ui_click"));
 	UBuzGameInstance* GI = Cast<UBuzGameInstance>(GetGameInstance());
 	ABuzuliyetPlayerController* PC = Cast<ABuzuliyetPlayerController>(GetOwningPlayer());
 	switch (Action)

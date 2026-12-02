@@ -55,4 +55,6 @@ private:
 	void Apply();
 
 	float Progress = 0.f;
+	/** Seconds until the next chain rattle while the pull is held. */
+	float ChainSoundTimer = 0.f;
 };

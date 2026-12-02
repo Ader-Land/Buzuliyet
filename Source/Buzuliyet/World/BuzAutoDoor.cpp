@@ -1,5 +1,6 @@
 #include "World/BuzAutoDoor.h"
 
+#include "Audio/BuzAudioLibrary.h"
 #include "Components/StaticMeshComponent.h"
 #include "Core/BuzuliyetCharacter.h"
 #include "Core/BuzuliyetGameState.h"
@@ -93,6 +94,11 @@ void ABuzAutoDoor::Tick(float DeltaSeconds)
 	const float Target = bWantOpen ? 1.f : 0.f;
 	if (!FMath::IsNearlyEqual(OpenAlpha, Target))
 	{
+		if (!FMath::IsNearlyEqual(AnnouncedTarget, Target))
+		{
+			AnnouncedTarget = Target;
+			UBuzAudioLibrary::PlayCue(this, TEXT("auto_door"), GetActorLocation() + FVector(0.f, 0.f, 100.f));
+		}
 		const float Speed = SlideSpeed / FMath::Max(OpeningWidth * 0.5f, 1.f);
 		OpenAlpha = FMath::FInterpConstantTo(OpenAlpha, Target, DeltaSeconds, Speed);
 		ApplyLeaves();

@@ -6,6 +6,7 @@
 #include "Save/BuzSaveable.h"
 #include "BuzFireSource.generated.h"
 
+class UAudioComponent;
 class UBuzItemDefinition;
 class UBuzVitalsComponent;
 class UMaterialInstanceDynamic;
@@ -141,6 +142,10 @@ protected:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Fire")
 	TObjectPtr<UPointLightComponent> FlameLight;
+
+	/** The crackling loop while the fire burns (cue "fire_loop"); created on first light, silenced when it dies. */
+	UPROPERTY(Transient)
+	TObjectPtr<UAudioComponent> FireLoop;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Fire", meta = (ClampMin = "0.0"))
 	float FuelSeconds = 0.f;

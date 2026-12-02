@@ -1,5 +1,6 @@
 #include "World/BuzFuelTank.h"
 
+#include "Audio/BuzAudioLibrary.h"
 #include "Components/StaticMeshComponent.h"
 #include "Core/BuzuliyetCharacter.h"
 #include "Engine/StaticMesh.h"
@@ -92,6 +93,7 @@ void ABuzFuelTank::Interact_Implementation(AActor* Interactor)
 	// a swap, so it always fits even with a full inventory
 	Inventory->RemoveItem(EmptyCan, 1);
 	Inventory->AddItem(FullCan, 1);
+	UBuzAudioLibrary::PlayCue(this, TEXT("fuel_pour"), GetActorLocation());
 	bDrained = true;
 }
 

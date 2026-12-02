@@ -1,5 +1,6 @@
 #include "World/BuzGarageChain.h"
 
+#include "Audio/BuzAudioLibrary.h"
 #include "Components/StaticMeshComponent.h"
 #include "Core/BuzStoryFlags.h"
 #include "Core/BuzuliyetGameState.h"
@@ -78,12 +79,20 @@ void ABuzGarageChain::OnHoldTick_Implementation(AActor* Interactor, float DeltaS
 {
 	Progress = FMath::Min(Progress + DeltaSeconds / PullSeconds, 0.995f);
 	Apply();
+	// the chain rattles through the hold
+	ChainSoundTimer -= DeltaSeconds;
+	if (ChainSoundTimer <= 0.f)
+	{
+		ChainSoundTimer = 0.55f;
+		UBuzAudioLibrary::PlayCue(this, TEXT("metal_clunk"), GetActorLocation(), 0.7f);
+	}
 }
 
 void ABuzGarageChain::Interact_Implementation(AActor* Interactor)
 {
 	Progress = 1.f;
 	Apply();
+	UBuzAudioLibrary::PlayCue(this, TEXT("metal_heavy"), GetActorLocation());
 	if (ABuzuliyetGameState* GameState = GetWorld() ? GetWorld()->GetGameState<ABuzuliyetGameState>() : nullptr)
 	{
 		GameState->SetStoryFlag(BuzStory::GarageOpen());

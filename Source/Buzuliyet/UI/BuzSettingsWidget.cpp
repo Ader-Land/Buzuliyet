@@ -1,5 +1,6 @@
 #include "UI/BuzSettingsWidget.h"
 
+#include "Audio/BuzAudioLibrary.h"
 #include "Blueprint/WidgetTree.h"
 #include "Components/Border.h"
 #include "Components/ButtonSlot.h"
@@ -221,7 +222,11 @@ void UBuzSettingsWidget::RefreshRows()
 
 void UBuzSettingsWidget::Select(int32 Row)
 {
-	Selected = FMath::Clamp(Row, 0, Rows.Num() - 1);
+	if (FMath::Clamp(Row, 0, Rows.Num() - 1) != Selected)
+	{
+		UBuzAudioLibrary::PlayCue2D(this, TEXT("ui_select"));
+	}
+	Selected =FMath::Clamp(Row, 0, Rows.Num() - 1);
 	RefreshRows();
 }
 
@@ -232,7 +237,12 @@ void UBuzSettingsWidget::Change(int32 Row, int32 Delta)
 		return;
 	}
 	const FRow& R = Rows[Row];
-	SetValue(R.Setting, FMath::Clamp(GetValue(R.Setting) + Delta, R.Min, R.Max));
+	const int32 Before = GetValue(R.Setting);
+	SetValue(R.Setting, FMath::Clamp(Before + Delta, R.Min, R.Max));
+	if (GetValue(R.Setting) != Before)
+	{
+		UBuzAudioLibrary::PlayCue2D(this, TEXT("ui_click"));
+	}
 	Select(Row);
 }
 
@@ -263,6 +273,7 @@ void UBuzSettingsWidget::Close()
 	{
 		S->SaveSettings();
 	}
+	UBuzAudioLibrary::PlayCue2D(this, TEXT("ui_back"));
 	RemoveFromParent();
 	OnClosed.Broadcast();
 }

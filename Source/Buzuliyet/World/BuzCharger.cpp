@@ -1,5 +1,7 @@
 #include "World/BuzCharger.h"
 
+#include "Audio/BuzAudioLibrary.h"
+#include "Components/AudioComponent.h"
 #include "Components/PointLightComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Core/BuzStoryFlags.h"
@@ -108,7 +110,20 @@ void ABuzCharger::Say(AActor* Interactor, FName Line) const
 void ABuzCharger::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
-	if (!bHasBattery || bDone || !IsPowered())
+	const bool bCharging = bHasBattery && !bDone && IsPowered();
+	if (bCharging != bHumOn)
+	{
+		bHumOn = bCharging;
+		if (bHumOn && !HumLoop)
+		{
+			HumLoop = UBuzAudioLibrary::StartLoopAttached(this, TEXT("charger_hum"), GetRootComponent());
+		}
+		if (HumLoop)
+		{
+			UBuzAudioLibrary::RefreshLoop(this, HumLoop, TEXT("charger_hum"), bHumOn ? 1.f : 0.f, 0.8f);
+		}
+	}
+	if (!bCharging)
 	{
 		return;
 	}
@@ -118,6 +133,12 @@ void ABuzCharger::Tick(float DeltaSeconds)
 		Charged = ChargeSeconds;
 		bDone = true;
 		ApplyState();
+		bHumOn = false;
+		if (HumLoop)
+		{
+			UBuzAudioLibrary::RefreshLoop(this, HumLoop, TEXT("charger_hum"), 0.f, 0.8f);
+		}
+		UBuzAudioLibrary::PlayCue(this, TEXT("ui_confirm"), GetActorLocation());
 	}
 }
 
@@ -189,6 +210,7 @@ void ABuzCharger::Interact_Implementation(AActor* Interactor)
 		return;
 	}
 	Inventory->RemoveItem(FlatBattery, 1);
+	UBuzAudioLibrary::PlayCue(this, TEXT("part_fit"), GetActorLocation());
 	bHasBattery = true;
 	bDone = false;
 	Charged = 0.f;

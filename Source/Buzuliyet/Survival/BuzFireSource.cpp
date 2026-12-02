@@ -1,5 +1,7 @@
 #include "Survival/BuzFireSource.h"
 
+#include "Audio/BuzAudioLibrary.h"
+#include "Components/AudioComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Core/BuzuliyetGameState.h"
 #include "Components/PointLightComponent.h"
@@ -221,6 +223,14 @@ void ABuzFireSource::SetBurning(bool bNewBurning)
 	}
 	bBurning = bNewBurning;
 	FlameLight->SetVisibility(bBurning);
+	if (bBurning && !FireLoop)
+	{
+		FireLoop = UBuzAudioLibrary::StartLoopAttached(this, TEXT("fire_loop"), Mesh);
+	}
+	if (FireLoop)
+	{
+		UBuzAudioLibrary::RefreshLoop(this, FireLoop, TEXT("fire_loop"), bBurning ? 1.f : 0.f, bBurning ? 0.6f : 1.2f);
+	}
 	if (!bBurning)
 	{
 		FlameLight->SetIntensity(RestIntensity);

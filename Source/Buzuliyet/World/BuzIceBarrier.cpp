@@ -1,5 +1,6 @@
 #include "World/BuzIceBarrier.h"
 
+#include "Audio/BuzAudioLibrary.h"
 #include "Components/StaticMeshComponent.h"
 #include "Core/BuzuliyetCharacter.h"
 #include "Core/BuzuliyetGameState.h"
@@ -113,6 +114,7 @@ void ABuzIceBarrier::Interact_Implementation(AActor* Interactor)
 		return;
 	}
 	Open();
+	UBuzAudioLibrary::PlayCue(this, TEXT("ice_smash"), GetActorLocation());
 	if (bConsumeTool)
 	{
 		if (const ABuzuliyetCharacter* Character = Cast<ABuzuliyetCharacter>(Interactor))

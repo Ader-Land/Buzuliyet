@@ -1,5 +1,6 @@
 #include "World/BuzDoor.h"
 
+#include "Audio/BuzAudioLibrary.h"
 #include "Core/BuzuliyetCharacter.h"
 #include "Narration/BuzNarrationComponent.h"
 
@@ -50,6 +51,7 @@ void ABuzDoor::Open(AActor* FromActor)
 	bOpen = true;
 	TargetYaw = OpenAngleDegrees * SwingSign;
 	SetActorTickEnabled(true);
+	UBuzAudioLibrary::PlayCue(this, TEXT("door_open"), GetActorLocation());
 }
 
 void ABuzDoor::Close()
@@ -61,6 +63,7 @@ void ABuzDoor::Close()
 	bOpen = false;
 	TargetYaw = 0.f;
 	SetActorTickEnabled(true);
+	UBuzAudioLibrary::PlayCue(this, TEXT("door_close"), GetActorLocation());
 }
 
 void ABuzDoor::Tick(float DeltaSeconds)
@@ -102,6 +105,7 @@ void ABuzDoor::Interact_Implementation(AActor* Interactor)
 	}
 	else if (!LockedLine.IsNone())
 	{
+		UBuzAudioLibrary::PlayCue(this, TEXT("door_locked"), GetActorLocation());
 		const ABuzuliyetCharacter* Character = Cast<ABuzuliyetCharacter>(Interactor);
 		UBuzNarrationComponent* Narration = Character ? Character->GetNarration() : nullptr;
 		if (Narration && !Narration->IsSpeaking())

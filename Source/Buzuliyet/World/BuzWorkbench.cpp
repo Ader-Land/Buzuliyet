@@ -1,5 +1,6 @@
 #include "World/BuzWorkbench.h"
 
+#include "Audio/BuzAudioLibrary.h"
 #include "Components/BoxComponent.h"
 #include "Core/BuzStoryFlags.h"
 #include "Core/BuzuliyetCharacter.h"
@@ -74,6 +75,7 @@ void ABuzWorkbench::Interact_Implementation(AActor* Interactor)
 	Inventory->RemoveItem(BladeBody, 1);
 	Inventory->RemoveItem(BladePin, 1);
 	Inventory->AddItem(Blade, 1);
+	UBuzAudioLibrary::PlayCue(this, TEXT("metal_clunk"), GetActorLocation());
 	if (ABuzuliyetGameState* GameState = GetWorld() ? GetWorld()->GetGameState<ABuzuliyetGameState>() : nullptr)
 	{
 		GameState->SetStoryFlag(BuzStory::BladeAssembled());

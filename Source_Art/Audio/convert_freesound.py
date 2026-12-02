@@ -60,13 +60,20 @@ def windows(data, count, seconds):
 
 
 write('Wind_Calm', loop(load('697217'), 40))
-write('Wind_Storm', loop(load('875997'), 38))
+if glob.glob(os.path.join(raw, '875997__*')):  # the original WAVs were deleted after conversion (size); the converted files stay
+    write('Wind_Storm', loop(load('875997'), 38))
 write('Snowfall', loop(load('551118'), 45))
-write('RoomTone_Indoor', loop(load('641306'), 40))
+if glob.glob(os.path.join(raw, '641306__*')):
+    write('RoomTone_Indoor', loop(load('641306'), 40))
 write('Breath_Heavy', loop(load('452698'), 13))
 write('Shiver', loop(load('641217'), 10, 1.0))
 write('Fire_Loop', loop(load('797669'), 60))
 write('Generator_Run', loop(load('876887'), 50))
 write('Tractor_Idle', loop(load('186939'), 5, 0.6))
+write('Charger_Hum', loop(load('677736'), 30))
+write('Consume_Drink', load('517173')[:int(5.5 * RATE)])
+write('Consume_Food', load('235905')[:int(4.5 * RATE)])
+write('Fuel_Pour', load('336386')[:int(6.0 * RATE)])
+write('Auto_Door', load('369500'))
 for i, seg in enumerate(windows(load('735401'), 4, 3.5)):
     write('IceCreak_%02d' % (i + 1), seg)

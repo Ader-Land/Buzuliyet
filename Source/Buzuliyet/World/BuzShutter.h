@@ -114,6 +114,8 @@ private:
 	bool bIceBroken = false;
 	bool bOpen = false;
 	float LiftProgress = 0.f;
+	/** Seconds until the next jack clunk while the lift is held. */
+	float JackSoundTimer = 0.f;
 	bool bEntered = false;
 	float EntryTimer = 0.f;
 };

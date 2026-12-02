@@ -26,6 +26,11 @@ Giriş yapılmış hesapla Freesound'dan alındı (3 Aralık 2026); hepsi "Creat
 | 797669 | Sauna fireplace loop | HenKonen | Fire_Loop | HQ önizleme OGG |
 | 876887 | Standby Generator Loop | ElevatorFan2020 | Generator_Run | HQ önizleme OGG |
 | 186939 | engine2_idle_loop | ReadeOnly | Tractor_Idle (traktör yer tutucusu) | HQ önizleme OGG |
+| 677736 | Transformer buzz | logant547 | Charger_Hum | HQ önizleme OGG |
+| 517173 | Drinking.wav | craigglenday | Consume_Drink | HQ önizleme OGG |
+| 235905 | Eating a Toastie.wav | squashy555 | Consume_Food | HQ önizleme OGG |
+| 336386 | Pouring_Water_04.wav | moai15 | Fuel_Pour | HQ önizleme OGG |
+| 369500 | Automatic Door.wav | Stroms | Auto_Door | HQ önizleme OGG |
 
 Not: Çoğu dosya Freesound'un HQ önizlemesidir (OGG, yaklaşık 128 kbps); orijinal indirme, çapraz alan yönlendirmesi yüzünden otomatik alınamadı. Döngüler 4-60 sn'ye kırpılıp sonu başına eşit güçte çapraz geçişle bağlandı. Sayfa adresi: `https://freesound.org/people/<yazar>/sounds/<no>/`.
 

@@ -66,4 +66,6 @@ private:
 	void LoadMeshes();
 
 	float OpenAlpha = 0.f;
+	/** The slide target last announced with a sound, so a sound plays once per opening and per closing. */
+	float AnnouncedTarget = 0.f;
 };

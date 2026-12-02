@@ -1,5 +1,7 @@
 #include "World/BuzGenerator.h"
 
+#include "Audio/BuzAudioLibrary.h"
+#include "Components/AudioComponent.h"
 #include "Components/BoxComponent.h"
 #include "Components/PointLightComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -95,6 +97,14 @@ void ABuzGenerator::ApplyState()
 	else
 	{
 		IndicatorLight->SetVisibility(false);
+		if (bRunning && !RunLoop)
+		{
+			RunLoop = UBuzAudioLibrary::StartLoopAttached(this, TEXT("generator_run"), GetRootComponent());
+		}
+		if (RunLoop)
+		{
+			UBuzAudioLibrary::RefreshLoop(this, RunLoop, TEXT("generator_run"), bRunning ? 1.f : 0.f, 1.5f);
+		}
 	}
 }
 
@@ -185,10 +195,12 @@ void ABuzGenerator::Interact_Implementation(AActor* Interactor)
 			}
 			bFuseFitted = true;
 			LoadMeshes();
+			UBuzAudioLibrary::PlayCue(this, TEXT("part_fit"), GetActorLocation());
 		}
 		else
 		{
 			bSwitchOn = true;
+			UBuzAudioLibrary::PlayCue(this, TEXT("metal_clunk"), GetActorLocation());
 		}
 		ApplyState();
 		return;
@@ -209,6 +221,8 @@ void ABuzGenerator::Interact_Implementation(AActor* Interactor)
 	++Attempts;
 	if (Attempts < RequiredAttempts)
 	{
+		// a cough of the starter that does not catch
+		UBuzAudioLibrary::PlayCue(this, TEXT("metal_heavy"), GetActorLocation(), 0.6f);
 		Say(Interactor, Attempts == 1 ? TEXT("Generator_Fail_1") : TEXT("Generator_Fail_2"));
 		return;
 	}

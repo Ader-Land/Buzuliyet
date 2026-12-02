@@ -1,5 +1,6 @@
 #include "World/BuzFrozenDoor.h"
 
+#include "Audio/BuzAudioLibrary.h"
 #include "Components/StaticMeshComponent.h"
 #include "Core/BuzuliyetCharacter.h"
 #include "Core/BuzuliyetGameState.h"
@@ -262,6 +263,7 @@ void ABuzFrozenDoor::FinishThaw()
 	bMelting = false;
 	bFrozen = false;
 	ApplyIceScale(0.f);
+	UBuzAudioLibrary::PlayCue(this, TEXT("ice_smash"), GetActorLocation(), 0.6f);
 	SetLocked(false);
 	if (!FlagOnOpen.IsNone())
 	{

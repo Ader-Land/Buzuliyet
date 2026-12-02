@@ -42,6 +42,10 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Audio", meta = (WorldContext = "WorldContext"))
 	static UAudioComponent* StartLoop(const UObject* WorldContext, FName CueName);
 
+	/** Like StartLoop, but a 3D loop riding on a component (a fire, a running engine); fades with distance through the default attenuation. */
+	UFUNCTION(BlueprintCallable, Category = "Audio", meta = (WorldContext = "WorldContext"))
+	static UAudioComponent* StartLoopAttached(const UObject* WorldContext, FName CueName, USceneComponent* Parent);
+
 	/** Sets the loop's level to the cue and category level times Scale, with the storm and indoor behaviour of the cue; returns the level set (0 for an unknown cue). */
 	UFUNCTION(BlueprintCallable, Category = "Audio", meta = (WorldContext = "WorldContext"))
 	static float RefreshLoop(const UObject* WorldContext, UAudioComponent* Loop, FName CueName, float Scale = 1.f, float FadeSeconds = 0.25f);

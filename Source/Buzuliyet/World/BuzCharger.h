@@ -6,6 +6,7 @@
 #include "Save/BuzSaveable.h"
 #include "BuzCharger.generated.h"
 
+class UAudioComponent;
 class UBuzItemDefinition;
 class UPointLightComponent;
 class UStaticMeshComponent;
@@ -80,4 +81,9 @@ private:
 	bool bHasBattery = false;
 	bool bDone = false;
 	float Charged = 0.f;
+
+	/** The hum while a battery is really charging (cue "charger_hum"); silent otherwise. */
+	UPROPERTY(Transient)
+	TObjectPtr<UAudioComponent> HumLoop;
+	bool bHumOn = false;
 };

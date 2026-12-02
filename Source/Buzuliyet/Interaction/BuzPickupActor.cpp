@@ -1,5 +1,6 @@
 #include "Interaction/BuzPickupActor.h"
 
+#include "Audio/BuzAudioLibrary.h"
 #include "Components/StaticMeshComponent.h"
 #include "Core/BuzuliyetGameState.h"
 #include "Engine/StaticMesh.h"
@@ -77,6 +78,10 @@ void ABuzPickupActor::Interact_Implementation(AActor* Interactor)
 		Taken = Inventory->AddItem(Item, Count);
 	}
 	Count -= Taken;
+	if (Taken > 0)
+	{
+		UBuzAudioLibrary::PlayCue(this, TEXT("pickup"), GetActorLocation());
+	}
 	if (Taken > 0 && !FlagOnPickup.IsNone())
 	{
 		if (ABuzuliyetGameState* GameState = GetWorld() ? GetWorld()->GetGameState<ABuzuliyetGameState>() : nullptr)

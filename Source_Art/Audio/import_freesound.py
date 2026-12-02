@@ -4,7 +4,7 @@ import unreal, os, glob
 
 ROOT = r"C:\Users\Windows\Documents\Unreal Projects\Buzuliyet\Source_Art\Audio\Downloaded\Freesound\Wav"
 DST = '/Game/Buzuliyet/Audio/Ambience'
-LOOPS = ('Wind_', 'Snowfall', 'RoomTone', 'Breath_', 'Shiver', 'Fire_Loop', 'Generator_Run', 'Tractor_Idle')
+LOOPS = ('Wind_', 'Snowfall', 'RoomTone', 'Breath_', 'Shiver', 'Fire_Loop', 'Generator_Run', 'Tractor_Idle', 'Charger_Hum')
 tools = unreal.AssetToolsHelpers.get_asset_tools()
 lib = unreal.EditorAssetLibrary
 
@@ -32,6 +32,11 @@ NEW = {
     'fire_loop': ('Fire_Loop', C.EFFECTS, 0.7, 1.0, 1.0, True, False, False),
     'generator_run': ('Generator_Run', C.EFFECTS, 0.8, 1.0, 1.0, True, False, False),
     'tractor_idle': ('Tractor_Idle', C.EFFECTS, 0.8, 1.0, 1.0, True, False, False),
+    'charger_hum': ('Charger_Hum', C.EFFECTS, 0.5, 1.0, 1.0, True, False, False),
+    'consume_drink': ('Consume_Drink', C.EFFECTS, 0.7, 1.0, 1.0, False, False, False),
+    'consume_food': ('Consume_Food', C.EFFECTS, 0.7, 1.0, 1.0, False, False, False),
+    'fuel_pour': ('Fuel_Pour', C.EFFECTS, 0.8, 1.0, 1.0, True, False, False),
+    'auto_door': ('Auto_Door', C.EFFECTS, 0.8, 0.95, 1.05, True, False, False),
 }
 da = unreal.load_asset('/Game/Buzuliyet/Audio/DA_AudioSettings')
 cues = {str(k): v for k, v in da.get_editor_property('cues').items()}  # keys come back as FName; plain strings would add duplicates

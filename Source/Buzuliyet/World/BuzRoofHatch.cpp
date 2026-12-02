@@ -1,5 +1,6 @@
 #include "World/BuzRoofHatch.h"
 
+#include "Audio/BuzAudioLibrary.h"
 #include "Camera/PlayerCameraManager.h"
 #include "Components/StaticMeshComponent.h"
 #include "Core/BuzuliyetCharacter.h"
@@ -60,6 +61,7 @@ void ABuzRoofHatch::Interact_Implementation(AActor* Interactor)
 		return;
 	}
 	Entering = Character;
+	UBuzAudioLibrary::PlayCue(this, TEXT("metal_heavy"), GetActorLocation(), 0.7f);
 	if (APlayerController* PC = Cast<APlayerController>(Character->GetController()))
 	{
 		PC->SetIgnoreMoveInput(true);

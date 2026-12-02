@@ -1,5 +1,6 @@
 #include "World/BuzShutter.h"
 
+#include "Audio/BuzAudioLibrary.h"
 #include "Components/BoxComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Core/BuzStoryFlags.h"
@@ -148,6 +149,13 @@ void ABuzShutter::OnHoldTick_Implementation(AActor* Interactor, float DeltaSecon
 	{
 		LiftProgress = FMath::Min(LiftProgress + DeltaSeconds / LiftSeconds, 0.995f);
 		ApplyState();
+		// the jack pumps: a clunk every beat of the hold
+		JackSoundTimer -= DeltaSeconds;
+		if (JackSoundTimer <= 0.f)
+		{
+			JackSoundTimer = 0.7f;
+			UBuzAudioLibrary::PlayCue(this, TEXT("metal_clunk"), GetActorLocation(), 0.8f);
+		}
 	}
 }
 
@@ -176,6 +184,7 @@ void ABuzShutter::Interact_Implementation(AActor* Interactor)
 		}
 		bIceBroken = true;
 		ApplyState();
+		UBuzAudioLibrary::PlayCue(this, TEXT("ice_smash"), GetActorLocation());
 		ConsumeTool(Interactor, BreakItem);
 		return;
 	}
@@ -192,6 +201,7 @@ void ABuzShutter::OpenFully(AActor* Interactor)
 	bOpen = true;
 	LiftProgress = 1.f;
 	ApplyState();
+	UBuzAudioLibrary::PlayCue(this, TEXT("metal_heavy"), GetActorLocation());
 	ConsumeTool(Interactor, LiftItem);
 	if (ABuzuliyetGameState* GameState = GetWorld() ? GetWorld()->GetGameState<ABuzuliyetGameState>() : nullptr)
 	{

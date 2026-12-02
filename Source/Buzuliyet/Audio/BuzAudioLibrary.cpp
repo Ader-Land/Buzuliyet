@@ -1,5 +1,6 @@
 #include "Audio/BuzAudioLibrary.h"
 
+#include "Buzuliyet.h"
 #include "Components/AudioComponent.h"
 #include "Core/BuzGameUserSettings.h"
 #include "Core/BuzuliyetGameState.h"
@@ -84,6 +85,8 @@ UAudioComponent* UBuzAudioLibrary::PlayCue(const UObject* WorldContext, FName Cu
 	}
 	const float Pitch = FMath::FRandRange(Cue->PitchMin, FMath::Max(Cue->PitchMax, Cue->PitchMin));
 	const float Volume = ComputeVolume(WorldContext, *Cue, VolumeScale);
+	// "Log LogBuzuliyet Verbose" turns the cue trace on for tests
+	UE_LOG(LogBuzuliyet, Verbose, TEXT("PlayCue %s (%s) volume %.2f"), *CueName.ToString(), *Sound->GetName(), Volume);
 	UAudioComponent* Played = nullptr;
 	if (Cue->bSpatial)
 	{
@@ -110,7 +113,9 @@ UAudioComponent* UBuzAudioLibrary::PlayCue2D(const UObject* WorldContext, FName 
 		return nullptr;
 	}
 	const float Pitch = FMath::FRandRange(Cue->PitchMin, FMath::Max(Cue->PitchMax, Cue->PitchMin));
-	return UGameplayStatics::SpawnSound2D(WorldContext, Sound, ComputeVolume(WorldContext, *Cue, VolumeScale), Pitch);
+	const float Volume = ComputeVolume(WorldContext, *Cue, VolumeScale);
+	UE_LOG(LogBuzuliyet, Verbose, TEXT("PlayCue2D %s (%s) volume %.2f"), *CueName.ToString(), *Sound->GetName(), Volume);
+	return UGameplayStatics::SpawnSound2D(WorldContext, Sound, Volume, Pitch);
 }
 
 UAudioComponent* UBuzAudioLibrary::StartLoop(const UObject* WorldContext, FName CueName)
@@ -124,6 +129,18 @@ UAudioComponent* UBuzAudioLibrary::StartLoop(const UObject* WorldContext, FName 
 	// persistent: kept alive when it is silent so the level can follow the weather without restarting the loop
 	UAudioComponent* Loop = UGameplayStatics::SpawnSound2D(WorldContext, Sound, 0.f, 1.f, 0.f, nullptr, true, false);
 	return Loop;
+}
+
+UAudioComponent* UBuzAudioLibrary::StartLoopAttached(const UObject* WorldContext, FName CueName, USceneComponent* Parent)
+{
+	const FBuzSoundCue* Cue = FindCue(CueName);
+	USoundBase* Sound = Cue ? PickSound(*Cue) : nullptr;
+	if (!Cue || !Sound || !Parent)
+	{
+		return nullptr;
+	}
+	return UGameplayStatics::SpawnSoundAttached(Sound, Parent, NAME_None, FVector::ZeroVector, EAttachLocation::KeepRelativeOffset, false, 0.f, 1.f, 0.f,
+		UBuzAudioSettings::Get()->DefaultAttenuation, nullptr, false);
 }
 
 float UBuzAudioLibrary::RefreshLoop(const UObject* WorldContext, UAudioComponent* Loop, FName CueName, float Scale, float FadeSeconds)

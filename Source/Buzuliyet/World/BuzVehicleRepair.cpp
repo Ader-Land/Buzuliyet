@@ -1,5 +1,6 @@
 #include "World/BuzVehicleRepair.h"
 
+#include "Audio/BuzAudioLibrary.h"
 #include "Components/StaticMeshComponent.h"
 #include "Core/BuzStoryFlags.h"
 #include "Core/BuzuliyetCharacter.h"
@@ -152,6 +153,7 @@ void ABuzVehicleRepair::Interact_Implementation(AActor* Interactor)
 	}
 	Character->GetInventory()->RemoveItem(Part, 1);
 	ApplyState();
+	UBuzAudioLibrary::PlayCue(this, IsComplete() ? TEXT("metal_heavy") : TEXT("part_fit"), GetActorLocation());
 
 	TArray<FName> Lines;
 	Lines.Add(Line);

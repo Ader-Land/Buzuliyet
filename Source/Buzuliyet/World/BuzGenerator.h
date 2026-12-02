@@ -6,6 +6,7 @@
 #include "Save/BuzSaveable.h"
 #include "BuzGenerator.generated.h"
 
+class UAudioComponent;
 class UBoxComponent;
 class UBuzItemDefinition;
 class UPointLightComponent;
@@ -105,6 +106,10 @@ private:
 	bool bFuseFitted = false;
 	bool bSwitchOn = false;
 	bool bRunning = false;
+
+	/** The engine's running loop (cue "generator_run"); only the engine part makes it. */
+	UPROPERTY(Transient)
+	TObjectPtr<UAudioComponent> RunLoop;
 	int32 Attempts = 0;
 	int32 RequiredAttempts = 0;
 };

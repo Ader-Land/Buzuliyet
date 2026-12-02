@@ -1,5 +1,6 @@
 #include "Survival/BuzInventoryComponent.h"
 
+#include "Audio/BuzAudioLibrary.h"
 #include "Interaction/BuzPickupActor.h"
 
 #include "Core/BuzFPArmsComponent.h"
@@ -221,6 +222,7 @@ bool UBuzInventoryComponent::UseItem(int32 SlotIndex)
 		Vitals->AddToMeter(EBuzMeter::Hunger, Item->HungerRestore);
 		Vitals->AddToMeter(EBuzMeter::Thirst, Item->ThirstRestore);
 		UBuzFPArmsComponent::PlayOn(Owner, FBuzArmsRequest(EBuzArmsAction::Drink, Item->WorldMesh));
+		UBuzAudioLibrary::PlayCue2D(Owner, Item->ThirstRestore > Item->HungerRestore ? TEXT("consume_drink") : TEXT("consume_food"));
 		RemoveFromSlot(SlotIndex, 1);
 		if (Item->ReplacementOnUse)
 		{
@@ -310,5 +312,6 @@ bool UBuzInventoryComponent::DropSlot(int32 SlotIndex)
 	Pickup->Tags.AddUnique(IBuzSaveable::RuntimeTag);
 	Pickup->FinishSpawning(Transform);
 	RemoveFromSlot(SlotIndex, Slot.Count);
+	UBuzAudioLibrary::PlayCue(Owner, TEXT("drop"), Transform.GetLocation());
 	return true;
 }

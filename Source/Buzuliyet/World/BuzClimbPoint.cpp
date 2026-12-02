@@ -1,5 +1,6 @@
 #include "World/BuzClimbPoint.h"
 
+#include "Audio/BuzAudioLibrary.h"
 #include "Components/BoxComponent.h"
 #include "Core/BuzuliyetCharacter.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -62,6 +63,11 @@ void ABuzClimbPoint::Tick(float DeltaSeconds)
 	}
 	Elapsed += DeltaSeconds;
 	const float Alpha = FMath::Clamp(Elapsed / ClimbSeconds, 0.f, 1.f);
+	// a rung every few tenths of a second while going straight up
+	if (Alpha < 0.66f && FMath::Fmod(Elapsed, 0.42f) < DeltaSeconds)
+	{
+		UBuzAudioLibrary::PlayCue2D(this, TEXT("step_ladder"), 0.9f);
+	}
 	const float Eased = FMath::InterpEaseInOut(0.f, 1.f, Alpha, 2.f);
 	// straight up first, then over onto the destination: the horizontal move happens in the last third
 	const float Horizontal = FMath::Clamp((Alpha - 0.66f) / 0.34f, 0.f, 1.f);

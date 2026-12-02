@@ -1,5 +1,6 @@
 #include "UI/BuzInventoryScreenWidget.h"
 
+#include "Audio/BuzAudioLibrary.h"
 #include "Blueprint/WidgetTree.h"
 #include "Components/BackgroundBlur.h"
 #include "Components/Border.h"
@@ -410,6 +411,10 @@ void UBuzInventoryScreenWidget::Refresh()
 
 void UBuzInventoryScreenWidget::SelectSlot(int32 Index, bool bClothing)
 {
+	if (Index != SelectedIndex || bClothing != bSelectedClothing)
+	{
+		UBuzAudioLibrary::PlayCue2D(this, TEXT("ui_select"));
+	}
 	SelectedIndex = Index;
 	bSelectedClothing = bClothing;
 	Refresh();
@@ -476,10 +481,12 @@ void UBuzInventoryScreenWidget::ActivateSelection()
 	if (bSelectedClothing)
 	{
 		Character->GetClothing()->Unequip(static_cast<EBuzClothingSlot>(SelectedIndex));
+		UBuzAudioLibrary::PlayCue2D(this, TEXT("ui_click"));
 	}
 	else
 	{
-		Character->GetInventory()->UseItem(SelectedIndex);
+		const bool bUsed = Character->GetInventory()->UseItem(SelectedIndex);
+		UBuzAudioLibrary::PlayCue2D(this, bUsed ? TEXT("ui_click") : TEXT("ui_error"));
 	}
 	Refresh();
 }
