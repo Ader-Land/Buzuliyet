@@ -59,6 +59,13 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Narration")
 	bool IsCarryingRadio() const;
 
+	/** True when the line is waiting in the queue or is the one on air (callers that re-check a state every moment use it to not stack the same line). */
+	UFUNCTION(BlueprintPure, Category = "Narration")
+	bool IsLineQueued(FName LineId) const
+	{
+		return (bSpeaking && CurrentLine == LineId) || Queue.ContainsByPredicate([LineId](const FQueued& Item) { return Item.Id == LineId; });
+	}
+
 	/** Subtitle of the current line (empty between lines). */
 	UFUNCTION(BlueprintPure, Category = "Narration")
 	FText GetSubtitle() const;

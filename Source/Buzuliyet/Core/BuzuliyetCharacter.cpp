@@ -15,6 +15,7 @@
 #include "TimerManager.h"
 #include "Survival/BuzClothingComponent.h"
 #include "Audio/BuzAmbienceComponent.h"
+#include "Narration/BuzInnerVoiceComponent.h"
 #include "Narration/BuzNarrationComponent.h"
 #include "Core/BuzGameInstance.h"
 #include "Core/BuzGameUserSettings.h"
@@ -49,6 +50,7 @@ ABuzuliyetCharacter::ABuzuliyetCharacter()
 	Feedback = CreateDefaultSubobject<UBuzFeedbackComponent>(TEXT("Feedback"));
 	Narration = CreateDefaultSubobject<UBuzNarrationComponent>(TEXT("Narration"));
 	Ambience = CreateDefaultSubobject<UBuzAmbienceComponent>(TEXT("Ambience"));
+	InnerVoice = CreateDefaultSubobject<UBuzInnerVoiceComponent>(TEXT("InnerVoice"));
 	Breath = CreateDefaultSubobject<UBuzBreathComponent>(TEXT("Breath"));
 	FPArms = CreateDefaultSubobject<UBuzFPArmsComponent>(TEXT("FPArms"));
 	FPArms->SetupAttachment(FirstPersonCamera);
@@ -67,6 +69,7 @@ void ABuzuliyetCharacter::BeginPlay()
 	Interaction->Initialize(SurvivalSettings);
 	Sleep->Initialize(SurvivalSettings);
 	Hints->Initialize(SurvivalSettings);
+	InnerVoice->Initialize(SurvivalSettings);
 	Feedback->Initialize(SurvivalSettings, FirstPersonCamera, Vitals);
 	Breath->Initialize(FirstPersonCamera, Vitals);
 	FPArms->Initialize(FirstPersonCamera);

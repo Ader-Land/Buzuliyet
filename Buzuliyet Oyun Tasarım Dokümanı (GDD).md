@@ -279,6 +279,8 @@ Bu değerler prototipte ayarlanmak üzere ilk tahminlerdir. Ölçerler 0-100 ara
 
 **İpucu zamanlaması (taslak).** Oyuncu hedefe yönelik bir etkileşim olmadan 90 saniye geçirirse iç ses belirsiz bir ipucu verir; 3 dakika sonra daha net bir ipucu verir. İpucu sistemi hedef işaretçisi ya da harita göstermez.
 
+*Uygulama (Faz 7.E, 2026-12-02):* İpuçları ekran yazısı değil iç ses satırıdır (`Hint_<Adım>_1/_2`, tekrarlanabilir). Adım hikâye bayraklarından seçilir: Home (Yayın 2 çalmadıysa), Market, FamilyDoor, Message, Leave (yalnızca mesaj dinlendikten sonra), Pickaxe, Dig, sonra parça zinciri (Parts → Generator → Workshop); sıra aynı zamanda twist korumasıdır. Başka bir ses ya da yayın çalarken ipucu bekler. Durum satırları (soğuk 25/10 ve toparlanma 60, açlık/susuzluk/yorgunluk 30/10, gece, fırtına uyarısı ve fırtına, ilk ateş/sıcak konserve/giysi, çakmak 3 kullanım, şarjlı akü, dolu bidon, orta nokta sonrası kararlılık) ve yer satırları (meydan, hastane, tamirhane) birer kez söylenir; eşikler `DA_SurvivalSettings` "Inner Voice" alanlarındadır.
+
 ## Kalan sistem ayrıntıları
 
 **Radyo tetik anları.** Radyo envanterde taşınır; oyuncu kapatabilir ama aşağıdaki anlarda otomatik açılır.

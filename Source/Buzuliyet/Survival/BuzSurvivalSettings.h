@@ -53,6 +53,27 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Hints")
 	float HintDisplaySeconds = 8.f;
 
+	// Inner voice (UBuzInnerVoiceComponent): when Araz says what his body tells him
+	/** Hunger, thirst and fatigue below this say their first line. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Inner Voice")
+	float InnerVoiceLowMeter = 30.f;
+
+	/** ... and below this the critical one. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Inner Voice")
+	float InnerVoiceCriticalMeter = 10.f;
+
+	/** Heat that counts as recovered after a cold spell (the "a bit better" line). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Inner Voice")
+	float InnerVoiceColdRecoverHeat = 60.f;
+
+	/** The lighter is "nearly empty" at this many charges or fewer. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Inner Voice")
+	int32 InnerVoiceLighterLowCharges = 3;
+
+	/** Seconds the storm-warning thought waits so it follows broadcast 4 instead of talking over it. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Inner Voice")
+	float InnerVoiceStormLineDelay = 8.f;
+
 	// Threshold feedback
 	/** Hunger/thirst below this value starts the desaturation effect. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Feedback")

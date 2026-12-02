@@ -244,11 +244,7 @@ void UBuzHudWidget::TickSubtitle(float Dt)
 			StyleKey = 1;
 		}
 	}
-	// hints speak in Araz's own voice, in the same strip, only when nothing else is being said
-	if (Line.IsEmpty() && Character && Character->GetHints())
-	{
-		Line = Character->GetHints()->GetActiveHint();
-	}
+	// (hints are inner-voice lines now: they arrive through the narration component like every other thought)
 
 	if (!Line.IsEmpty() && (!Line.EqualTo(ShownSubtitle) || StyleKey != ShownSubtitleStyle))
 	{

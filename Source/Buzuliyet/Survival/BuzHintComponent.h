@@ -7,8 +7,9 @@
 class UBuzSurvivalSettings;
 
 /**
- * Tracks how long the player went without progress and raises a vague hint after the first delay and a
- * clearer one after the second (GDD: 90 s and 3 min). It never shows markers or maps.
+ * Tracks how long the player went without progress and, after the first delay and again after the second (GDD: 90 s and 3 min), lets Araz think
+ * a vague and then a clearer hint aloud (DT_VoiceLines rows Hint_<Step>_1 / _2). The step comes from the story flags, the single source of progress;
+ * the hint never appears as screen text and never shows a marker or a map.
  */
 UCLASS(ClassGroup = (Survival), meta = (BlueprintSpawnableComponent))
 class BUZULIYET_API UBuzHintComponent : public UActorComponent
@@ -26,12 +27,12 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Hints")
 	void NotifyProgress();
 
-	/** Hint currently on screen, or empty. */
-	UFUNCTION(BlueprintPure, Category = "Hints")
-	FText GetActiveHint() const;
-
 	UFUNCTION(BlueprintPure, Category = "Hints")
 	float GetIdleSeconds() const { return IdleSeconds; }
+
+	/** The step the story waits for now ("Home", "Market", ... or empty when nothing is pending); decides which hint lines are said. */
+	UFUNCTION(BlueprintPure, Category = "Hints")
+	FName GetPendingStep() const;
 
 	/** Debug: pretend the player has been idle for this many extra seconds. */
 	UFUNCTION(BlueprintCallable, Category = "Hints")
@@ -48,6 +49,4 @@ private:
 
 	float IdleSeconds = 0.f;
 	int32 RaisedLevel = 0;
-	int32 ActiveLevel = 0;
-	float DisplayRemaining = 0.f;
 };
