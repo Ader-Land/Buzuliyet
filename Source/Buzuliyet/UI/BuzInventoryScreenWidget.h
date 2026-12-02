@@ -35,6 +35,10 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Inventory")
 	void ActivateSelection();
 
+	/** Drops the selected inventory stack on the floor in front of the player (worn clothing is not dropped). */
+	UFUNCTION(BlueprintCallable, Category = "Inventory")
+	void DropSelection();
+
 	void Refresh();
 
 protected:

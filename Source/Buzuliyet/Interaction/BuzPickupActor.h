@@ -37,6 +37,10 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Pickup", meta = (ClampMin = "0.0"))
 	float HoldSeconds = 0.f;
 
+	/** Charges of a charged item that was dropped (a lighter keeps what it had); -1 means the item's default. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Pickup")
+	int32 Charges = -1;
+
 	/** Story flag set when the item is taken (the father's pickaxe); empty means none. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Pickup")
 	FName FlagOnPickup;

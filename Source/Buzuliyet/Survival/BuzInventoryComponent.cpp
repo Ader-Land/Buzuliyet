@@ -1,5 +1,7 @@
 #include "Survival/BuzInventoryComponent.h"
 
+#include "Interaction/BuzPickupActor.h"
+
 #include "Core/BuzFPArmsComponent.h"
 
 #include "Engine/World.h"
@@ -272,4 +274,41 @@ bool UBuzInventoryComponent::UseItem(int32 SlotIndex)
 	default:
 		return false;
 	}
+}
+
+bool UBuzInventoryComponent::DropSlot(int32 SlotIndex)
+{
+	if (!Slots.IsValidIndex(SlotIndex) || Slots[SlotIndex].IsEmpty())
+	{
+		return false;
+	}
+	AActor* Owner = GetOwner();
+	UWorld* World = Owner ? Owner->GetWorld() : nullptr;
+	if (!World)
+	{
+		return false;
+	}
+	// about 120 cm in front of the owner, on whatever floor is there
+	const FVector Forward = Owner->GetActorForwardVector().GetSafeNormal2D();
+	const FVector Probe = Owner->GetActorLocation() + Forward * 120.f;
+	FHitResult Hit;
+	FCollisionQueryParams Params(SCENE_QUERY_STAT(BuzDrop), false, Owner);
+	if (!World->LineTraceSingleByChannel(Hit, Probe + FVector(0, 0, 60), Probe - FVector(0, 0, 300), ECC_Visibility, Params))
+	{
+		return false;
+	}
+	const FBuzInventorySlot Slot = Slots[SlotIndex];
+	FTransform Transform(FRotator(0.f, Owner->GetActorRotation().Yaw, 0.f), Hit.ImpactPoint + FVector(0.f, 0.f, 2.f));
+	ABuzPickupActor* Pickup = World->SpawnActorDeferred<ABuzPickupActor>(ABuzPickupActor::StaticClass(), Transform, nullptr, nullptr, ESpawnActorCollisionHandlingMethod::AlwaysSpawn);
+	if (!Pickup)
+	{
+		return false;
+	}
+	Pickup->Item = Slot.Item;
+	Pickup->Count = Slot.Count;
+	Pickup->Charges = Slot.Item->MaxCharges > 0 ? Slot.Charges : -1;
+	Pickup->Tags.AddUnique(IBuzSaveable::RuntimeTag);
+	Pickup->FinishSpawning(Transform);
+	RemoveFromSlot(SlotIndex, Slot.Count);
+	return true;
 }

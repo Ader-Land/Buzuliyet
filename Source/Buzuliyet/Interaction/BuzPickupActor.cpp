@@ -66,7 +66,16 @@ void ABuzPickupActor::Interact_Implementation(AActor* Interactor)
 		return;
 	}
 
-	const int32 Taken = Inventory->AddItem(Item, Count);
+	int32 Taken = 0;
+	if (Charges >= 0 && Item->MaxCharges > 0 && Count == 1)
+	{
+		// a dropped charged item (lighter, gas stove) keeps its charges
+		Taken = Inventory->AddItemWithCharges(Item, Charges) ? 1 : 0;
+	}
+	else
+	{
+		Taken = Inventory->AddItem(Item, Count);
+	}
 	Count -= Taken;
 	if (Taken > 0 && !FlagOnPickup.IsNone())
 	{
@@ -86,6 +95,7 @@ void ABuzPickupActor::SerializeSaveState(FArchive& Ar)
 	UObject* SavedItem = Item;
 	Ar << SavedItem;
 	Ar << Count;
+	Ar << Charges;
 	if (Ar.IsLoading())
 	{
 		Item = Cast<UBuzItemDefinition>(SavedItem);

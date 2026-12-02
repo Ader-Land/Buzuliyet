@@ -454,6 +454,7 @@ FReply UBuzInventoryScreenWidget::NativeOnKeyDown(const FGeometry& InGeometry, c
 	if (Key == EKeys::Up || Key == EKeys::W || Key == EKeys::Gamepad_DPad_Up) { MoveSelection(0, -1); return FReply::Handled(); }
 	if (Key == EKeys::Down || Key == EKeys::S || Key == EKeys::Gamepad_DPad_Down) { MoveSelection(0, 1); return FReply::Handled(); }
 	if (Key == EKeys::Enter || Key == EKeys::E || Key == EKeys::Gamepad_FaceButton_Bottom) { ActivateSelection(); return FReply::Handled(); }
+	if (Key == EKeys::G || Key == EKeys::Gamepad_FaceButton_Left) { DropSelection(); return FReply::Handled(); }
 	if (Key == EKeys::Escape || Key == EKeys::Gamepad_FaceButton_Right)
 	{
 		if (ABuzuliyetPlayerController* PC = Cast<ABuzuliyetPlayerController>(GetOwningPlayer()))
@@ -480,6 +481,17 @@ void UBuzInventoryScreenWidget::ActivateSelection()
 	{
 		Character->GetInventory()->UseItem(SelectedIndex);
 	}
+	Refresh();
+}
+
+void UBuzInventoryScreenWidget::DropSelection()
+{
+	ABuzuliyetCharacter* Character = GetCharacter();
+	if (!Character || SelectedIndex == INDEX_NONE || bSelectedClothing)
+	{
+		return;
+	}
+	Character->GetInventory()->DropSlot(SelectedIndex);
 	Refresh();
 }
 

@@ -1,7 +1,7 @@
 """Market interior, Phase 5.C (editor). Idempotent: clears Town/Market/Interior first.
 Panic and greed, no sign that anyone left: two toppled shelves, empty opened cans and cups on the floor, the credit ledger on the counter.
 The storeroom holds the fuel tank (ABuzFuelTank) and the empty jerrycan. Loot (orta kitlik, see GDD "Market kaynaklari"): gas stove 1, gas canister 1,
-cans 5 (2+2+1), wood 4, thick coat 1, empty jerrycan 1. Positions are written in the building's Blender frame (+X right, +Y toward the back wall) and
+cans 5 (2+2+1), wood 4, thick coat 1, empty jerrycan 1, a spare lighter 1. Positions are written in the building's Blender frame (+X right, +Y toward the back wall) and
 converted like furnish_interiors.py (world x = B.x + bx, world y = B.y - by)."""
 import unreal, json, os, math, random
 
@@ -79,6 +79,7 @@ label(tank, 'Market_FuelTank')
 # ---- loot (z = plank top on the shelves, 0 on the floor)
 pickup('Market_Pickup_GasStove', 'GasStove', 1, 1.2, 1.05, 0.325)
 pickup('Market_Pickup_GasCanister', 'GasCanister', 1, 5.2, -3.7, 1.0)
+pickup('Market_Pickup_Lighter', 'Lighter', 1, 5.2, -2.2, 1.0, 60)            # a spare lighter by the till (the first one has 20 uses; nothing else lights a fire)
 pickup('Market_Pickup_Cans_A', 'CannedFood', 2, -4.6, -0.9, 0.925)
 pickup('Market_Pickup_Cans_B', 'CannedFood', 2, 1.6, -0.5, 0.625)
 pickup('Market_Pickup_Cans_C', 'CannedFood', 1, 3.7, 1.05, 1.225)

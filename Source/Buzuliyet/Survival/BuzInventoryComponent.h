@@ -82,6 +82,10 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Inventory")
 	bool UseItem(int32 SlotIndex);
 
+	/** Puts the whole stack of a slot on the floor in front of the owner as a pickup (so a full inventory never blocks the story); false if nothing could be dropped. */
+	UFUNCTION(BlueprintCallable, Category = "Inventory")
+	bool DropSlot(int32 SlotIndex);
+
 	UPROPERTY(BlueprintAssignable, Category = "Inventory")
 	FBuzOnInventoryChanged OnInventoryChanged;
 
