@@ -73,6 +73,35 @@ LINES = {
     'Vehicle_BladeFitted': ('InnerVoice', 2.4, 0.5, 'Bıçak takıldı.'),
     'Vehicle_Ready': ('InnerVoice', 3.4, 0.5, 'Hazır. Sıra çıkışta.'),
 }
+# ---- Phase 7 (approved 2026-12-02, Docs/Ses/Replik-Taslagi.md): inner voice states, places, hints, radio 4 and 6. Seconds follow the text length.
+P7 = [
+    ('Cold_25', 'Parmaklarım uyuştu. Isınmam lazım.'), ('Cold_10', 'Çok üşüyorum. Hemen bir ateş bulmalıyım.'), ('Cold_Recover', 'Biraz daha iyi. Neyse ki.'),
+    ('Hunger_Low', 'Midem kazınıyor. Yiyecek bir şey lazım.'), ('Hunger_Critical', 'Çok acıktım. Dizlerimde derman kalmadı.'),
+    ('Thirst_Low', 'Boğazım kurudu. Bir şey içmeliyim.'), ('Thirst_Critical', 'Dilim damağım kurudu. Su bulmalıyım.'),
+    ('Fatigue_Low', 'Gözlerim kapanıyor. Dinlenmem lazım.'), ('Fatigue_Critical', 'Ayakta duracak halim yok. Bir yatak lazım.'),
+    ('Night_Falls', 'Hava kararıyor. Gece daha da soğuk olacak.'), ('Storm_Warning', 'Rüzgâr değişti. Bir şey geliyor.'),
+    ('Storm_Begin', 'Fırtına! Kapalı bir yer bulmalıyım.'), ('First_Fire', 'Ateş... Sonunda biraz sıcak.'),
+    ('First_Hot_Can', 'Sıcak yemek. Ne kadar özlemişim.'), ('First_Clothing', 'Daha iyi. Rüzgâr geçmiyor artık.'),
+    ('Lighter_Low', 'Çakmağın gazı bitmek üzere.'),
+    ('Square_First', 'Meydan... Hiç bu kadar sessiz olmamıştı.'), ('Hospital_Warm', 'Burası sıcak. Jeneratör işe yarıyor.'),
+    ('Hospital_Beds', 'Yataklar boş. Herkes çıkmış.'), ('Workshop_Inside', 'Traktör yarım kalmış. Biri bitirmeye çalışmış.'),
+    ('Battery_Taken', 'Şarjlı. Bunu bir yere takmam gerek.'), ('Fuel_Taken', 'Bidon doldu. Bu bir araca yarar.'),
+    ('Resolve_1', 'Beklemek yok. Çıkış yolunu açmam lazım.'), ('Resolve_2', 'Buz yığını gitti. Yolun ucunda tamirhane var.'),
+    ('Hint_Home_1', 'Herkes nerede? Dışarı çıkmam lazım.'), ('Hint_Home_2', 'Buz kapıyı tutuyor. Sıcak bir şey işe yarayabilir.'),
+    ('Hint_Market_1', 'Meydanın kuzeyinde bir market vardı.'), ('Hint_Market_2', 'Marketin kepengi donmuş. Sokaktaki arabalarda bir şeyler olabilir.'),
+    ('Hint_FamilyDoor_1', 'Aile evine gitmem lazım.'), ('Hint_FamilyDoor_2', 'O buz için sıcak su yetmez. Çok daha güçlü bir ısı lazım.'),
+    ('Hint_Message_1', 'Evde bir şey bırakmışlar mı?'), ('Hint_Message_2', 'Babamın masasındaki cihaza bakmalıyım.'),
+    ('Hint_Leave_1', 'Burada daha fazla kalamam.'), ('Hint_Leave_2', 'Dışarı çıkmalıyım. Yol beni bekliyor.'),
+    ('Hint_Pickaxe_1', 'Yol buzla kapalı. Babamın kazması vardı.'), ('Hint_Pickaxe_2', 'Kazma, evin güneyindeki kulübedeydi.'),
+    ('Hint_Dig_1', 'Atölye yolundaki buzu açmalıyım.'), ('Hint_Dig_2', 'Kazmayla o buz yığınını kıracağım.'),
+    ('Hint_Parts_1', 'Traktörü çalıştırmak için üç parça lazım: akü, yakıt, bıçak.'), ('Hint_Parts_2', 'Akü hastanede, yakıt markette olmalı.'),
+    ('Hint_Generator_1', 'Hastanenin dışında bir jeneratör kulübesi vardı.'), ('Hint_Generator_2', 'Sigorta yanmış olmalı. Ambulansa bakmalıyım.'),
+    ('Hint_Workshop_1', 'Büyük kapı donmuş. Çatıya çıkabilirsem...'), ('Hint_Workshop_2', 'Cephedeki merdiven çatıya çıkıyor.'),
+]
+for _id, _text in P7:
+    LINES[_id] = ('InnerVoice', round(max(2.4, 0.07 * len(_text) + 0.9), 1), 0.5, _text)
+LINES['Radio_B4_1'] = ('Radio', 5.2, 0.6, 'Son tahliye çağrısı. Bölgeden çıkabilecek herkes hemen yola çıksın.')
+LINES['Radio_B6_1'] = ('Radio', 5.4, 0.6, 'Sesinizi duyan var mı? Kurtarma ekibi yoldadır. Yaklaşıyoruz.')
 st = unreal.load_asset('/Game/Buzuliyet/UI/ST_UI')
 for k, row in LINES.items():
     unreal.BuzTextTools.set_string_table_entry(st, 'Voice_' + k, row[3])

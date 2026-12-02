@@ -14,7 +14,7 @@
 namespace
 {
 	const TCHAR* ChargerPath = TEXT("/Game/Buzuliyet/Environment/Items/SM_Item_Charger.SM_Item_Charger");
-	const TCHAR* BatteryPath = TEXT("/Game/Buzuliyet/Environment/Items/SM_Item_Battery.SM_Item_Battery");
+	const TCHAR* ChargerBatteryPath = TEXT("/Game/Buzuliyet/Environment/Items/SM_Item_Battery.SM_Item_Battery");
 }
 
 ABuzCharger::ABuzCharger()
@@ -52,7 +52,7 @@ void ABuzCharger::LoadMeshes()
 	}
 	if (!BatteryMesh->GetStaticMesh())
 	{
-		BatteryMesh->SetStaticMesh(LoadObject<UStaticMesh>(nullptr, BatteryPath, nullptr, LOAD_NoWarn));
+		BatteryMesh->SetStaticMesh(LoadObject<UStaticMesh>(nullptr, ChargerBatteryPath, nullptr, LOAD_NoWarn));
 	}
 }
 

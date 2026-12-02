@@ -12,10 +12,10 @@
 
 namespace
 {
-	const TCHAR* TractorPath = TEXT("/Game/Buzuliyet/Environment/Props/SM_P_Tractor.SM_P_Tractor");
-	const TCHAR* BatteryPath = TEXT("/Game/Buzuliyet/Environment/Items/SM_Item_Battery.SM_Item_Battery");
-	const TCHAR* FuelPath = TEXT("/Game/Buzuliyet/Environment/Items/SM_Item_FuelCan.SM_Item_FuelCan");
-	const TCHAR* BladePath = TEXT("/Game/Buzuliyet/Environment/Items/SM_Item_IceBlade.SM_Item_IceBlade");
+	const TCHAR* RepairTractorPath = TEXT("/Game/Buzuliyet/Environment/Props/SM_P_Tractor.SM_P_Tractor");
+	const TCHAR* RepairBatteryPath = TEXT("/Game/Buzuliyet/Environment/Items/SM_Item_Battery.SM_Item_Battery");
+	const TCHAR* RepairFuelPath = TEXT("/Game/Buzuliyet/Environment/Items/SM_Item_FuelCan.SM_Item_FuelCan");
+	const TCHAR* RepairBladePath = TEXT("/Game/Buzuliyet/Environment/Items/SM_Item_IceBlade.SM_Item_IceBlade");
 }
 
 ABuzVehicleRepair::ABuzVehicleRepair()
@@ -42,19 +42,19 @@ void ABuzVehicleRepair::LoadMeshes()
 {
 	if (!Body->GetStaticMesh())
 	{
-		Body->SetStaticMesh(LoadObject<UStaticMesh>(nullptr, TractorPath, nullptr, LOAD_NoWarn));
+		Body->SetStaticMesh(LoadObject<UStaticMesh>(nullptr, RepairTractorPath, nullptr, LOAD_NoWarn));
 	}
 	if (!BatteryMesh->GetStaticMesh())
 	{
-		BatteryMesh->SetStaticMesh(LoadObject<UStaticMesh>(nullptr, BatteryPath, nullptr, LOAD_NoWarn));
+		BatteryMesh->SetStaticMesh(LoadObject<UStaticMesh>(nullptr, RepairBatteryPath, nullptr, LOAD_NoWarn));
 	}
 	if (!FuelMesh->GetStaticMesh())
 	{
-		FuelMesh->SetStaticMesh(LoadObject<UStaticMesh>(nullptr, FuelPath, nullptr, LOAD_NoWarn));
+		FuelMesh->SetStaticMesh(LoadObject<UStaticMesh>(nullptr, RepairFuelPath, nullptr, LOAD_NoWarn));
 	}
 	if (!BladeMesh->GetStaticMesh())
 	{
-		BladeMesh->SetStaticMesh(LoadObject<UStaticMesh>(nullptr, BladePath, nullptr, LOAD_NoWarn));
+		BladeMesh->SetStaticMesh(LoadObject<UStaticMesh>(nullptr, RepairBladePath, nullptr, LOAD_NoWarn));
 	}
 }
 

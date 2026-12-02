@@ -8,8 +8,8 @@
 
 namespace
 {
-	const TCHAR* DoorPath = TEXT("/Game/Buzuliyet/Environment/Props/SM_P_GarageDoor.SM_P_GarageDoor");
-	const TCHAR* IcePath = TEXT("/Game/Buzuliyet/Environment/Props/SM_P_GarageIce.SM_P_GarageIce");
+	const TCHAR* GarageDoorPath = TEXT("/Game/Buzuliyet/Environment/Props/SM_P_GarageDoor.SM_P_GarageDoor");
+	const TCHAR* GarageIcePath = TEXT("/Game/Buzuliyet/Environment/Props/SM_P_GarageIce.SM_P_GarageIce");
 }
 
 ABuzGarageDoor::ABuzGarageDoor()
@@ -30,11 +30,11 @@ void ABuzGarageDoor::LoadMeshes()
 {
 	if (!Panel->GetStaticMesh())
 	{
-		Panel->SetStaticMesh(LoadObject<UStaticMesh>(nullptr, DoorPath, nullptr, LOAD_NoWarn));
+		Panel->SetStaticMesh(LoadObject<UStaticMesh>(nullptr, GarageDoorPath, nullptr, LOAD_NoWarn));
 	}
 	if (!Ice->GetStaticMesh())
 	{
-		Ice->SetStaticMesh(LoadObject<UStaticMesh>(nullptr, IcePath, nullptr, LOAD_NoWarn));
+		Ice->SetStaticMesh(LoadObject<UStaticMesh>(nullptr, GarageIcePath, nullptr, LOAD_NoWarn));
 	}
 	// the ice only belongs on the door that can be opened (it is the one that is frozen shut), and only while it is shut
 	Ice->SetVisibility(true);

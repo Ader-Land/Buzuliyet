@@ -1,5 +1,7 @@
 #include "Narration/BuzNarrationComponent.h"
 
+#include "Audio/BuzAudioLibrary.h"
+
 #include "Buzuliyet.h"
 #include "Components/AudioComponent.h"
 #include "Engine/DataTable.h"
@@ -93,6 +95,24 @@ FText UBuzNarrationComponent::GetSubtitle() const
 	return bSpeaking ? CurrentText : FText::GetEmpty();
 }
 
+float UBuzNarrationComponent::StaticVolumeNow(EBuzVoiceKind Kind) const
+{
+	// a recording hisses quieter than the radio; the storm makes the crackle grow
+	const float Base = RadioStaticVolume * (Kind == EBuzVoiceKind::Recording ? 0.4f : 1.f);
+	const float Storm = UBuzAudioLibrary::GetStormIntensity(this);
+	return Base * UBuzAudioLibrary::GetCategoryVolume(EBuzAudioCategory::Radio) * FMath::Lerp(1.f, UBuzAudioSettings::Get()->StormStaticMultiplier, Storm);
+}
+
+float UBuzNarrationComponent::VoiceVolumeNow(EBuzVoiceKind Kind) const
+{
+	if (Kind == EBuzVoiceKind::Radio)
+	{
+		// the storm swallows the radio voice (GDD: about 60% quieter at full storm)
+		return UBuzAudioLibrary::GetCategoryVolume(EBuzAudioCategory::Radio) * FMath::Lerp(1.f, UBuzAudioSettings::Get()->StormRadioMultiplier, UBuzAudioLibrary::GetStormIntensity(this));
+	}
+	return UBuzAudioLibrary::GetCategoryVolume(EBuzAudioCategory::Voice);
+}
+
 void UBuzNarrationComponent::StartNext()
 {
 	while (Queue.Num() > 0)
@@ -118,23 +138,35 @@ void UBuzNarrationComponent::StartNext()
 		{
 			Text = BuzText::Format(TEXT("Subtitle_Radio"), Text);
 		}
+		float Seconds = Row->Seconds;
 		if (Row->Kind == EBuzVoiceKind::Radio || Row->Kind == EBuzVoiceKind::Recording)
 		{
-			// a recording gets the same hiss, quieter (placeholder until the real voice-over and room tone, Phase 7)
+			// a recording gets the same hiss, quieter (until the real room tone arrives with the recordings)
 			if (RadioStaticSound && !StaticLoop)
 			{
-				const float Volume = Row->Kind == EBuzVoiceKind::Recording ? RadioStaticVolume * 0.4f : RadioStaticVolume;
-				StaticLoop = UGameplayStatics::SpawnSound2D(this, RadioStaticSound, Volume, 1.f, 0.f, nullptr, false, false);
+				StaticLoop = UGameplayStatics::SpawnSound2D(this, RadioStaticSound, StaticVolumeNow(Row->Kind), 1.f, 0.f, nullptr, false, false);
 			}
 		}
 		if (USoundBase* Voice = Row->Sound.LoadSynchronous())
 		{
-			VoiceAudio = UGameplayStatics::SpawnSound2D(this, Voice);
+			VoiceAudio = UGameplayStatics::SpawnSound2D(this, Voice, VoiceVolumeNow(Row->Kind));
+			if (VoiceAudio && Row->Kind == EBuzVoiceKind::Radio)
+			{
+				// the thin telephone tone of the hand radio
+				VoiceAudio->SetLowPassFilterEnabled(true);
+				VoiceAudio->SetLowPassFilterFrequency(UBuzAudioSettings::Get()->RadioLowPassHz);
+			}
+			// a real clip decides how long the line stays up (the table's seconds are only the placeholder timing)
+			const float ClipSeconds = Voice->GetDuration();
+			if (ClipSeconds > 0.1f && ClipSeconds < 600.f)
+			{
+				Seconds = ClipSeconds + 0.15f;
+			}
 		}
 
 		CurrentLine = Next.Id;
 		CurrentText = Text;
-		LineRemaining = Row->Seconds;
+		LineRemaining = Seconds;
 		PendingGap = Row->GapAfter;
 		bSpeaking = true;
 		Played.Add(Next.Id);
@@ -187,6 +219,19 @@ void UBuzNarrationComponent::TickComponent(float DeltaTime, ELevelTick TickType,
 		{
 			bColdQueued = true;
 			QueueLine(ColdLine, true);
+		}
+	}
+
+	// the mix follows the weather while a line plays
+	if (bSpeaking)
+	{
+		if (StaticLoop)
+		{
+			StaticLoop->SetVolumeMultiplier(StaticVolumeNow(CurrentKind));
+		}
+		if (VoiceAudio)
+		{
+			VoiceAudio->SetVolumeMultiplier(VoiceVolumeNow(CurrentKind));
 		}
 	}
 

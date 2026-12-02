@@ -19,6 +19,9 @@ enum class EBuzSetting : uint8
 	WindowMode,
 	VSync,
 	Volume,
+	MusicVolume,
+	EffectsVolume,
+	VoiceVolume,
 	Sensitivity,
 	InvertY,
 	Subtitles

@@ -99,6 +99,8 @@ public:
 	float RadioStaticVolume = 0.35f;
 
 private:
+	float StaticVolumeNow(EBuzVoiceKind Kind) const;
+	float VoiceVolumeNow(EBuzVoiceKind Kind) const;
 	void StartNext();
 	void FinishCurrent();
 

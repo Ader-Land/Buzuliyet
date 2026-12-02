@@ -49,6 +49,9 @@ void UBuzSettingsWidget::NativeConstruct()
 		{ EBuzSetting::WindowMode, TEXT("Set_WindowMode"), 0, 2 },
 		{ EBuzSetting::VSync, TEXT("Set_VSync"), 0, 1 },
 		{ EBuzSetting::Volume, TEXT("Set_Volume"), 0, 10 },
+		{ EBuzSetting::MusicVolume, TEXT("Set_MusicVolume"), 0, 10 },
+		{ EBuzSetting::EffectsVolume, TEXT("Set_EffectsVolume"), 0, 10 },
+		{ EBuzSetting::VoiceVolume, TEXT("Set_VoiceVolume"), 0, 10 },
 		{ EBuzSetting::Sensitivity, TEXT("Set_Sensitivity"), 2, 30 },
 		{ EBuzSetting::InvertY, TEXT("Set_InvertY"), 0, 1 },
 		{ EBuzSetting::Subtitles, TEXT("Set_Subtitles"), 0, 2 },
@@ -144,6 +147,9 @@ int32 UBuzSettingsWidget::GetValue(EBuzSetting Setting) const
 	case EBuzSetting::WindowMode: return FMath::Clamp(static_cast<int32>(S->GetFullscreenMode()), 0, 2);
 	case EBuzSetting::VSync: return S->IsVSyncEnabled() ? 1 : 0;
 	case EBuzSetting::Volume: return FMath::RoundToInt(S->MasterVolume * 10.f);
+	case EBuzSetting::MusicVolume: return FMath::RoundToInt(S->MusicVolume * 10.f);
+	case EBuzSetting::EffectsVolume: return FMath::RoundToInt(S->EffectsVolume * 10.f);
+	case EBuzSetting::VoiceVolume: return FMath::RoundToInt(S->VoiceVolume * 10.f);
 	case EBuzSetting::Sensitivity: return FMath::RoundToInt(S->LookSensitivity * 10.f);
 	case EBuzSetting::InvertY: return S->bInvertLookY ? 1 : 0;
 	case EBuzSetting::Subtitles: return S->SubtitleScale < 0.95f ? 0 : (S->SubtitleScale > 1.1f ? 2 : 1);
@@ -164,6 +170,9 @@ void UBuzSettingsWidget::SetValue(EBuzSetting Setting, int32 Value)
 	case EBuzSetting::WindowMode: S->SetFullscreenMode(static_cast<EWindowMode::Type>(Value)); break;
 	case EBuzSetting::VSync: S->SetVSyncEnabled(Value != 0); break;
 	case EBuzSetting::Volume: S->MasterVolume = Value / 10.f; break;
+	case EBuzSetting::MusicVolume: S->MusicVolume = Value / 10.f; break;
+	case EBuzSetting::EffectsVolume: S->EffectsVolume = Value / 10.f; break;
+	case EBuzSetting::VoiceVolume: S->VoiceVolume = Value / 10.f; break;
 	case EBuzSetting::Sensitivity: S->LookSensitivity = Value / 10.f; break;
 	case EBuzSetting::InvertY: S->bInvertLookY = Value != 0; break;
 	case EBuzSetting::Subtitles: S->SubtitleScale = SubtitleScales[FMath::Clamp(Value, 0, 2)]; break;
@@ -179,7 +188,10 @@ FText UBuzSettingsWidget::FormatValue(EBuzSetting Setting, int32 Value) const
 	case EBuzSetting::WindowMode: return BuzText::Get(WindowKeys[FMath::Clamp(Value, 0, 2)]);
 	case EBuzSetting::VSync:
 	case EBuzSetting::InvertY: return BuzText::Get(Value ? TEXT("Set_On") : TEXT("Set_Off"));
-	case EBuzSetting::Volume: return FText::Format(BuzText::Get(TEXT("Inv_Percent")), FText::AsNumber(Value * 10));
+	case EBuzSetting::Volume:
+	case EBuzSetting::MusicVolume:
+	case EBuzSetting::EffectsVolume:
+	case EBuzSetting::VoiceVolume: return FText::Format(BuzText::Get(TEXT("Inv_Percent")), FText::AsNumber(Value * 10));
 	case EBuzSetting::Sensitivity:
 	{
 		FNumberFormattingOptions One;
