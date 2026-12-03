@@ -87,6 +87,12 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Screen") TSoftClassPtr<UUserWidget> FactsClass;
 	/** The facts screen cannot be left before this (reading time); then the continue button appears. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Screen", meta = (ClampMin = "0.0")) float FactsMinSeconds = 30.f;
+	/** The credits roll (WBP_Credits): after the facts screen at the end of the game, and from the main menu. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Screen") TSoftClassPtr<UUserWidget> CreditsClass;
+	/** Scroll speed of the credits, slate units per second. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Screen", meta = (ClampMin = "1.0")) float CreditsScrollSpeed = 45.f;
+	/** How long the last credits line stays in the middle before the fade. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Screen", meta = (ClampMin = "0.0")) float CreditsEndHoldSeconds = 4.f;
 
 	// ---- icons (game-icons.net, CC BY 3.0)
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Icon") TObjectPtr<UTexture2D> HeatIcon;

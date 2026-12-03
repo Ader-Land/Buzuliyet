@@ -28,6 +28,23 @@ TEXTS = {
     'Credits_Music': 'Müzik: Andrewkn, xkeril ve jcmbo369 (Freesound, CC0)',
     'Credits_Icons': 'Simgeler: Delapouite, Lorc, Guard13007 ve game-icons.net katkıcıları (CC BY 3.0)',
     'Credits_Fonts': 'Yazı tipleri: Oswald ve Barlow (SIL Open Font License 1.1)',
+    # the credits screen (Phase 9.A, approved 2026-12-03): developer, tools (engine and Blender only), assets, sources, notices
+    'Menu_Credits': 'Emeği geçenler',
+    'Credits_Developer': 'Yapım: Ader-Land',
+    'Credits_ToolsTitle': 'Araçlar',
+    'Credits_Engine': 'Unreal Engine 5.7',
+    'Credits_Blender': "Modeller, animasyonlar ve dokular Blender'da üretildi",
+    'Credits_AssetsTitle': 'Ses, müzik, simge ve yazı tipleri',
+    'Credits_SourcesTitle': 'Bilimsel kaynaklar',
+    # Docs/Kaynaklar.md "Künyeler" (re-checked in Phase 9.E)
+    'Credits_Source_1': 'IPCC, 2021: Climate Change 2021: The Physical Science Basis. Karar Vericiler İçin Özet (Çalışma Grubu I)',
+    'Credits_Source_2': 'Fox-Kemper, B. ve diğ., 2021: Ocean, Cryosphere and Sea Level Change. IPCC AR6 Çalışma Grubu I, Bölüm 9',
+    'Credits_Source_3': 'Collins, M. ve diğ., 2019: Extremes, Abrupt Changes and Managing Risk. IPCC Okyanus ve Kriyosfer Özel Raporu, Bölüm 6',
+    'Credits_Source_4': 'IPCC, 2022: Climate Change 2022: Mitigation of Climate Change. Karar Vericiler İçin Özet (Çalışma Grubu III)',
+    'Credits_Source_5': 'IPCC, 2023: Climate Change 2023: Synthesis Report. Karar Vericiler İçin Özet',
+    # the trademark notice the Unreal Engine EULA asks for in the credits
+    'Credits_Unreal': "Buzuliyet, Unreal® Engine kullanır. Unreal®, Epic Games, Inc.'in ABD'de ve başka ülkelerde ticari markası ya da tescilli ticari markasıdır.",
+    'Credits_Thanks': 'Oynadığınız için teşekkürler.',
 }
 
 st = unreal.load_asset('/Game/Buzuliyet/UI/ST_UI')

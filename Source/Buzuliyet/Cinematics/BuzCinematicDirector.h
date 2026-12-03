@@ -71,6 +71,9 @@ private:
 	UFUNCTION()
 	void HandleFactsClosed();
 
+	UFUNCTION()
+	void HandleCreditsFinished();
+
 	/** Opens the facts screen; false when it cannot be built (the caller goes on to the main menu). */
 	bool OpenFacts();
 
@@ -91,6 +94,6 @@ private:
 	TArray<int32> CueOrder;
 	int32 NextCue = 0;
 
-	/** The facts screen is up after the epilogue: the cinematic state (no input, paused vitals, hidden meters) holds until it closes. */
+	/** The facts screen and then the credits are up after the epilogue: the cinematic state (no input, paused vitals, hidden meters) holds until they end. */
 	bool bFactsShowing = false;
 };

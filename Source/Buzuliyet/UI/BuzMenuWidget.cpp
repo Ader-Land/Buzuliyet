@@ -14,6 +14,7 @@
 #include "Kismet/KismetSystemLibrary.h"
 #include "Save/BuzSaveSubsystem.h"
 #include "UI/BuzSettingsWidget.h"
+#include "UI/BuzCreditsWidget.h"
 #include "UI/BuzSlotButton.h"
 #include "UI/BuzText.h"
 #include "UI/BuzUIStyle.h"
@@ -199,6 +200,26 @@ void UBuzMenuWidget::HandleSettingsClosed()
 	FocusMenu();
 }
 
+void UBuzMenuWidget::OpenCredits()
+{
+	UClass* CreditsClass = Style ? Style->CreditsClass.LoadSynchronous() : nullptr;
+	UBuzCreditsWidget* Credits = CreditsClass ? CreateWidget<UBuzCreditsWidget>(GetOwningPlayer(), CreditsClass) : nullptr;
+	if (!Credits)
+	{
+		return;
+	}
+	Credits->bSkippable = true;
+	Credits->OnFinished.AddUniqueDynamic(this, &UBuzMenuWidget::HandleCreditsFinished);
+	Credits->AddToViewport(60);
+	SetVisibility(ESlateVisibility::Collapsed);
+	Credits->SetKeyboardFocus();
+}
+
+void UBuzMenuWidget::HandleCreditsFinished()
+{
+	FocusMenu();
+}
+
 void UBuzMenuWidget::Activate(EBuzMenuAction Action)
 {
 	UBuzAudioLibrary::PlayCue2D(this, TEXT("ui_click"));
@@ -214,6 +235,9 @@ void UBuzMenuWidget::Activate(EBuzMenuAction Action)
 		break;
 	case EBuzMenuAction::Settings:
 		OpenSettings();
+		break;
+	case EBuzMenuAction::Credits:
+		OpenCredits();
 		break;
 	case EBuzMenuAction::Quit:
 		UKismetSystemLibrary::QuitGame(this, GetOwningPlayer(), EQuitPreference::Quit, false);
@@ -242,6 +266,7 @@ void UBuzMainMenuWidget::BuildEntries(TArray<FEntry>& Out) const
 	Out.Add({ TEXT("Menu_Continue"), EBuzMenuAction::Continue, bHasSave });
 	Out.Add({ TEXT("Menu_NewGame"), EBuzMenuAction::NewGame, true });
 	Out.Add({ TEXT("Menu_Settings"), EBuzMenuAction::Settings, true });
+	Out.Add({ TEXT("Menu_Credits"), EBuzMenuAction::Credits, true });
 	Out.Add({ TEXT("Menu_Quit"), EBuzMenuAction::Quit, true });
 	if (TitleText)
 	{

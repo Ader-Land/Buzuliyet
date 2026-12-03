@@ -20,7 +20,8 @@ enum class EBuzMenuAction : uint8
 	Quit,
 	Resume,
 	LoadLast,
-	MainMenu
+	MainMenu,
+	Credits
 };
 
 /**
@@ -71,6 +72,11 @@ protected:
 	UFUNCTION()
 	void HandleSettingsClosed();
 
+	void OpenCredits();
+
+	UFUNCTION()
+	void HandleCreditsFinished();
+
 	UPROPERTY(meta = (BindWidget)) TObjectPtr<UVerticalBox> MenuList;
 	UPROPERTY(meta = (BindWidgetOptional)) TObjectPtr<UTextBlock> TitleText;
 	UPROPERTY(meta = (BindWidgetOptional)) TObjectPtr<UTextBlock> TaglineText;
@@ -85,7 +91,7 @@ protected:
 	int32 Selected = 0;
 };
 
-/** Title screen: Devam (when a save exists), Yeni oyun, Ayarlar, Cikis. */
+/** Title screen: Devam (when a save exists), Yeni oyun, Ayarlar, Emegi gecenler, Cikis. */
 UCLASS(Abstract)
 class BUZULIYET_API UBuzMainMenuWidget : public UBuzMenuWidget
 {

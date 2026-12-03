@@ -33,4 +33,6 @@
 
 ## Notlar
 
--
+- 2026-12-03: Kararlar: gamepad testi ertelendi (donanım yok); Steam entegrasyonu ve mağaza materyalleri sonraya; oyun adı "Buzuliyet" kesinleşti; hedef PC (RTX 3070 Ti) ölçümü yapılabilir. Kredi ekranı kullanıcı isteğiyle fazın ilk adımı (9.A).
+- 2026-12-03 (9.A): Kredi ekranı `WBP_Credits` + `UBuzCreditsWidget` (`Credits_*`, `Menu_Credits` "Emeği geçenler"; `setup_credits.py`): siyah fon üzerinde yavaş kayan yazı (yapım Ader-Land, araçlar: Unreal Engine 5.7 ve Blender, ses/müzik/simge/yazı tipi atıfları, beş bilimsel kaynak, Epic EULA ticari marka bildirimi), son satır "Oynadığınız için teşekkürler." ortada durur, sonra kararır. Hız ve bekleme `DA_UIStyle` (`CreditsScrollSpeed` 45, `CreditsEndHoldSeconds` 4). Ana menüden açılır (Esc/Enter/tıklama kapatır); oyun sonunda "Gerçek ve kurgu"dan sonra atlanamaz olarak oynar, bitince ana menü. PIE'de doğrulandı: menü girişi, kayma, menüye dönüş, Epilog → Gerçek ve kurgu → Krediler → ana menü.
+

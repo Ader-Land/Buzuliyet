@@ -19,6 +19,7 @@
 #include "Narration/BuzNarrationComponent.h"
 #include "Save/BuzSaveSubsystem.h"
 #include "Survival/BuzVitalsComponent.h"
+#include "UI/BuzCreditsWidget.h"
 #include "UI/BuzFactsWidget.h"
 #include "UI/BuzUIStyle.h"
 #include "Weather/BuzWeatherActor.h"
@@ -357,6 +358,27 @@ bool ABuzCinematicDirector::OpenFacts()
 }
 
 void ABuzCinematicDirector::HandleFactsClosed()
+{
+	// the credits roll straight after the facts, still in the end-of-game state; the main menu comes when they end
+	APlayerController* PC = UGameplayStatics::GetPlayerController(this, 0);
+	UClass* CreditsClass = UBuzUIStyle::Get()->CreditsClass.LoadSynchronous();
+	UBuzCreditsWidget* Credits = (PC && CreditsClass) ? CreateWidget<UBuzCreditsWidget>(PC, CreditsClass) : nullptr;
+	if (!Credits)
+	{
+		UE_LOG(LogBuzuliyet, Warning, TEXT("Credits could not be created (DA_UIStyle.CreditsClass)."));
+		HandleCreditsFinished();
+		return;
+	}
+	Credits->bSkippable = false;
+	Credits->AddToViewport(40);
+	Credits->OnFinished.AddUniqueDynamic(this, &ABuzCinematicDirector::HandleCreditsFinished);
+	FInputModeUIOnly Mode;
+	Mode.SetWidgetToFocus(Credits->TakeWidget());
+	PC->SetInputMode(Mode);
+	PC->SetShowMouseCursor(false);
+}
+
+void ABuzCinematicDirector::HandleCreditsFinished()
 {
 	bFactsShowing = false;
 	if (APlayerController* PC = UGameplayStatics::GetPlayerController(this, 0))

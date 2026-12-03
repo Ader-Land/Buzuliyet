@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "name": "WBP_Credits",
+  "parentClass": "/Script/Buzuliyet.BuzCreditsWidget",
+  "metadata": {"description": "The credits roll. A full-screen black Backdrop (after the build: set_anchor_preset stretch_fill, offsets 0) and a Column (top centre, auto size) whose Body UBuzCreditsWidget fills from ST_UI Credits_* and scrolls."},
+  "rootWidget": {
+    "type": "CanvasPanel", "id": "Root",
+    "children": [
+      {"type": "Border", "id": "Backdrop", "slot": {"anchorPreset": "center", "position": {"x": 0, "y": 0}, "alignment": {"x": 0.5, "y": 0.5}, "size": {"x": 100, "y": 100}}},
+      {"type": "SizeBox", "id": "Column", "style": {"width": 900}, "slot": {"anchorPreset": "top_center", "position": {"x": 0, "y": 0}, "alignment": {"x": 0.5, "y": 0}, "autoSize": true}, "children": [
+        {"type": "VerticalBox", "id": "Body", "children": []}
+      ]}
+    ]
+  }
+}
