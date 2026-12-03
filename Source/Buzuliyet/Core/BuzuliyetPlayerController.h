@@ -105,6 +105,10 @@ public:
 	UFUNCTION(Exec)
 	void BuzCinematic(const FString& Id);
 
+	/** BuzLook 1 15 : show the town sunny (0-1) at an hour (negative: the game clock), as the cinematics do (testing only). */
+	UFUNCTION(Exec)
+	void BuzLook(float Sunny01, float Hour = -1.f);
+
 	/** BuzCinematicStop : end the playing cinematic without its end effects (testing only). */
 	UFUNCTION(Exec)
 	void BuzCinematicStop();

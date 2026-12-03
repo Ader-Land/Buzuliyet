@@ -74,6 +74,36 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Weather", meta = (ClampMin = "0.0"))
 	float CalmFogHeightFalloff = 0.2f;
 
+	// ---- presentation for the cinematics (keyed by Sequencer; play never touches these and the director resets them when a film ends)
+
+	/**
+	 * 0 = the frozen town of the game, 1 = the sunny town before the cold. Drives MPC_World SnowAmount/FrozenAmount (every surface material
+	 * melts its snow), the falling snow, the light, fog and clouds (DA_WeatherSettings "Sunny") and hides everything tagged WinterOnly.
+	 * Animating it from 1 to 0 is the cold spreading over the town (opening act 2, the epilogue's same-frame turns).
+	 */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Interp, Category = "Presentation", meta = (ClampMin = "0.0", ClampMax = "1.0"))
+	float SunnyBlend = 0.f;
+
+	/** Hour of day the sun and sky show instead of the game clock; negative follows the clock (the clock itself is not changed). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Interp, Category = "Presentation")
+	float PresentationHour = -1.f;
+
+	/** Back to the game's own look (no sunny blend, the real clock). */
+	UFUNCTION(BlueprintCallable, Category = "Presentation")
+	void ResetPresentation();
+
+	/** Tag that marks winter-only actors and components. */
+	static const FName WinterOnlyTag;
+
+	/** Tag of actors that exist only in the sunny town (saved hidden in game; shown while the blend is past the threshold). */
+	static const FName SummerOnlyTag;
+
+	static ABuzWeatherActor* Find(const UObject* WorldContext);
+
+	/** MPC_World (SnowAmount, FrozenAmount); loaded by path when not set. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Presentation")
+	TObjectPtr<class UMaterialParameterCollection> WorldParameters;
+
 protected:
 	virtual void BeginPlay() override;
 
@@ -101,4 +131,24 @@ private:
 	float MidpointBlend = -1.f;
 
 	bool bShowDebug = false;
+
+	void ApplyPresentation(const UBuzWeatherSettings& Settings);
+
+	/** Last values written to the MPC (negative: never written). */
+	float AppliedSnow = -1.f;
+	bool bWinterHidden = false;
+
+	struct FHiddenActor
+	{
+		TWeakObjectPtr<AActor> Actor;
+		bool bWasHidden = false;
+	};
+	struct FHiddenComponent
+	{
+		TWeakObjectPtr<USceneComponent> Component;
+		bool bWasVisible = true;
+	};
+	/** What was hidden for the sunny look and how it looked before, so the winter state (a smashed shutter's ice, an opened door) comes back as it was. */
+	TArray<FHiddenActor> HiddenActors;
+	TArray<FHiddenComponent> HiddenComponents;
 };

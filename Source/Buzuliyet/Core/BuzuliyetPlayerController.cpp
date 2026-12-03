@@ -305,6 +305,15 @@ void ABuzuliyetPlayerController::BuzCinematic(const FString& Id)
 	}
 }
 
+void ABuzuliyetPlayerController::BuzLook(float Sunny01, float Hour)
+{
+	if (ABuzWeatherActor* Weather = ABuzWeatherActor::Find(this))
+	{
+		Weather->SunnyBlend = FMath::Clamp(Sunny01, 0.f, 1.f);
+		Weather->PresentationHour = Hour;
+	}
+}
+
 void ABuzuliyetPlayerController::BuzCinematicStop()
 {
 	if (ABuzCinematicDirector* Director = ABuzCinematicDirector::Find(this))

@@ -190,4 +190,31 @@ public:
 	/** Seconds the tone takes to turn once the flag is set. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Midpoint", meta = (ClampMin = "0.1"))
 	float MidpointBlendSeconds = 12.f;
+
+	// ---- the sunny town (Phase 8: the opening's first act and the epilogue's "before" shots; ABuzWeatherActor::SunnyBlend 0-1 blends towards these)
+	/** Multiplies the sun colour of the hour (a warm summer afternoon). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sunny")
+	FLinearColor SunnySunTint = FLinearColor(1.f, 0.94f, 0.82f);
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sunny", meta = (ClampMin = "0.0", ClampMax = "3.0"))
+	float SunnySunScale = 1.1f;
+
+	/** Bare ground bounces less light than snow, so the sky fills a little more. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sunny", meta = (ClampMin = "0.0", ClampMax = "3.0"))
+	float SunnySkyScale = 1.15f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sunny", meta = (ClampMin = "0.0", ClampMax = "2.0"))
+	float SunnyFogDensityScale = 0.55f;
+
+	/** Fog colour of a clear summer haze (replaces the hour's colour). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sunny")
+	FLinearColor SunnyFogColor = FLinearColor(0.62f, 0.7f, 0.82f);
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sunny", meta = (ClampMin = "0.0", ClampMax = "1.0"))
+	float SunnyCloudCoverage = 0.25f;
+
+	/** Actors and components tagged WinterOnly (snow banks, icicles, ice on doors, prints in the snow) vanish once the blend passes this,
+	 *  and SummerOnly ones (the plane trees' leaves) appear. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sunny", meta = (ClampMin = "0.0", ClampMax = "1.0"))
+	float WinterOnlyHideAbove = 0.35f;
 };

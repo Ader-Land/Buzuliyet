@@ -275,8 +275,9 @@ def ground(n=1024, seed=81):
 
 
 # ------------------------------------------------------------------ road: packed dirty snow with ruts
-def road(n=1024, seed=91):
-    """Village gravel road under thin, dirty snow: dark gritty ground with ruts and patchy slush."""
+def road(n=1024, seed=91, dry=False):
+    """Village gravel road under thin, dirty snow: dark gritty ground with ruts and patchy slush. dry=True: the same road in summer
+    (T_RoadDry, Phase 8 sunny town): no slush, a little dustier, same ruts so the shared normal map still fits."""
     a = fbm_fft(n, 2.2, seed)
     b = fbm_fft(n, 1.0, seed + 1)
     f1, f2, v = voronoi(n, 70, seed + 2)
@@ -287,10 +288,34 @@ def road(n=1024, seed=91):
     snow = smooth(fbm_fft(n, 2.4, seed + 3), 0.52, 0.72) * (1.0 - 0.7 * rut)   # slush clings to the ridge between the ruts
     base = lerp3(col(0.27, 0.24, 0.21) + 0 * h[..., None], col(0.40, 0.37, 0.33), v)
     base = base * (0.7 + 0.5 * a[..., None]) * (0.75 + 0.35 * grit[..., None])
+    if dry:
+        dust = smooth(fbm_fft(n, 2.4, seed + 3), 0.45, 0.8) * (1.0 - 0.6 * rut)
+        albedo = lerp3(base * 1.12, col(0.52, 0.47, 0.40) + 0 * h[..., None], np.clip(dust * 0.45, 0, 1))
+        ao = np.clip(0.55 + 0.45 * a, 0, 1)
+        rough = np.clip(0.85 - 0.1 * rut + 0.1 * b, 0.5, 1.0)
+        save('RoadDry', albedo, h, rough, ao, np.zeros_like(h), 3.5)
+        return
     albedo = lerp3(base, col(0.82, 0.84, 0.88) + 0 * h[..., None], np.clip(snow * 0.8, 0, 1))
     ao = np.clip(0.55 + 0.45 * a, 0, 1)
     rough = np.clip(0.8 - 0.25 * rut + 0.1 * b - 0.2 * snow, 0.35, 1.0)
     save('Road', albedo, h, rough, ao, np.zeros_like(h), 3.5)
+
+
+# ------------------------------------------------------------------ summer grass with bare patches (Phase 8 sunny town; same 1 m tile as ground)
+def grass(n=1024, seed=111):
+    a = fbm_fft(n, 2.3, seed)
+    b = fbm_fft(n, 1.1, seed + 1)
+    blades = smooth(fbm_fft(n, 0.15, seed + 2, stretch=(1.0, 4.0)), 0.2, 0.8)
+    patch = smooth(fbm_fft(n, 2.0, seed + 3), 0.74, 0.86)          # worn, bare earth here and there
+    green = lerp3(col(0.10, 0.17, 0.05) + 0 * a[..., None], col(0.24, 0.31, 0.09), smooth(a, 0.25, 0.85))
+    green = lerp3(green, col(0.33, 0.33, 0.14) + 0 * a[..., None], smooth(b, 0.6, 0.95) * 0.6)   # dry yellowish tufts
+    green = green * (0.6 + 0.65 * blades[..., None])
+    earth = col(0.30, 0.25, 0.19)[None, None, :] * (0.8 + 0.3 * b[..., None])
+    albedo = lerp3(green, earth, patch)
+    h = 0.5 * blades + 0.3 * a - 0.2 * patch
+    ao = np.clip(0.55 + 0.45 * blades, 0, 1)
+    rough = np.clip(0.75 + 0.2 * b, 0.5, 1.0)
+    save('Grass', albedo, h, rough, ao, np.zeros_like(h), 3.0)
 
 
 # ------------------------------------------------------------------ concrete
@@ -307,6 +332,11 @@ def concrete(n=1024, seed=101):
     save('Concrete', albedo, h, rough, ao, np.zeros_like(h), 3.0)
 
 
-for fn in (stone, plaster, wood, roof_metal, roof_tile, snow, rock, ground, road, concrete):
-    fn()
+import sys
+ALL = {'stone': stone, 'plaster': plaster, 'wood': wood, 'roof_metal': roof_metal, 'roof_tile': roof_tile, 'snow': snow, 'rock': rock,
+       'ground': ground, 'road': road, 'road_dry': lambda: road(dry=True), 'grass': grass, 'concrete': concrete}
+# blender.exe -b --factory-startup --python gen_textures.py -- grass road_dry   (only these sets; nothing after -- builds all)
+ONLY = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else list(ALL)
+for key in ONLY:
+    ALL[key]()
 print('textures done')

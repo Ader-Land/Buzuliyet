@@ -19,6 +19,7 @@
 #include "Narration/BuzNarrationComponent.h"
 #include "Save/BuzSaveSubsystem.h"
 #include "Survival/BuzVitalsComponent.h"
+#include "Weather/BuzWeatherActor.h"
 
 ABuzCinematicDirector::ABuzCinematicDirector()
 {
@@ -110,6 +111,14 @@ void ABuzCinematicDirector::EnterCinematicState(bool bEnter)
 	if (ABuzuliyetGameState* State = World ? World->GetGameState<ABuzuliyetGameState>() : nullptr)
 	{
 		State->SetWeatherPaused(bEnter);
+	}
+	if (!bEnter)
+	{
+		// a film may have keyed the sunny town or its own hour; play always returns to the frozen town and the real clock
+		if (ABuzWeatherActor* Weather = ABuzWeatherActor::Find(this))
+		{
+			Weather->ResetPresentation();
+		}
 	}
 	ABuzuliyetCharacter* Pawn = Cast<ABuzuliyetCharacter>(UGameplayStatics::GetPlayerPawn(this, 0));
 	if (!Pawn)
