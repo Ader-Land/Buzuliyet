@@ -34,6 +34,14 @@ Giriş yapılmış hesapla Freesound'dan alındı (3 Aralık 2026); hepsi "Creat
 
 Not: Çoğu dosya Freesound'un HQ önizlemesidir (OGG, yaklaşık 128 kbps); orijinal indirme, çapraz alan yönlendirmesi yüzünden otomatik alınamadı. Döngüler 4-60 sn'ye kırpılıp sonu başına eşit güçte çapraz geçişle bağlandı. Sayfa adresi: `https://freesound.org/people/<yazar>/sounds/<no>/`.
 
+## Müzik (Freesound, CC0)
+
+| Freesound no | Ad | Yazar | Oyunda | Ham dosya |
+| --- | --- | --- | --- | --- |
+| 496204 | Daylight | Andrewkn | Music_Opening | HQ önizleme OGG (`Freesound/MusicRaw`) |
+| 686660 | The slow music of our breakup | xkeril | Music_EmptyHouse | HQ önizleme OGG |
+| 819108 | TheEternalLighthouse - a soft slow piano with basic chords and Rythm for my book promo video | jcmbo369 | Music_Final | HQ önizleme OGG |
+
 ## Hâlâ sentez
 Breath_Calm (sakin nefes) ve kapı kilit/ateş yakma gibi 7.C'de gerekecek bazı sesler.
 

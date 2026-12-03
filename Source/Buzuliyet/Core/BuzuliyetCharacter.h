@@ -13,6 +13,7 @@ class UBuzInteractionComponent;
 class UBuzInventoryComponent;
 class UBuzAmbienceComponent;
 class UBuzInnerVoiceComponent;
+class UBuzMusicComponent;
 class UBuzNarrationComponent;
 class UBuzSleepComponent;
 class UBuzSurvivalSettings;
@@ -104,6 +105,9 @@ protected:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Narration")
 	TObjectPtr<UBuzInnerVoiceComponent> InnerVoice;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Audio")
+	TObjectPtr<UBuzMusicComponent> Music;
 
 	/** Tunable survival numbers (DA_SurvivalSettings). */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Survival")

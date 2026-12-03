@@ -304,7 +304,7 @@ Bu değerler prototipte ayarlanmak üzere ilk tahminlerdir. Ölçerler 0-100 ara
 
 **Gün/gece ve fırtına kararları.** Oyun saati doğrusal akar (20 dakikada 24 saat; 1 oyun saati = 50 sn). Gündüz 06:00-21:36 (yaklaşık 13 dakika), gece 21:36-06:00 (yaklaşık 7 dakika); oyun 07:00'de başlar. Fırtına zamanlayıcısı oynama süresiyle işler (oyun saatine bağlı değildir) ve uyku sırasında durur. İlk fırtına 900. saniyede başlar; sonraki fırtınalar önceki başlangıçtan 720 sn sonra başlar. Fırtına 120 sn sürer: uyarı (başlangıçtan 30 sn önce) boyunca rüzgar sesi yükselir, yoğunluk başlangıçtan sonra yaklaşık 20 sn'de 0'dan 1'e çıkar, son yaklaşık 15 sn'de söner. Rüzgar +X (batıdan doğuya) eser; açık havada yürüme hızı yoğunlukla orantılı olarak %30'a kadar düşer ve oyuncu rüzgar yönünde hafifçe sürüklenir (azami yürüme hızının %15'i). Whiteout görüş mesafesi 8 m (sis yoğunluğu görüş mesafesinden türetilir). Kapalı oda dışındaki her ateş (gaz ocağı dahil, rüzgardan korunmuş girinti de) fırtına yoğunluğu 0,3'e ulaşınca söner ve fırtınada yakılamaz; soba etkilenmez. Radyo sesi %60, adım sesi (yer tutucu değer, ses fazında ayarlanır) %70'e kadar azalır; bu değerler ses sistemi gelince okunur.
 
-**Müzik tetikleri.** Üç parça: açılış sinematiği (sıcak kasabadan soğuğa, giderek sessizleşen), boş ev (sesli mesajdan sonra), final (çıkış açılınca başlar ve epilog boyunca sürer).
+**Müzik tetikleri.** Üç parça: açılış sinematiği (sıcak kasabadan soğuğa, giderek sessizleşen), boş ev (sesli mesajdan sonra), final (çıkış açılınca başlar ve epilog boyunca sürer). *Uygulama (Faz 7.G):* telifsiz (CC0) parçalar; boş ev parçası `MessageHeard` ile girer, evden çıkınca (`Midpoint`) 12 sn'de söner; final `ExitOpen` ile; konuşma sırasında müzik %40'a iner.
 
 ## Varlık listesi (taslak)
 
@@ -400,5 +400,5 @@ Tüm tasarım kararları verildi. Aşağıdaki maddeler kasıtlı olarak sonraya
 - [ ] Radyo ve epilog metnindeki tüm olgusal cümlelerin kaynak künyeleriyle doğrulanması (yayın öncesi)
 - [ ] Sayısal başlangıç değerlerinin prototipte denenmesi ve ayarlanması
 - [ ] İlk 10 dakikanın tempo ayarı (prototipte test edilecek) (Tempo testi yapıldı 2026-11-24 ve ısı başlangıcı ayarlandı; gerçek oyuncuyla test Faz 9'da)
-- [ ] Müzik parçalarının üretimi
+- [x] Müzik parçalarının üretimi (2026-12-03: Freesound CC0 parçalar, `Source_Art/Audio/Downloaded/SOURCES.md`)
 - [ ] Oyun adının kesinleşmesi (Buzuliyet şimdilik çalışma adı)

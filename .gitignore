@@ -29,3 +29,6 @@ Plugins/*/Saved/
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# converted music WAVs: rebuilt from Downloaded/Freesound/MusicRaw by Source_Art/Audio/convert_music.py (size)
+Source_Art/Audio/Downloaded/Freesound/Music/

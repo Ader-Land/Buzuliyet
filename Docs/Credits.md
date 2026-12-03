@@ -32,6 +32,7 @@ Tabela dokuları Blender'da Arial Bold ile PNG'ye basıldı; yazı tipi dosyası
 | --- | --- | --- |
 | Kenney (kenney.nl): Impact Sounds, RPG Audio, Interface Sounds | CC0 1.0 (atıf zorunlu değil) | Adımlar (kar, ahşap, beton, merdiven), kapı, gıcırtı, darbe, eşya alma/bırakma, arayüz sesleri; dosya eşlemesi `Source_Art/Audio/convert_kenney.py`, ayrıntı `Source_Art/Audio/Downloaded/SOURCES.md` |
 | Freesound (dhallcomposer, SignatureSoundsOrg, BurghRecords, aleclubin, parkersenk, Vanalosswen, Vrymaa, HenKonen, ElevatorFan2020, ReadeOnly, logant547, craigglenday, squashy555, moai15, Stroms) | CC0 (atıf zorunlu değil) | Rüzgâr, kar yağışı, oda tonu, ağır nefes, titreme, buz çatırtısı, ateş, jeneratör, traktör rölantisi, şarj uğultusu, yeme/içme, sıvı dökme, otomatik kapı; ayrıntı `Source_Art/Audio/Downloaded/SOURCES.md` |
+| Freesound müzik: Andrewkn (Daylight), xkeril (The slow music of our breakup), jcmbo369 (TheEternalLighthouse) | CC0 (atıf zorunlu değil) | Açılış, boş ev ve final müziği; ayrıntı `Source_Art/Audio/Downloaded/SOURCES.md` |
 | Kendi sentezimiz (`Source_Art/Audio/synth_ambience.py`) | Atıf gerekmez | Sakin nefes ve kalan yer tutucular |
 
 Jenerik önerisi: "Ses efektleri: Kenney ve Freesound katkıcıları (CC0)".
