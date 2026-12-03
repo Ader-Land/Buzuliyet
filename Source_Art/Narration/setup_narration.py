@@ -176,7 +176,7 @@ dt = unreal.load_asset(DT)
 csv = 'Name,TextKey,Kind,Speaker,Seconds,GapAfter,Sound\n' + '\n'.join(
     '%s,Voice_%s,%s,%s,%s,%s,' % (k, k, r[0], r[4] if len(r) > 4 else 'None', r[1], r[2]) for k, r in LINES.items())
 for k in EPILOGUE_KEYS:
-    _len = len(str(unreal.StringTableLibrary.get_table_entry_source_string('/Game/Buzuliyet/UI/ST_UI', k)))
+    _len = len(str(unreal.StringTableLibrary.get_table_entry_source_string('/Game/Buzuliyet/UI/ST_UI.ST_UI', k)))
     csv += '\n%s,%s,Dialogue,Narrator,%s,0.9,' % (k, k, round(max(3.0, 0.07 * _len + 1.2), 1))
 ok = unreal.DataTableFunctionLibrary.fill_data_table_from_csv_string(dt, csv)
 print('csv ok', ok, [str(n) for n in dt.get_row_names()])

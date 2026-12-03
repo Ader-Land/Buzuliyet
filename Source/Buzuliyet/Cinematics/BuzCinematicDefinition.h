@@ -84,4 +84,8 @@ public:
 	/** Ends the session in the main menu instead of returning to play (the epilogue). */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Cinematic")
 	bool bReturnToMainMenu = false;
+
+	/** Shows the "Gercek ve kurgu" screen (UBuzFactsWidget) after the film, still in the cinematic state; the main menu follows when it is closed. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Cinematic")
+	bool bShowFactsOnFinish = false;
 };

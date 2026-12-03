@@ -19,6 +19,8 @@
 #include "Narration/BuzNarrationComponent.h"
 #include "Save/BuzSaveSubsystem.h"
 #include "Survival/BuzVitalsComponent.h"
+#include "UI/BuzFactsWidget.h"
+#include "UI/BuzUIStyle.h"
 #include "Weather/BuzWeatherActor.h"
 
 ABuzCinematicDirector::ABuzCinematicDirector()
@@ -260,6 +262,7 @@ void ABuzCinematicDirector::Finish(bool bApplyEndEffects)
 		return;
 	}
 	UBuzCinematicDefinition* Done = Active;
+	const bool bFacts = bApplyEndEffects && Done->bShowFactsOnFinish;
 
 	// cues at the very end (a last fade) still fire when the final frame lands between ticks
 	if (bApplyEndEffects)
@@ -271,7 +274,10 @@ void ABuzCinematicDirector::Finish(bool bApplyEndEffects)
 		}
 	}
 
-	EnterCinematicState(false);
+	if (!bFacts)
+	{
+		EnterCinematicState(false);
+	}
 	Active = nullptr;
 	SetActorTickEnabled(false);
 	if (SequenceActor)
@@ -313,15 +319,53 @@ void ABuzCinematicDirector::Finish(bool bApplyEndEffects)
 			Save->SaveGame();
 		}
 	}
+	if (bFacts && OpenFacts())
+	{
+		return;
+	}
 	if (!Done->NextCinematic.IsNone())
 	{
 		PlayCinematic(Done->NextCinematic);
 	}
-	else if (Done->bReturnToMainMenu)
+	else if (Done->bReturnToMainMenu || bFacts)
 	{
 		if (UBuzGameInstance* GI = Cast<UBuzGameInstance>(GetGameInstance()))
 		{
 			GI->ReturnToMainMenu();
 		}
+	}
+}
+
+bool ABuzCinematicDirector::OpenFacts()
+{
+	APlayerController* PC = UGameplayStatics::GetPlayerController(this, 0);
+	UClass* FactsClass = UBuzUIStyle::Get()->FactsClass.LoadSynchronous();
+	UBuzFactsWidget* Facts = (PC && FactsClass) ? CreateWidget<UBuzFactsWidget>(PC, FactsClass) : nullptr;
+	if (!Facts)
+	{
+		UE_LOG(LogBuzuliyet, Warning, TEXT("Facts screen could not be created (DA_UIStyle.FactsClass)."));
+		return false;
+	}
+	bFactsShowing = true;
+	Facts->AddToViewport(40);
+	Facts->OnClosed.AddUniqueDynamic(this, &ABuzCinematicDirector::HandleFactsClosed);
+	FInputModeUIOnly Mode;
+	Mode.SetWidgetToFocus(Facts->TakeWidget());
+	PC->SetInputMode(Mode);
+	PC->SetShowMouseCursor(true);
+	return true;
+}
+
+void ABuzCinematicDirector::HandleFactsClosed()
+{
+	bFactsShowing = false;
+	if (APlayerController* PC = UGameplayStatics::GetPlayerController(this, 0))
+	{
+		PC->SetShowMouseCursor(false);
+		PC->SetInputMode(FInputModeGameOnly());
+	}
+	if (UBuzGameInstance* GI = Cast<UBuzGameInstance>(GetGameInstance()))
+	{
+		GI->ReturnToMainMenu();
 	}
 }

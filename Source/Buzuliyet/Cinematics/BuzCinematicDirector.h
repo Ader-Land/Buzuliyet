@@ -39,7 +39,7 @@ public:
 	bool PlayCinematic(FName Id);
 
 	UFUNCTION(BlueprintPure, Category = "Cinematic")
-	bool IsPlaying() const { return Active != nullptr; }
+	bool IsPlaying() const { return Active != nullptr || bFactsShowing; }
 
 	UFUNCTION(BlueprintPure, Category = "Cinematic")
 	FName GetActiveId() const;
@@ -68,6 +68,12 @@ private:
 	UFUNCTION()
 	void HandleSequenceFinished();
 
+	UFUNCTION()
+	void HandleFactsClosed();
+
+	/** Opens the facts screen; false when it cannot be built (the caller goes on to the main menu). */
+	bool OpenFacts();
+
 	void EnterCinematicState(bool bEnter);
 	void FireCue(int32 Index);
 	void Finish(bool bApplyEndEffects);
@@ -84,4 +90,7 @@ private:
 	/** Cue indices in time order and how many have fired. */
 	TArray<int32> CueOrder;
 	int32 NextCue = 0;
+
+	/** The facts screen is up after the epilogue: the cinematic state (no input, paused vitals, hidden meters) holds until it closes. */
+	bool bFactsShowing = false;
 };

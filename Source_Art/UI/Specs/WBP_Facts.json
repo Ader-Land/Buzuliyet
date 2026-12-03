@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "name": "WBP_Facts",
+  "parentClass": "/Script/Buzuliyet.BuzFactsWidget",
+  "metadata": {"description": "The 'Gercek ve kurgu' screen after the epilogue. A full-screen black Backdrop and a centred text column (Body) that UBuzFactsWidget fills from ST_UI Facts_*."},
+  "rootWidget": {
+    "type": "CanvasPanel", "id": "Root",
+    "children": [
+      {
+        "type": "Border", "id": "Backdrop",
+        "slot": {"anchorPreset": "center", "position": {"x": 0, "y": 0}, "alignment": {"x": 0.5, "y": 0.5}, "size": {"x": 100, "y": 100}},
+        "children": [
+          {"type": "SizeBox", "id": "ColumnWidth", "style": {"width": 1040}, "slot": {"hAlign": "Center", "vAlign": "Center"}, "children": [
+            {"type": "VerticalBox", "id": "Body", "children": []}
+          ]}
+        ]
+      }
+    ]
+  }
+}

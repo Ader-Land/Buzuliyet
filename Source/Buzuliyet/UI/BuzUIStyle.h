@@ -83,6 +83,10 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Screen") TSoftClassPtr<UUserWidget> SettingsClass;
 	/** The reading screen of the written notes (WBP_Note). */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Screen") TSoftClassPtr<UUserWidget> NoteClass;
+	/** The "Gercek ve kurgu" screen after the epilogue (WBP_Facts). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Screen") TSoftClassPtr<UUserWidget> FactsClass;
+	/** The facts screen cannot be left before this (reading time); then the continue button appears. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Screen", meta = (ClampMin = "0.0")) float FactsMinSeconds = 30.f;
 
 	// ---- icons (game-icons.net, CC BY 3.0)
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Icon") TObjectPtr<UTexture2D> HeatIcon;
