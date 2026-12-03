@@ -9,6 +9,13 @@
 #include "Sound/SoundBase.h"
 #include "Survival/BuzVitalsComponent.h"
 
+namespace
+{
+	// the faders of persistent loops start here, never at 0 (see StartLoop)
+	constexpr float LoopStartLevel = 0.0001f;
+}
+
+
 const UBuzAudioSettings* UBuzAudioSettings::Get()
 {
 	static TWeakObjectPtr<const UBuzAudioSettings> Cached;
@@ -126,8 +133,15 @@ UAudioComponent* UBuzAudioLibrary::StartLoop(const UObject* WorldContext, FName 
 	{
 		return nullptr;
 	}
-	// persistent: kept alive when it is silent so the level can follow the weather without restarting the loop
-	UAudioComponent* Loop = UGameplayStatics::SpawnSound2D(WorldContext, Sound, 0.f, 1.f, 0.f, nullptr, true, false);
+	// persistent: kept alive when it is silent so the level can follow the weather without restarting the loop.
+	// The volume multiplier must be 1: RefreshLoop only moves the fader (AdjustVolume), and the two multiply, so a loop spawned at
+	// multiplier 0 stayed silent forever (every ambience loop and the music were inaudible). The fader starts almost closed instead:
+	// exactly 0 counts as a user fade-out to the engine, which ends the sound's active time and no later AdjustVolume brings it back.
+	UAudioComponent* Loop = UGameplayStatics::SpawnSound2D(WorldContext, Sound, 1.f, 1.f, 0.f, nullptr, true, false);
+	if (Loop)
+	{
+		Loop->AdjustVolume(0.f, LoopStartLevel);
+	}
 	return Loop;
 }
 
@@ -139,8 +153,14 @@ UAudioComponent* UBuzAudioLibrary::StartLoopAttached(const UObject* WorldContext
 	{
 		return nullptr;
 	}
-	return UGameplayStatics::SpawnSoundAttached(Sound, Parent, NAME_None, FVector::ZeroVector, EAttachLocation::KeepRelativeOffset, false, 0.f, 1.f, 0.f,
-		UBuzAudioSettings::Get()->DefaultAttenuation, nullptr, false);
+	// (multiplier 1, fader closed: see StartLoop)
+	UAudioComponent* Loop = UGameplayStatics::SpawnSoundAttached(Sound, Parent, NAME_None, FVector::ZeroVector, EAttachLocation::KeepRelativeOffset, false,
+		1.f, 1.f, 0.f, UBuzAudioSettings::Get()->DefaultAttenuation, nullptr, false);
+	if (Loop)
+	{
+		Loop->AdjustVolume(0.f, LoopStartLevel);
+	}
+	return Loop;
 }
 
 float UBuzAudioLibrary::RefreshLoop(const UObject* WorldContext, UAudioComponent* Loop, FName CueName, float Scale, float FadeSeconds)
@@ -151,7 +171,9 @@ float UBuzAudioLibrary::RefreshLoop(const UObject* WorldContext, UAudioComponent
 		return 0.f;
 	}
 	const float Volume = FMath::Max(ComputeVolume(WorldContext, *Cue, Scale), 0.f);
-	Loop->AdjustVolume(FadeSeconds, Volume);
+	// a loop is muted, never faded to exactly 0: that is an engine fade-out which ends the sound for good (indoors the snow, out of a storm
+	// the storm wind... went silent forever the first time their level reached 0)
+	Loop->AdjustVolume(FadeSeconds, FMath::Max(Volume, LoopStartLevel));
 	if (Cue->bMuffledIndoors)
 	{
 		const bool bIndoors = IsListenerIndoors(WorldContext);

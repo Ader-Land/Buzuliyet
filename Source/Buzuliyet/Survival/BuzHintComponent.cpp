@@ -141,6 +141,13 @@ void UBuzHintComponent::TickComponent(float DeltaTime, ELevelTick TickType, FAct
 		return;
 	}
 
+	// a cinematic or sleep pauses the simulation: the time spent watching is not time spent stuck (the opening's 3 minutes used to
+	// raise the first hint the moment play began)
+	const UBuzVitalsComponent* Vitals = GetOwner() ? GetOwner()->FindComponentByClass<UBuzVitalsComponent>() : nullptr;
+	if (Vitals && Vitals->bSimulationPaused)
+	{
+		return;
+	}
 	IdleSeconds += DeltaTime;
 
 	if (RaisedLevel < 2 && IdleSeconds >= Settings->HintDelay2Seconds)

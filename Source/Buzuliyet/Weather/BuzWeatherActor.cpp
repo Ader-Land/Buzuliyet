@@ -152,6 +152,7 @@ void ABuzWeatherActor::ResetPresentation()
 {
 	SunnyBlend = 0.f;
 	PresentationHour = -1.f;
+	PresentationStorm = 0.f;
 }
 
 void ABuzWeatherActor::ApplyPresentation(const UBuzWeatherSettings& Settings)
@@ -229,7 +230,9 @@ void ABuzWeatherActor::ApplyPresentation(const UBuzWeatherSettings& Settings)
 void ABuzWeatherActor::ApplyLighting(const ABuzuliyetGameState& State, const UBuzWeatherSettings& Settings)
 {
 	const float Hour = PresentationHour >= 0.f ? FMath::Fmod(PresentationHour, 24.f) : State.GameTimeHours;
-	const float Storm = State.StormIntensity;
+	// a film's storm darkens light and sky fully but thickens the fog only a little (the camera must still see the town)
+	const float Storm = FMath::Max(State.StormIntensity, PresentationStorm);
+	const float FogStorm = FMath::Max(State.StormIntensity, PresentationStorm * 0.3f);
 	const float Sunny = FMath::Clamp(SunnyBlend, 0.f, 1.f);
 	const FBuzWeatherRow Row = SampleTable(Hour);
 
@@ -275,9 +278,9 @@ void ABuzWeatherActor::ApplyLighting(const ABuzuliyetGameState& State, const UBu
 		UExponentialHeightFogComponent* Fog = HeightFog->GetComponent();
 		const float CalmDensity = Row.FogDensity * FMath::Lerp(1.f, Settings.MidpointFogDensityScale, Mid) * FMath::Lerp(1.f, Settings.SunnyFogDensityScale, Sunny);
 		const FLinearColor CalmColor = FMath::Lerp(Row.FogColor * FMath::Lerp(FLinearColor::White, Settings.MidpointFogTint, Mid), Settings.SunnyFogColor, Sunny);
-		Fog->SetFogDensity(FMath::Lerp(CalmDensity, StormDensity, Storm));
+		Fog->SetFogDensity(FMath::Lerp(CalmDensity, StormDensity, FogStorm));
 		Fog->SetFogInscatteringColor(FMath::Lerp(CalmColor, Settings.StormFogColor, Storm));
-		Fog->SetFogHeightFalloff(FMath::Lerp(CalmFogHeightFalloff, StormFogHeightFalloff, Storm));
+		Fog->SetFogHeightFalloff(FMath::Lerp(CalmFogHeightFalloff, StormFogHeightFalloff, FogStorm));
 	}
 
 	if (CloudMaterial)
@@ -323,7 +326,7 @@ void ABuzWeatherActor::UpdateSnow(const ABuzuliyetGameState& State, const UBuzWe
 	const float FadeRate = Settings.SnowIndoorFadeSeconds > KINDA_SMALL_NUMBER ? DeltaSeconds / Settings.SnowIndoorFadeSeconds : 1.f;
 	SnowOutdoor = FMath::Clamp(SnowOutdoor + (bIndoors ? -FadeRate : FadeRate), 0.f, 1.f);
 
-	const float Storm = State.StormIntensity;
+	const float Storm = FMath::Max(State.StormIntensity, PresentationStorm);
 	const FVector Drift = Settings.WindDirection.GetSafeNormal2D() * FMath::Lerp(Settings.CalmSnowDrift, Settings.StormSnowDrift, Storm);
 	// no snow falls on the sunny town; as the blend falls back to 0 the first flakes come (the opening's sudden cold)
 	const float SnowSky = 1.f - FMath::Clamp(SunnyBlend, 0.f, 1.f);

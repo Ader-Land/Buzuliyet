@@ -122,6 +122,8 @@ def ring_tube(bm, centres, half_y, half_x, mat, seg=12, exp=0.75, caps=(False, F
             k = (j + 1) % seg
             f = bm.faces.new((a[j], a[k], b[k], b[j]))
             f.material_index = mat
+            if not (caps[0] or caps[1]):
+                AXIAL.append((f, B(centres[0]), Vector((0, 0, 1))))
     if caps[0]:
         f = bm.faces.new(rings[0][::-1]); f.material_index = mat
     if caps[1]:
@@ -172,6 +174,25 @@ def poly(*pts, per=3):
     return out
 
 
+RADIAL = []   # (face, inside point in Blender space): faces turned to point away from that point after the global normal pass
+AXIAL = []    # (face, axis base, axis direction) for open ring stacks: faces point away from the axis
+
+
+def orient_open_shells():
+    for f, c in RADIAL:
+        if f.is_valid and f.normal.dot(f.calc_center_median() - c) < 0:
+            f.normal_flip()
+    for f, base, axis in AXIAL:
+        if not f.is_valid:
+            continue
+        p = f.calc_center_median()
+        radial = (p - base) - axis * (p - base).dot(axis)
+        if f.normal.dot(radial) < 0:
+            f.normal_flip()
+    RADIAL.clear()
+    AXIAL.clear()
+
+
 def blob(bm, centre, radii, mat, subdiv=2, keep=None, wobble=0.0, seed=0):
     """Deformed icosphere (head, hair cap, hands). keep(p_unreal_local) -> bool drops faces outside a region (hair cap)."""
     tmp = bmesh.new()
@@ -193,6 +214,8 @@ def blob(bm, centre, radii, mat, subdiv=2, keep=None, wobble=0.0, seed=0):
             vs.append(made[v])
         nf = bm.faces.new(vs)
         nf.material_index = mat
+        # an open shell (a hair cap, a headscarf) cannot be oriented by recalc_face_normals: remember its centre to face it outward later
+        RADIAL.append((nf, B(Vector(centre))))
     tmp.free()
 
 
@@ -299,7 +322,7 @@ FIGURES = {
                    'opts': {'sleeve': 1.0, 'sleeve_puff': 1.4, 'girth': 1.08, 'coat_len': 66, 'hair': 'short', 'collar': True}},
     # the parents: Ayse in a long cardigan, skirt and a headscarf; Mehmet in a shirt and waistcoat with a flat cap, greying
     'Ayse': {'colors': {'Skin': (0.74, 0.55, 0.45), 'Hair': (0.12, 0.09, 0.07), 'Top': (0.45, 0.3, 0.28), 'Bottom': (0.25, 0.22, 0.24),
-                        'Shoes': (0.15, 0.12, 0.1), 'Accent': (0.62, 0.55, 0.42)},
+                        'Shoes': (0.15, 0.12, 0.1), 'Accent': (0.36, 0.11, 0.14)},
              'opts': {'sleeve': 1.0, 'sleeve_puff': 1.0, 'girth': 1.06, 'coat_len': 84, 'skirt_len': 22, 'hair': 'scarf', 'collar': True}},
     'Mehmet': {'colors': {'Skin': (0.7, 0.5, 0.4), 'Hair': (0.35, 0.33, 0.31), 'Top': (0.55, 0.55, 0.5), 'Bottom': (0.22, 0.2, 0.18),
                           'Shoes': (0.12, 0.09, 0.07), 'Accent': (0.2, 0.19, 0.17)},
@@ -339,6 +362,8 @@ def build_figure(sc, name, spec, arm):
     bm.verts.index_update()
     parts = {k: [v.index for v in vs] for k, vs in parts.items()}
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.normal_update()
+    orient_open_shells()
     for f in bm.faces:
         f.smooth = True
     me = bpy.data.meshes.new('SK_Fig_' + name)

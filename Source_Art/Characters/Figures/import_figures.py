@@ -18,6 +18,11 @@ exec(block, G)
 FIGURES = G['FIGURES']
 MESHES = sorted(os.path.splitext(f)[0] for f in os.listdir(SRC) if f.startswith('SK_Fig_'))
 ANIMS = sorted(os.path.splitext(f)[0] for f in os.listdir(SRC) if f.startswith('A_Fig_'))
+# ONLY = ['SK_Fig_Ayse', 'A_Fig_Walk'] in the exec globals imports a subset (the whole set at once ran an 8 GB machine out of memory)
+ONLY = globals().get('ONLY')
+if ONLY:
+    MESHES = [m for m in MESHES if m in ONLY]
+    ANIMS = [a for a in ANIMS if a in ONLY]
 # the plaster albedo averages about 0.75 grey: the tint lifts the colour back to the figure's value
 TEX = {'Skin': ('Plaster', 2.0, 0.6), 'Hair': ('Wood', 3.0, 0.9), 'Top': ('Plaster', 4.0, 1.0), 'Bottom': ('Plaster', 4.0, 1.0),
        'Shoes': ('Plaster', 4.0, 0.8), 'Accent': ('Plaster', 4.0, 1.0)}

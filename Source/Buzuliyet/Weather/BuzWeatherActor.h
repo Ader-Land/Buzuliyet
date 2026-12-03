@@ -88,6 +88,13 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Interp, Category = "Presentation")
 	float PresentationHour = -1.f;
 
+	/**
+	 * A storm for the eye only (0-1): the sky darkens, clouds close in and the snow thickens as in a storm, with a much lighter fog, while
+	 * play (heat, wind push, radio) keeps reading the real storm intensity. The opening's "the sky darkens".
+	 */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Interp, Category = "Presentation", meta = (ClampMin = "0.0", ClampMax = "1.0"))
+	float PresentationStorm = 0.f;
+
 	/** Back to the game's own look (no sunny blend, the real clock). */
 	UFUNCTION(BlueprintCallable, Category = "Presentation")
 	void ResetPresentation();
