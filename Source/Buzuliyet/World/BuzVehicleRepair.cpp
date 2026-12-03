@@ -1,6 +1,9 @@
 #include "World/BuzVehicleRepair.h"
 
 #include "Audio/BuzAudioLibrary.h"
+#include "Cinematics/BuzCinematicDirector.h"
+#include "Components/AudioComponent.h"
+#include "TimerManager.h"
 #include "Components/StaticMeshComponent.h"
 #include "Core/BuzStoryFlags.h"
 #include "Core/BuzuliyetCharacter.h"
@@ -105,17 +108,91 @@ const UBuzItemDefinition* ABuzVehicleRepair::NextPart(AActor* Interactor) const
 
 bool ABuzVehicleRepair::CanInteract_Implementation(AActor* Interactor) const
 {
-	return !IsComplete() && NextPart(Interactor) != nullptr;
+	if (IsComplete())
+	{
+		return !bRunning;
+	}
+	return NextPart(Interactor) != nullptr;
 }
 
 FText ABuzVehicleRepair::GetInteractionLabel_Implementation(AActor* Interactor) const
 {
-	return BuzText::Get(TEXT("Interact_Fit"));
+	return BuzText::Get(IsComplete() ? TEXT("Interact_StartEngine") : TEXT("Interact_Fit"));
 }
 
 float ABuzVehicleRepair::GetHoldDuration_Implementation(AActor* Interactor) const
 {
+	if (IsComplete())
+	{
+		return StartSeconds;
+	}
 	return NextPart(Interactor) ? FitSeconds : 0.f;
+}
+
+void ABuzVehicleRepair::OnHoldTick_Implementation(AActor* Interactor, float DeltaSeconds)
+{
+	if (!IsComplete() || bRunning)
+	{
+		return;
+	}
+	HoldElapsed += DeltaSeconds;
+	if (CoughsDone < CoughTimes.Num() && HoldElapsed >= CoughTimes[CoughsDone])
+	{
+		++CoughsDone;
+		Cough();
+		if (CoughsDone == 1)
+		{
+			if (const ABuzuliyetCharacter* Character = Cast<ABuzuliyetCharacter>(Interactor))
+			{
+				if (UBuzNarrationComponent* Narration = Character->GetNarration())
+				{
+					Narration->QueueLine(TEXT("Final_Start_1"), false);
+				}
+			}
+		}
+	}
+}
+
+void ABuzVehicleRepair::OnHoldCancelled_Implementation(AActor* Interactor)
+{
+	// letting go starts the cranking over
+	HoldElapsed = 0.f;
+	CoughsDone = 0;
+}
+
+void ABuzVehicleRepair::Cough()
+{
+	// the cold engine turns over and dies: a burst of the running loop, faded out again (no separate cough recording exists)
+	UBuzAudioLibrary::PlayCue(this, TEXT("metal_clunk"), GetActorLocation(), 0.8f);
+	if (UAudioComponent* Burst = UBuzAudioLibrary::StartLoopAttached(this, TEXT("tractor_idle"), Body))
+	{
+		UBuzAudioLibrary::RefreshLoop(this, Burst, TEXT("tractor_idle"), 1.f, 0.15f);
+		Burst->bAutoDestroy = true;
+		TWeakObjectPtr<UAudioComponent> WeakBurst(Burst);
+		FTimerHandle Handle;
+		GetWorldTimerManager().SetTimer(Handle, [WeakBurst]()
+		{
+			if (WeakBurst.IsValid())
+			{
+				WeakBurst->FadeOut(0.5f, 0.f);
+			}
+		}, 0.55f, false);
+	}
+}
+
+void ABuzVehicleRepair::StartFinale()
+{
+	if (EngineLoop)
+	{
+		EngineLoop->FadeOut(1.f, 0.f);
+		EngineLoop = nullptr;
+	}
+	// the film has its own tractor; the workshop one stays behind out of sight
+	SetActorHiddenInGame(true);
+	if (ABuzCinematicDirector* Director = ABuzCinematicDirector::Find(this))
+	{
+		Director->PlayCinematic(FinaleCinematic);
+	}
 }
 
 FBuzArmsRequest ABuzVehicleRepair::GetArmsRequest_Implementation(AActor* Interactor) const
@@ -130,6 +207,25 @@ FBuzArmsRequest ABuzVehicleRepair::GetArmsRequest_Implementation(AActor* Interac
 void ABuzVehicleRepair::Interact_Implementation(AActor* Interactor)
 {
 	const ABuzuliyetCharacter* Character = Cast<ABuzuliyetCharacter>(Interactor);
+	if (IsComplete())
+	{
+		if (bRunning)
+		{
+			return;
+		}
+		// the engine catches: it keeps running until the film takes over
+		bRunning = true;
+		HoldElapsed = 0.f;
+		UBuzAudioLibrary::PlayCue(this, TEXT("metal_heavy"), GetActorLocation(), 0.7f);
+		EngineLoop = UBuzAudioLibrary::StartLoopAttached(this, TEXT("tractor_idle"), Body);
+		UBuzAudioLibrary::RefreshLoop(this, EngineLoop, TEXT("tractor_idle"), 1.f, 0.4f);
+		if (Character && Character->GetNarration())
+		{
+			Character->GetNarration()->QueueLine(TEXT("Final_Start_2"), false);
+		}
+		GetWorldTimerManager().SetTimer(FinaleTimer, this, &ABuzVehicleRepair::StartFinale, FMath::Max(CinematicDelay, 0.1f), false);
+		return;
+	}
 	const UBuzItemDefinition* Part = NextPart(Interactor);
 	if (!Character || !Character->GetInventory() || !Part)
 	{

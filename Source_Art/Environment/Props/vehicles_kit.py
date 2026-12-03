@@ -278,7 +278,7 @@ def minibus(name='SM_P_Minibus', ambulance=False):
 
 
 # ================================================================================================= tractor
-def tractor(name='SM_P_Tractor'):
+def tractor(name='SM_P_Tractor', wheels=True):
     c = Car(name)
     # engine hood: a loft along X, narrow, tapering at the nose
     keys = [(0.05, 0.66, 0.90, 1.22, 0.34, 0.30, 0.03), (0.60, 0.66, 0.92, 1.20, 0.33, 0.29, 0.03), (1.35, 0.64, 0.90, 1.12, 0.31, 0.27, 0.02),
@@ -326,9 +326,27 @@ def tractor(name='SM_P_Tractor'):
     c.box(1.08, 1.22, -0.64, 0.64, 0.38, 0.52, 'Metal', bevel=0.02)
     for s in (-1, 1):
         c.box(1.0, 1.3, s * 0.52 - 0.05, s * 0.52 + 0.05, 0.4, 0.58, 'Metal', bevel=0.02)
-        wheel(c, 1.15, s * 0.72, 0.45, 0.22, s, tread=False, lugs=4, rim_r=0.26)
-        wheel(c, -1.15, s * 0.76, 0.80, 0.42, s, tread=True, lugs=6, rim_r=0.48, seg=20)
+        if wheels:
+            wheel(c, TRACTOR_FRONT[0], s * TRACTOR_FRONT[1], *TRACTOR_FRONT[2:4], s, **TRACTOR_FRONT[4])
+            wheel(c, TRACTOR_REAR[0], s * TRACTOR_REAR[1], *TRACTOR_REAR[2:4], s, **TRACTOR_REAR[4])
     c.finish([(-1.9, 1.8, -0.5, 0.5, 0.4, 1.2), (-1.5, -0.3, -0.56, 0.56, 1.2, 2.44)])
+
+
+# (x, |y|, radius, width, options): shared by the tractor and its separate wheels
+TRACTOR_FRONT = (1.15, 0.72, 0.45, 0.22, dict(tread=False, lugs=4, rim_r=0.26))
+TRACTOR_REAR = (-1.15, 0.76, 0.80, 0.42, dict(tread=True, lugs=6, rim_r=0.48, seg=20))
+
+
+def tractor_film():
+    """The finale's tractor in parts (its wheels turn): SM_P_Tractor_Body without wheels, and one front and one rear wheel with the origin
+    on the axle, outer face towards +Y here (-Y in Unreal; the wheels of the other side are turned 180 degrees)."""
+    tractor('SM_P_Tractor_Body', wheels=False)
+    for name, w in (('SM_P_Tractor_WheelFront', TRACTOR_FRONT), ('SM_P_Tractor_WheelRear', TRACTOR_REAR)):
+        clear()
+        c = Car(name)
+        wheel(c, 0.0, 0.0, w[2], w[3], 1, **w[4])
+        bmesh.ops.translate(c.bm, vec=Vector((0.0, 0.0, -w[2])), verts=c.bm.verts)
+        c.finish([])
 
 
 def sedan_open_trunk():
@@ -339,7 +357,7 @@ def ambulance():
     minibus('SM_P_Ambulance', ambulance=True)
 
 
-for fn_name in ('sedan', 'sedan_open_trunk', 'pickup', 'minibus', 'ambulance', 'tractor'):
-    if not WANT or fn_name.capitalize() in WANT:
+for fn_name in ('sedan', 'sedan_open_trunk', 'pickup', 'minibus', 'ambulance', 'tractor', 'tractor_film'):
+    if (not WANT and fn_name != 'tractor_film') or fn_name.capitalize() in WANT or fn_name in WANT:
         clear()
         globals()[fn_name]()

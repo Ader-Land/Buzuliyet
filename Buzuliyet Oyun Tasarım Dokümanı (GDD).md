@@ -220,7 +220,7 @@ Final iç ses cümlesinden sonra, kredilerden önce, yaklaşık 60-90 saniyelik 
 
 **Kaynaklar** (künyeler `Docs/Kaynaklar.md`, Faz 9'da birincil kaynaktan yeniden doğrulanır): IPCC AR6 Çalışma Grubu I Karar Vericiler İçin Özet ve Bölüm 9 (2021); IPCC Okyanus ve Kriyosfer Özel Raporu, Bölüm 6 (2019); IPCC AR6 Çalışma Grubu III Karar Vericiler İçin Özet (2022); IPCC AR6 Sentez Raporu (2023).
 
-**Sinematik uygulama kararları (2026-12-03, Faz 8):** MetaHuman kullanılmaz; üç sinematik kamera/siluet çözümüyle çekilir (yüz görünmez; eller, sırt, omuz üstü, pencere ardı, gölge), figürler Blender'da düşük detaylı. Final manzarası geçidin ötesinde yalnızca finalde görünen uzak donmuş ova, sis ve ufukta tek ışıktır. Final sürüş: marş basılı tutulur, ardından ~60-90 sn rayda giden kısa yol sinematiği ve buz kırma. Sinematikler atlanamaz (Esc yalnızca duraklatır). Konuşmalar gerçek kayıt gelene kadar altyazılı sessiz yer tutucudur. Çekim planı ve sinematik replikleri: `Docs/Sinematik/Cekim-Plani.md`.
+**Sinematik uygulama kararları (2026-12-03, Faz 8):** MetaHuman kullanılmaz; üç sinematik kamera/siluet çözümüyle çekilir (yüz görünmez; eller, sırt, omuz üstü, pencere ardı, gölge), figürler Blender'da düşük detaylı. Final manzarası geçidin ötesinde ufka kadar uzanan karlı dağ sıraları, sis ve geçidin sırtında tek sıcak ışıktır (karar 2026-12-03: ova yok; arazi ölçümünde geçidin ötesi dağlıktır). Final sürüş: marş basılı tutulur, ardından ~60-90 sn rayda giden kısa yol sinematiği ve buz kırma. Sinematikler atlanamaz (Esc yalnızca duraklatır). Konuşmalar gerçek kayıt gelene kadar altyazılı sessiz yer tutucudur. Çekim planı ve sinematik replikleri: `Docs/Sinematik/Cekim-Plani.md`.
 
 ## Üretim notları
 
