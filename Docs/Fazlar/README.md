@@ -14,7 +14,7 @@ Merkez bilgi kaynağı **[GDD](../../Buzuliyet%20Oyun%20Tasarım%20Dokümanı%20
 | 5 | [Faz-05](Faz-05-Ilk-Yari.md) | Meydan, aile evi, market: ilk yarı ve orta nokta |
 | 6 | [Faz-06](Faz-06-Ikinci-Yari.md) | Hastane, tamirhane, parça zinciri |
 | 7 | [Faz-07](Faz-07-Anlatim-ve-Ses.md) | Radyo, kayıtlar, notlar, iç ses, altyazı, müzik |
-| 8 | [Faz-08](Faz-08-Sinematikler.md) | Açılış, final sürüş, epilog, MetaHuman |
+| 8 | [Faz-08](Faz-08-Sinematikler.md) | Açılış, final sürüş, epilog (MetaHuman yerine kamera/siluet figürleri) |
 | 9 | [Faz-09](Faz-09-Cila-ve-Yayin.md) | Optimizasyon, test, kaynak doğrulama, Steam |
 
 ## Sıra ve bağımlılıklar
