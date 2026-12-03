@@ -3,6 +3,7 @@
 #include "Components/Border.h"
 #include "Components/Image.h"
 #include "Components/TextBlock.h"
+#include "Cinematics/BuzCinematicDirector.h"
 #include "Core/BuzuliyetCharacter.h"
 #include "Core/BuzuliyetPlayerController.h"
 #include "EnhancedInputSubsystems.h"
@@ -232,7 +233,8 @@ void UBuzHudWidget::TickSubtitle(float Dt)
 	{
 		Line = Narration->GetSubtitle();
 		bRadio = !Line.IsEmpty() && Narration->GetSubtitleKind() == EBuzVoiceKind::Radio;
-		bRecording = !Line.IsEmpty() && Narration->GetSubtitleKind() == EBuzVoiceKind::Recording;
+		// cinematic dialogue reads like a recording: upright and tinted by who speaks
+		bRecording = !Line.IsEmpty() && (Narration->GetSubtitleKind() == EBuzVoiceKind::Recording || Narration->GetSubtitleKind() == EBuzVoiceKind::Dialogue);
 		if (bRecording)
 		{
 			const EBuzVoiceSpeaker Speaker = Narration->GetSubtitleSpeaker();
@@ -344,6 +346,21 @@ void UBuzHudWidget::NativeTick(const FGeometry& MyGeometry, float InDeltaTime)
 	ShowIf(CrossDot, !bInventory);
 
 	TickSubtitle(InDeltaTime);
+
+	// a cinematic shows only the subtitles: meters, prompts and the dot step aside
+	// (the meter boxes fade by opacity, so their visibility is restored here every frame; the rest is re-set above every frame)
+	const bool bCinematic = ABuzCinematicDirector::IsCinematicActive(this);
+	for (UWidget* W : { HeatBox.Get(), HungerBox.Get(), ThirstBox.Get(), FatigueBox.Get() })
+	{
+		ShowIf(W, !bCinematic);
+	}
+	if (bCinematic)
+	{
+		for (UWidget* W : TArray<UWidget*>{ HeatTrend.Get(), PromptRow.Get(), SecondaryRow.Get(), HoldRing.Get(), CrossDot.Get() })
+		{
+			ShowIf(W, false);
+		}
+	}
 
 	ToastRemaining = FMath::Max(0.f, ToastRemaining - InDeltaTime);
 	const float ToastTarget = ToastRemaining > 0.f ? 1.f : 0.f;

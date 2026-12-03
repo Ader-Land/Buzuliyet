@@ -117,6 +117,27 @@ Karar (2026-12-02): seslendirme gerçek insan kaydıyla yapılır. Bu liste `set
 | `Rec_Nurse_2` | Hemşire (kayıt) | 5.0 | Yarın sabah geri döneriz. Evet. Yarın sabah geri döneriz. |
 | `Rec_Mechanic_1` | Kadir Usta (kayıt) | 2.4 | Bunu bitiremedim. |
 | `Rec_Mechanic_2` | Kadir Usta (kayıt) | 4.4 | Kaçmak zorundayım. Yarım kaldı. Birisi bitirsin. |
+| `Op_Shop_1` | Şükrü Amca (sinematik) | 4.8 | Hayırlı sabahlar Araz! Ekmekler taze, annene de götür. |
+| `Op_Doctor_1` | Dr. Nurhan (sinematik, telefonda) | 4.9 | Jeneratörün bakımı yine mi seneye kaldı? ... Peki. Peki. |
+| `Op_Mechanic_1` | Kadir Usta (sinematik) | 4.9 | Araz! Şu traktörü bir bitireyim, seni tarlaya götürürüm. |
+| `Op_Araz_1` | Araz (sinematik, sesli) | 2.6 | Sen önce bitir de Usta! |
+| `Op_Radio_1` | Radyo (spiker) | 6.0 | Acil durum duyurusu. Bölgede sıcaklıklar beklenmedik bir hızla düşüyor. |
+| `Op_Radio_2` | Radyo (spiker) | 6.1 | Meydandaki araçlarla tahliye başladı. Yalnızca gerekli eşyalarınızı alın. |
+| `Op_Father_1` | Mehmet (sinematik) | 4.3 | Herkes meydana gidiyor. Biz de hazırlanalım mı? |
+| `Op_Mother_1` | Ayşe (sinematik) | 3.8 | Bu soğuk normal değil, Araz. Korkuyorum. |
+| `Op_Araz_2` | Araz (sinematik, sesli) | 4.9 | Panik yapmayın. Bu geçer. Yarın sabaha her şey düzelir. |
+| `Op_Father_2` | Mehmet (sinematik) | 3.9 | Radyo yolların kapanabileceğini söylüyor. |
+| `Op_Araz_3` | Araz (sinematik, sesli) | 5.2 | Gece yolda kalmak daha tehlikeli. Sobanız var, odununuz var. |
+| `Op_Mother_2` | Ayşe (sinematik) | 2.8 | O zaman sen de burada kal. |
+| `Op_Araz_4` | Araz (sinematik, sesli) | 4.4 | Evim iki adım ötede. Sabah ilk iş buradayım, söz. |
+| `Op_Father_3` | Mehmet (sinematik) | 4.0 | ...Tamam. Bu gece kalıyoruz. Sabah bakarız. |
+| `Op_Mother_3` | Ayşe (sinematik) | 2.7 | Sıkı giyin oğlum. Üşüme. |
+| `Op_Araz_Sleep` | Araz (iç ses) | 2.5 | Yarın her şey düzelir. |
+| `Final_Start_1` | Araz (iç ses) | 2.2 | Hadi... hadi. |
+| `Final_Start_2` | Araz (iç ses) | 2.6 | Çalıştı. Bitirdim Usta. |
+| `Final_Last` | Araz (iç ses) | 4.2 | Çıkışın tarafındayız demiştin baba. Geliyorum. |
+
+Epilog anlatıcısı (`Epilogue_1..9`, konuşmacı Anlatıcı): metin `Docs/Ses/Replik-Taslagi.md` §7; süre satır uzunluğundan (0,07 sn/harf + 1,2).
 
 ## Yönergeler
 
@@ -125,3 +146,4 @@ Karar (2026-12-02): seslendirme gerçek insan kaydıyla yapılır. Bu liste `set
 - **Anne (Ayşe):** `Message_1`, `Message_3`, `Message_5`: ağlamaklı, suçluluk dolu, kısık ve acele; **baba (Mehmet):** `Message_2`, `Message_4`: kendini toparlamaya çalışan, sert ama sevgi dolu.
 - **Kasaba halkı kayıtları:** Şükrü Amca yaşlı ve kırgın; müşteri telaşlı; Dr. Nurhan yorgun ve ölçülü; hemşire nefes nefese, kendini avutan; Kadir Usta yorgun ve pişman.
 - Twist: orta noktadan önce çalan hiçbir satırın tonu ailenin gittiğini ele vermemeli.
+- **Sinematik (Faz 8):** açılışta Araz sesli konuşur (rahat, güven veren, biraz fazla emin); Ayşe endişeli ve yumuşak, Mehmet tereddütlü ve ağır; kasaba halkının sinematik satırları gündelik ve sıcak. Final iç ses satırları yorgun ve kısık, `Final_Last` sakin bir kararlılıkla. Anlatıcı (epilog) sakin, belgesel tonu, dramatik değil.

@@ -1,6 +1,7 @@
 #include "Save/BuzSaveSubsystem.h"
 
 #include "Buzuliyet.h"
+#include "Cinematics/BuzCinematicDirector.h"
 #include "Core/BuzuliyetCharacter.h"
 #include "Core/BuzuliyetGameState.h"
 #include "EngineUtils.h"
@@ -139,6 +140,12 @@ bool UBuzSaveSubsystem::LoadGame()
 	{
 		UE_LOG(LogBuzuliyet, Warning, TEXT("LoadGame failed: %s."), Pawn ? TEXT("no save slot") : TEXT("no player pawn"));
 		return false;
+	}
+
+	// "Son kayda don" from the pause menu during a cinematic: the film stops without its end effects, the save decides the state
+	if (ABuzCinematicDirector* Director = ABuzCinematicDirector::Find(World))
+	{
+		Director->AbortActive();
 	}
 
 	// 1. Collect current saveable actors; runtime ones are rebuilt from the save.

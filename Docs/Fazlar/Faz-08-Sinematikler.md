@@ -15,7 +15,7 @@
 - [ ] Epilog (60-90 sn): kasabanın aynı kamera noktalarından güneşli ve donmuş halleri; yumuşak geçişler
 - [ ] Epilog için kasabanın iki hali: ışık ve malzeme setleri (sahne düzeni kararı: aynı harita üzerinde durum değişimi)
 - [ ] Sinematik ses, müzik ve altyazı entegrasyonu (Faz 7 ile)
-- [ ] Sinematik atlama/izleme akışı ve oyun durumuna geri dönüş
+- [x] Sinematik atlama/izleme akışı ve oyun durumuna geri dönüş (atlanamaz; Esc duraklatır)
 
 ## Çıkış kriterleri
 
@@ -29,4 +29,5 @@
 
 ## Notlar
 
--
+- 2026-12-03: Kararlar: MetaHuman yerine kamera/siluet çözümü (yüz görünmez, Blender figürleri); final manzarası geçit ötesinde uzak ova; epilog metni Faz 7 sürümü (GDD güncellendi); konuşmalar altyazılı sessiz yer tutucu; final sürüş kısa yol sinematiği; sinematikler atlanamaz. Adım 0: çekim planı ve replik taslağı `Docs/Sinematik/Cekim-Plani.md` (onaylandı; satırlar `DT_VoiceLines`/`ST_UI`'da, kayıt listesinde).
+- 2026-12-03 (8.A): `ABuzCinematicDirector` (L_Town, Town/Cinematics) + `UBuzCinematicDefinition` (`DA_Cine_*`: sekans, zamanlı ipuçları: satır/müzik/ses/bayrak/kararma, bitiş bayrakları, kayıt, sonraki film, ana menü). Film sırasında girdi, eylem tuşları ve envanter kapalı; HUD yalnızca altyazı; hayatta kalma ve hava saati durur; ortam sesi susar. Esc duraklatır (dünya durunca sekans da durur), "Son kayda dön" filmi etkisiz keser. Yeni oyun (ana menü) `Opening`'i oynatır, uyanış film bitene kadar bekler; editörde doğrudan `L_Town` PIE'si açılışı atlar, `BuzCinematic <Id>` ile oynatılır. Yeni satır türü `Dialogue` ve konuşmacılar `Araz`, `Narrator`. PIE'de test filmiyle (`_Test`, sonra silindi) doğrulandı: ipucu sırası, altyazı rengi, girdi kilidi, HUD gizleme, duraklatma, kayıt yükleme, yeni oyun → film → uyanış, kararmadan sonra yumuşak dönüş.

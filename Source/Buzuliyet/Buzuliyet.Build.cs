@@ -18,7 +18,9 @@ public class Buzuliyet : ModuleRules
 			"UMG",
 			"Slate",
 			"SlateCore",
-			"Niagara"
+			"Niagara",
+			"LevelSequence",
+			"MovieScene"
 		});
 	}
 }

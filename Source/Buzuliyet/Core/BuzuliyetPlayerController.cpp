@@ -1,5 +1,6 @@
 #include "Core/BuzuliyetPlayerController.h"
 
+#include "Cinematics/BuzCinematicDirector.h"
 #include "Core/BuzuliyetGameState.h"
 #include "Engine/Engine.h"
 #include "Engine/World.h"
@@ -71,6 +72,10 @@ void ABuzuliyetPlayerController::ToggleInventory()
 
 	if (!bInventoryOpen)
 	{
+		if (ABuzCinematicDirector::IsCinematicActive(this))
+		{
+			return;
+		}
 		InventoryScreen = CreateWidget<UBuzInventoryScreenWidget>(this, InventoryWidgetClass);
 		if (!InventoryScreen)
 		{
@@ -289,6 +294,22 @@ void ABuzuliyetPlayerController::BuzLoad()
 	if (UBuzSaveSubsystem* Save = GetGameInstance()->GetSubsystem<UBuzSaveSubsystem>())
 	{
 		Save->LoadGame();
+	}
+}
+
+void ABuzuliyetPlayerController::BuzCinematic(const FString& Id)
+{
+	if (ABuzCinematicDirector* Director = ABuzCinematicDirector::Find(this))
+	{
+		Director->PlayCinematic(FName(*Id));
+	}
+}
+
+void ABuzuliyetPlayerController::BuzCinematicStop()
+{
+	if (ABuzCinematicDirector* Director = ABuzCinematicDirector::Find(this))
+	{
+		Director->AbortActive();
 	}
 }
 

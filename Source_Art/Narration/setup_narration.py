@@ -119,6 +119,33 @@ REC = [
 ]
 for _id, _text in REC:
     LINES[_id] = ('Recording', round(max(2.4, 0.07 * len(_text) + 1.0), 1), 0.7, _text, 'Townsperson')
+# ---- Phase 8 (approved 2026-12-03, Docs/Sinematik/Cekim-Plani.md): cinematic lines. Dialogue = spoken aloud in a film (speaker tints the subtitle)
+CINE = [
+    ('Op_Shop_1', 'Dialogue', 'Townsperson', 'Hayırlı sabahlar Araz! Ekmekler taze, annene de götür.'),
+    ('Op_Doctor_1', 'Dialogue', 'Townsperson', 'Jeneratörün bakımı yine mi seneye kaldı? ... Peki. Peki.'),
+    ('Op_Mechanic_1', 'Dialogue', 'Townsperson', 'Araz! Şu traktörü bir bitireyim, seni tarlaya götürürüm.'),
+    ('Op_Araz_1', 'Dialogue', 'Araz', 'Sen önce bitir de Usta!'),
+    ('Op_Radio_1', 'Radio', 'None', 'Acil durum duyurusu. Bölgede sıcaklıklar beklenmedik bir hızla düşüyor.'),
+    ('Op_Radio_2', 'Radio', 'None', 'Meydandaki araçlarla tahliye başladı. Yalnızca gerekli eşyalarınızı alın.'),
+    ('Op_Father_1', 'Dialogue', 'Father', 'Herkes meydana gidiyor. Biz de hazırlanalım mı?'),
+    ('Op_Mother_1', 'Dialogue', 'Mother', 'Bu soğuk normal değil, Araz. Korkuyorum.'),
+    ('Op_Araz_2', 'Dialogue', 'Araz', 'Panik yapmayın. Bu geçer. Yarın sabaha her şey düzelir.'),
+    ('Op_Father_2', 'Dialogue', 'Father', 'Radyo yolların kapanabileceğini söylüyor.'),
+    ('Op_Araz_3', 'Dialogue', 'Araz', 'Gece yolda kalmak daha tehlikeli. Sobanız var, odununuz var.'),
+    ('Op_Mother_2', 'Dialogue', 'Mother', 'O zaman sen de burada kal.'),
+    ('Op_Araz_4', 'Dialogue', 'Araz', 'Evim iki adım ötede. Sabah ilk iş buradayım, söz.'),
+    ('Op_Father_3', 'Dialogue', 'Father', '...Tamam. Bu gece kalıyoruz. Sabah bakarız.'),
+    ('Op_Mother_3', 'Dialogue', 'Mother', 'Sıkı giyin oğlum. Üşüme.'),
+    ('Op_Araz_Sleep', 'InnerVoice', 'None', 'Yarın her şey düzelir.'),
+    ('Final_Start_1', 'InnerVoice', 'None', 'Hadi... hadi.'),
+    ('Final_Start_2', 'InnerVoice', 'None', 'Çalıştı. Bitirdim Usta.'),
+    ('Final_Last', 'InnerVoice', 'None', 'Çıkışın tarafındayız demiştin baba. Geliyorum.'),
+]
+for _id, _kind, _who, _text in CINE:
+    LINES[_id] = (_kind, round(max(2.2, 0.07 * len(_text) + 1.0), 1), 0.6, _text, _who)
+# the epilogue narrator: the text already lives in ST_UI under Epilogue_N (setup_credits.py, sourced in Docs/Kaynaklar.md); rows only point at it
+EPILOGUE_KEYS = ['Epilogue_%d' % i for i in range(1, 10)]
+
 # ---- Phase 7.F: written notes (texts approved in the GDD "Yazili notlar"; titles from Docs/Ses/Replik-Taslagi.md) and their labels
 NOTES = {
     'Note_Shop_Title': 'Veresiye defteri',
@@ -148,6 +175,9 @@ if not lib.does_asset_exist(DT):
 dt = unreal.load_asset(DT)
 csv = 'Name,TextKey,Kind,Speaker,Seconds,GapAfter,Sound\n' + '\n'.join(
     '%s,Voice_%s,%s,%s,%s,%s,' % (k, k, r[0], r[4] if len(r) > 4 else 'None', r[1], r[2]) for k, r in LINES.items())
+for k in EPILOGUE_KEYS:
+    _len = len(str(unreal.StringTableLibrary.get_table_entry_source_string('/Game/Buzuliyet/UI/ST_UI', k)))
+    csv += '\n%s,%s,Dialogue,Narrator,%s,0.9,' % (k, k, round(max(3.0, 0.07 * _len + 1.2), 1))
 ok = unreal.DataTableFunctionLibrary.fill_data_table_from_csv_string(dt, csv)
 print('csv ok', ok, [str(n) for n in dt.get_row_names()])
 lib.save_asset(DT)

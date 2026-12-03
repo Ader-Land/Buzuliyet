@@ -51,6 +51,10 @@ void UBuzAmbienceComponent::TickComponent(float DeltaTime, ELevelTick TickType, 
 		UpdateTimer = 0.f;
 		UpdateLoops();
 	}
+	if (bSuppressed)
+	{
+		return;
+	}
 	UpdateFootsteps(DeltaTime);
 	UpdateCreaks(DeltaTime, bIndoorsNow);
 }
@@ -67,21 +71,21 @@ void UBuzAmbienceComponent::UpdateLoops()
 	const float Wind = State ? State->GetWindLoudness01() : 0.f;
 	const float Storm = State ? FMath::Clamp(State->StormIntensity, 0.f, 1.f) : 0.f;
 	const float NightBoost = (State && State->bIsNight) ? 1.15f : 1.f;
-	const float WindScale = bIndoors ? IndoorWindScale : 1.f;
+	const float WindScale = bSuppressed ? 0.f : (bIndoors ? IndoorWindScale : 1.f);
 
 	// the calm wind gives way to the storm wind as the warning rises and the storm comes (the sum stays near constant)
 	Levels[0] = UBuzAudioLibrary::RefreshLoop(this, WindCalm, TEXT("wind_calm"), (1.f - Wind) * WindScale * NightBoost, 0.8f);
 	Levels[1] = UBuzAudioLibrary::RefreshLoop(this, WindStorm, TEXT("wind_storm"), Wind * Wind * WindScale, 0.8f);
 	// snow falls only outside and heavier in the storm; the room tone is the building's own quiet
-	Levels[2] = UBuzAudioLibrary::RefreshLoop(this, Snowfall, TEXT("snowfall"), bIndoors ? 0.f : (0.6f + 0.8f * Storm), 0.8f);
-	Levels[3] = UBuzAudioLibrary::RefreshLoop(this, RoomTone, TEXT("room_tone"), bIndoors ? 1.f : 0.f, 0.8f);
+	Levels[2] = UBuzAudioLibrary::RefreshLoop(this, Snowfall, TEXT("snowfall"), (bIndoors || bSuppressed) ? 0.f : (0.6f + 0.8f * Storm), 0.8f);
+	Levels[3] = UBuzAudioLibrary::RefreshLoop(this, RoomTone, TEXT("room_tone"), (bIndoors && !bSuppressed) ? 1.f : 0.f, 0.8f);
 
 	// breath: calm and faint outside while warm, heavy as the cold bites, shivering near the critical edge
 	const float Heat = Vitals ? Vitals->GetMeter(EBuzMeter::Heat) : 100.f;
 	float Calm = (!bIndoors && Heat >= HeavyBreathHeat) ? 0.45f : 0.f;
 	float Heavy = Heat < HeavyBreathHeat ? FMath::Clamp((HeavyBreathHeat - Heat) / FMath::Max(HeavyBreathHeat - ShiverHeat, 1.f), 0.f, 1.f) : 0.f;
 	float Shake = Heat < ShiverHeat ? FMath::Clamp((ShiverHeat - Heat) / FMath::Max(ShiverHeat, 1.f) + 0.3f, 0.f, 1.f) : 0.f;
-	if (bDead || (Vitals && Vitals->bSimulationPaused))
+	if (bDead || bSuppressed || (Vitals && Vitals->bSimulationPaused))
 	{
 		Calm = Heavy = Shake = 0.f;
 	}

@@ -101,6 +101,14 @@ public:
 	UFUNCTION(Exec)
 	void BuzFlag(const FString& FlagName);
 
+	/** BuzCinematic Opening|FinalDrive|Epilogue : play a cinematic (testing; players cannot skip or start them). */
+	UFUNCTION(Exec)
+	void BuzCinematic(const FString& Id);
+
+	/** BuzCinematicStop : end the playing cinematic without its end effects (testing only). */
+	UFUNCTION(Exec)
+	void BuzCinematicStop();
+
 	/** BuzSave : write the save slot now. */
 	UFUNCTION(Exec)
 	void BuzSave();

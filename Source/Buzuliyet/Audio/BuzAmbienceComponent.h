@@ -21,6 +21,10 @@ class BUZULIYET_API UBuzAmbienceComponent : public UActorComponent
 public:
 	UBuzAmbienceComponent();
 
+	/** Set by the cinematic director: the player's own soundscape (wind, breath, steps) falls silent while a sequence carries the sound. */
+	UPROPERTY(Transient, BlueprintReadWrite, Category = "Audio")
+	bool bSuppressed = false;
+
 	virtual void BeginPlay() override;
 	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;

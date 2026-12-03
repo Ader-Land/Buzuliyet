@@ -80,6 +80,13 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Narration")
 	FName GetCurrentLineId() const { return bSpeaking ? CurrentLine : NAME_None; }
 
+	/**
+	 * Holds the wake-up (broadcast 1, the first thought, the fade from black) while the opening cinematic plays; releasing it starts the
+	 * wake-up from the beginning as if the game had just started.
+	 */
+	UFUNCTION(BlueprintCallable, Category = "Narration")
+	void SetWakeHeld(bool bHeld);
+
 	/** Save support. */
 	TArray<FName> GetPlayedLines() const { return Played.Array(); }
 	void SetPlayedLines(const TArray<FName>& Lines);
@@ -163,6 +170,7 @@ private:
 
 	float WakeTimer = 0.f;
 	bool bWakeQueued = false;
+	bool bWakeHeld = false;
 	float AwakeSeconds = 0.f;
 	bool bColdQueued = false;
 

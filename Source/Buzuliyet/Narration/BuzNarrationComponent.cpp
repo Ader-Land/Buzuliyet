@@ -109,6 +109,27 @@ void UBuzNarrationComponent::BeginPlay()
 	}
 }
 
+void UBuzNarrationComponent::SetWakeHeld(bool bHeld)
+{
+	if (bHeld == bWakeHeld)
+	{
+		return;
+	}
+	bWakeHeld = bHeld;
+	if (!bHeld && !bWakeQueued)
+	{
+		WakeTimer = 0.f;
+		AwakeSeconds = 0.f;
+		if (WakeFadeSeconds > 0.f)
+		{
+			if (APlayerCameraManager* Camera = UGameplayStatics::GetPlayerCameraManager(this, 0))
+			{
+				Camera->StartCameraFade(1.f, 0.f, WakeFadeSeconds, FLinearColor::Black, false, true);
+			}
+		}
+	}
+}
+
 void UBuzNarrationComponent::SetPlayedLines(const TArray<FName>& Lines)
 {
 	Played.Empty();
@@ -288,7 +309,11 @@ void UBuzNarrationComponent::TickComponent(float DeltaTime, ELevelTick TickType,
 		}
 	}
 
-	if (!bWakeQueued)
+	if (bWakeHeld)
+	{
+		// (the opening cinematic is on; nothing of the wake-up starts before it ends)
+	}
+	else if (!bWakeQueued)
 	{
 		WakeTimer += DeltaTime;
 		if (WakeTimer >= WakeDelaySeconds)

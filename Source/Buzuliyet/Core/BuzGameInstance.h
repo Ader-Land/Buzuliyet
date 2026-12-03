@@ -15,6 +15,10 @@ public:
 	UPROPERTY(Transient, BlueprintReadWrite, Category = "Session")
 	bool bContinueRequested = false;
 
+	/** Set by "Yeni oyun": the town plays the opening cinematic before the wake-up. */
+	UPROPERTY(Transient, BlueprintReadWrite, Category = "Session")
+	bool bOpeningRequested = false;
+
 	UFUNCTION(BlueprintCallable, Category = "Session")
 	void StartNewGame();
 

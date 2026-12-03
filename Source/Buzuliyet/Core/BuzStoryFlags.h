@@ -32,4 +32,8 @@ namespace BuzStory
 	inline FName VehicleReady() { return FName(TEXT("VehicleReady")); }
 	/** The ice at the exit has been broken: the way out is open (set by the finale in Phase 8; plays radio broadcast 6). */
 	inline FName ExitOpen() { return FName(TEXT("ExitOpen")); }
+	/** The opening cinematic has played to its end (a new game starts with it). */
+	inline FName OpeningSeen() { return FName(TEXT("OpeningSeen")); }
+	/** The finale and the epilogue have been watched: the game is complete. */
+	inline FName FinaleSeen() { return FName(TEXT("FinaleSeen")); }
 }

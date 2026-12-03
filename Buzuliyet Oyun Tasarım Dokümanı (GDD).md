@@ -206,19 +206,21 @@ Sinematik 3-4 dakikadır ve oyuncuya kaybedeceği dünyayı tanıtır; foto-ger�
 
 Final iç ses cümlesinden sonra, kredilerden önce, yaklaşık 60-90 saniyelik seslendirmeli bir epilog sinematiği gösterilir. Kamera kasabanın aynı noktalarını (meydan, market önü, Araz'ın evi, aile evi, hastane, tamirhane) önce güneşli halleriyle, sonra donmuş halleriyle gösterir; geçişler aynı kare üzerinde yumuşak olur. Anlatıcı oyunun kurgusal kısmını gerçek iklim bilgisinden ayırır ve ne yapılabileceğini söyler. Seslendirme yöntemi sonraya bırakılmıştır.
 
-**Anlatıcı metni, ilk taslak** (her olgusal cümle aşağıdaki kaynaklardan birine bağlanır):
+**Anlatıcı metni** (karar 2026-12-03: Faz 7 sürümü, ilk taslağın yerine; metin `ST_UI` `Epilogue_1..9`, cümle → kaynak eşlemesi `Docs/Kaynaklar.md`):
 
-- "Bu bir kurgu. Dünya bir gecede buza gömülmeyecek."
-- "Ama bazı şeyler gerçek."
-- "İnsan faaliyetleri, başlıca sera gazı salımlarıyla, dünyayı yaklaşık 1,1 derece ısıttı."
-- "Bu ısınma, bazı aşırı hava olaylarını daha sık ve daha şiddetli hale getirdi."
-- "Atlantik'teki büyük okyanus akıntı sisteminin zayıfladığına dair bulgular var. Bilim insanları bunun kapsamını hâlâ tartışıyor, ama hızlı ısınmanın riski artırdığı konusunda uyarıyor."
-- "Her ek derecelik ısınma, risklerin daha da artması demek."
-- "Isınmayı 1,5 derecede tutmak için salımların bu on yılda neredeyse yarıya inmesi gerekiyor."
-- "Çözümler var ve çoğu şimdiden elimizde."
-- "Bu kasaba bir kurgu. Uyarılar gerçek."
+- "Az önce yaşadığınız, bir gecede donan dünya bir kurgudur."
+- "Bilim, tek bir gecede dünyayı kaplayan bir buzul çağı öngörmüyor."
+- "Gerçek olan şu: Dünya, sanayi öncesine göre yaklaşık bir derece ısındı ve bunun insan faaliyetlerinden kaynaklandığı artık tartışma konusu değil."
+- "Buzullar eriyor, deniz seviyesi yükseliyor, aşırı hava olayları sıklaşıyor."
+- "Atlantik'teki büyük okyanus akıntı sisteminin bu yüzyıl boyunca zayıflaması bekleniyor. Bilim insanlarına göre ani bir çöküş için ise belirsizlik sürüyor."
+- "Ne kadar ısınacağımız, bugün ne kadar sera gazı saldığımıza bağlı."
+- "Emisyonları hızla azaltmak, enerjiyi verimli kullanmak, yenilenebilir enerjiye geçmek ve doğal alanları korumak riski azaltır."
+- "Bireysel tercihlerimiz, toplulukların çabası ve iklim politikaları birlikte fark yaratır."
+- "Bu hikâye bir uyarı. Hâlâ seçebiliriz."
 
-**Kaynaklar** (tam künyeler yayın öncesi eklenecek ve doğrulanacak): IPCC Altıncı Değerlendirme Raporu Sentez Raporu (2023) ve Karar Vericiler İçin Özet; IPCC AR6 Çalışma Grubu I, Bölüm 11 (aşırı hava ve iklim olayları); IPCC 2023 basın açıklaması (acil iklim eylemi); AMOC çalışmaları (Miami Üniversitesi gözlem çalışması, Utrecht Üniversitesi simülasyon çalışması ve bilim dünyasındaki tartışmayı gösteren çalışmalar).
+**Kaynaklar** (künyeler `Docs/Kaynaklar.md`, Faz 9'da birincil kaynaktan yeniden doğrulanır): IPCC AR6 Çalışma Grubu I Karar Vericiler İçin Özet ve Bölüm 9 (2021); IPCC Okyanus ve Kriyosfer Özel Raporu, Bölüm 6 (2019); IPCC AR6 Çalışma Grubu III Karar Vericiler İçin Özet (2022); IPCC AR6 Sentez Raporu (2023).
+
+**Sinematik uygulama kararları (2026-12-03, Faz 8):** MetaHuman kullanılmaz; üç sinematik kamera/siluet çözümüyle çekilir (yüz görünmez; eller, sırt, omuz üstü, pencere ardı, gölge), figürler Blender'da düşük detaylı. Final manzarası geçidin ötesinde yalnızca finalde görünen uzak donmuş ova, sis ve ufukta tek ışıktır. Final sürüş: marş basılı tutulur, ardından ~60-90 sn rayda giden kısa yol sinematiği ve buz kırma. Sinematikler atlanamaz (Esc yalnızca duraklatır). Konuşmalar gerçek kayıt gelene kadar altyazılı sessiz yer tutucudur. Çekim planı ve sinematik replikleri: `Docs/Sinematik/Cekim-Plani.md`.
 
 ## Üretim notları
 

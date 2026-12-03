@@ -2,6 +2,7 @@
 
 #include "Buzuliyet.h"
 #include "Camera/CameraComponent.h"
+#include "Cinematics/BuzCinematicDirector.h"
 #include "Components/CapsuleComponent.h"
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
@@ -94,6 +95,28 @@ void ABuzuliyetCharacter::BeginPlay()
 		else
 		{
 			Save->SaveGame();
+			// "Yeni oyun" from the main menu opens with the opening cinematic (a PIE start straight in L_Town skips it; BuzCinematic Opening plays it)
+			if (GI && GI->bOpeningRequested)
+			{
+				GI->bOpeningRequested = false;
+				if (Narration)
+				{
+					Narration->SetWakeHeld(true);
+				}
+				TWeakObjectPtr<ABuzuliyetCharacter> WeakThis(this);
+				GetWorldTimerManager().SetTimerForNextTick([WeakThis]()
+				{
+					ABuzCinematicDirector* Director = WeakThis.IsValid() ? ABuzCinematicDirector::Find(WeakThis.Get()) : nullptr;
+					if (!Director || !Director->PlayCinematic(TEXT("Opening")))
+					{
+						// no opening in this build: wake up as before
+						if (WeakThis.IsValid() && WeakThis->Narration)
+						{
+							WeakThis->Narration->SetWakeHeld(false);
+						}
+					}
+				});
+			}
 		}
 	}
 }
@@ -197,6 +220,11 @@ void ABuzuliyetCharacter::Look(const FInputActionValue& Value)
 
 void ABuzuliyetCharacter::InteractPressed()
 {
+	// a cinematic owns the screen: the action keys do nothing until it ends (movement and look are blocked by the sequence player)
+	if (ABuzCinematicDirector::IsCinematicActive(this))
+	{
+		return;
+	}
 	Interaction->BeginInteract();
 }
 
@@ -207,11 +235,19 @@ void ABuzuliyetCharacter::InteractReleased()
 
 void ABuzuliyetCharacter::SecondaryInteractPressed()
 {
+	if (ABuzCinematicDirector::IsCinematicActive(this))
+	{
+		return;
+	}
 	Interaction->BeginSecondaryInteract();
 }
 
 void ABuzuliyetCharacter::RadioPressed()
 {
+	if (ABuzCinematicDirector::IsCinematicActive(this))
+	{
+		return;
+	}
 	Narration->ToggleRadio();
 }
 
