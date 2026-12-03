@@ -236,7 +236,9 @@ void UBuzHudWidget::TickSubtitle(float Dt)
 		if (bRecording)
 		{
 			const EBuzVoiceSpeaker Speaker = Narration->GetSubtitleSpeaker();
-			Tint = Speaker == EBuzVoiceSpeaker::Mother ? Style->MotherColor : Speaker == EBuzVoiceSpeaker::Father ? Style->FatherColor : Style->Text;
+			Tint = Speaker == EBuzVoiceSpeaker::Mother ? Style->MotherColor
+				: Speaker == EBuzVoiceSpeaker::Father ? Style->FatherColor
+				: Speaker == EBuzVoiceSpeaker::Townsperson ? Style->TownspersonColor : Style->Text;
 			StyleKey = 2 + static_cast<int32>(Speaker);
 		}
 		else if (bRadio)

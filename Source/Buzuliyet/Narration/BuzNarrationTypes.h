@@ -17,13 +17,15 @@ enum class EBuzVoiceKind : uint8
 	Recording
 };
 
-/** Who speaks a Recording line; picks the subtitle colour (DA_UIStyle MotherColor / FatherColor). */
+/** Who speaks a Recording line; picks the subtitle colour (DA_UIStyle MotherColor / FatherColor / TownspersonColor). */
 UENUM(BlueprintType)
 enum class EBuzVoiceSpeaker : uint8
 {
 	None,
 	Mother,
-	Father
+	Father,
+	/** The townspeople's recordings (the grocer, a customer, the doctor, the nurse, the mechanic). */
+	Townsperson
 };
 
 /** One spoken line: DT_VoiceLines row. The row name is an English id; the text itself lives in ST_UI under TextKey. */

@@ -105,6 +105,18 @@ Karar (2026-12-02): seslendirme gerçek insan kaydıyla yapılır. Bu liste `set
 | `Hint_Workshop_2` | Araz (iç ses) | 3.3 | Cephedeki merdiven çatıya çıkıyor. |
 | `Radio_B4_1` | Radyo | 5.2 | Son tahliye çağrısı. Bölgeden çıkabilecek herkes hemen yola çıksın. |
 | `Radio_B6_1` | Radyo | 5.4 | Sesinizi duyan var mı? Kurtarma ekibi yoldadır. Yaklaşıyoruz. |
+| `Rec_Shop_1` | Şükrü Amca (kayıt) | 5.1 | Kepengi indirdim ama kimse beklemedi. İtip kakıp girdiler. |
+| `Rec_Shop_2` | Şükrü Amca (kayıt) | 6.8 | Raflar boşalırken insanın neye dönüştüğünü gördüm. Hırs... buz kadar soğuk bir şey. |
+| `Rec_Shop_3` | Şükrü Amca (kayıt) | 4.6 | Son anda arka kapıdan kaçtım. Defteri bile alamadım. |
+| `Rec_Customer_1` | Market müşterisi (kayıt) | 4.5 | Gaz tüpü, konserve, ne bulursam! Hepsini alacağım. |
+| `Rec_Customer_2` | Market müşterisi (kayıt) | 4.8 | Bir kez daha gelemem. Bir daha gelemem, anlıyor musun? |
+| `Rec_Doctor_1` | Dr. Nurhan (kayıt) | 4.8 | Yatakları boşalttık. Son hastayı da arabaya bindirdik. |
+| `Rec_Doctor_2` | Dr. Nurhan (kayıt) | 5.3 | Yedek jeneratör çalışır kalsın istedim. Sigortasına bakamadık. |
+| `Rec_Doctor_3` | Dr. Nurhan (kayıt) | 4.1 | Kalan varsa çıkışa doğru yürüsün. Vakit yok. |
+| `Rec_Nurse_1` | Hemşire (kayıt) | 3.9 | Son hastayı taşıyoruz... nefes alamıyorum. |
+| `Rec_Nurse_2` | Hemşire (kayıt) | 5.0 | Yarın sabah geri döneriz. Evet. Yarın sabah geri döneriz. |
+| `Rec_Mechanic_1` | Kadir Usta (kayıt) | 2.4 | Bunu bitiremedim. |
+| `Rec_Mechanic_2` | Kadir Usta (kayıt) | 4.4 | Kaçmak zorundayım. Yarım kaldı. Birisi bitirsin. |
 
 ## Yönergeler
 

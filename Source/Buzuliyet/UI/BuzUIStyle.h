@@ -53,6 +53,11 @@ public:
 	/** Subtitle tint of the mother's and father's voices in the recorded message. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Colour") FLinearColor MotherColor = FLinearColor(0.91f, 0.64f, 0.35f);
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Colour") FLinearColor FatherColor = FLinearColor(0.78f, 0.84f, 0.90f);
+	/** Subtitle tint of the townspeople's recordings (a tired, dusty tone apart from the family's). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Colour") FLinearColor TownspersonColor = FLinearColor(0.80f, 0.76f, 0.66f);
+	/** The written notes: the paper and the ink on it. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Colour") FLinearColor NotePaper = FLinearColor(0.86f, 0.82f, 0.72f, 0.97f);
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Colour") FLinearColor NoteInk = FLinearColor(0.10f, 0.10f, 0.13f);
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Colour") FLinearColor Muted;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Colour") FLinearColor Warm;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Colour") FLinearColor Danger;
@@ -76,6 +81,8 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Screen") TSoftClassPtr<UUserWidget> MainMenuClass;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Screen") TSoftClassPtr<UUserWidget> PauseMenuClass;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Screen") TSoftClassPtr<UUserWidget> SettingsClass;
+	/** The reading screen of the written notes (WBP_Note). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Screen") TSoftClassPtr<UUserWidget> NoteClass;
 
 	// ---- icons (game-icons.net, CC BY 3.0)
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Icon") TObjectPtr<UTexture2D> HeatIcon;

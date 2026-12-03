@@ -41,6 +41,8 @@ CUES = {
     'part_fit': (V('Part_Fit', 3), C.EFFECTS, 0.8, 0.95, 1.05, True, False, False),
     'pickup': (V('Pickup', 3), C.EFFECTS, 0.7, 0.95, 1.05, False, False, False),
     'drop': (V('Drop', 3), C.EFFECTS, 0.7, 0.95, 1.05, True, False, False),
+    'note_open': (['Note_Open'], C.EFFECTS, 0.6, 0.95, 1.05, False, False, False),
+    'note_close': (['Note_Close'], C.EFFECTS, 0.6, 0.95, 1.05, False, False, False),
     'radio_on': (['Radio_On'], C.EFFECTS, 0.6, 1.0, 1.0, False, False, False),
     'radio_off': (['Radio_Off'], C.EFFECTS, 0.6, 1.0, 1.0, False, False, False),
     'ui_select': (V('Ui_Select', 3), C.EFFECTS, 0.5, 1.0, 1.0, False, False, False),

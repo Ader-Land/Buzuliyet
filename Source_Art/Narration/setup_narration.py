@@ -102,9 +102,39 @@ for _id, _text in P7:
     LINES[_id] = ('InnerVoice', round(max(2.4, 0.07 * len(_text) + 0.9), 1), 0.5, _text)
 LINES['Radio_B4_1'] = ('Radio', 5.2, 0.6, 'Son tahliye çağrısı. Bölgeden çıkabilecek herkes hemen yola çıksın.')
 LINES['Radio_B6_1'] = ('Radio', 5.4, 0.6, 'Sesinizi duyan var mı? Kurtarma ekibi yoldadır. Yaklaşıyoruz.')
+# ---- Phase 7.F (approved 2026-12-02): the townspeople's recordings (kind Recording, speaker Townsperson)
+REC = [
+    ('Rec_Shop_1', 'Kepengi indirdim ama kimse beklemedi. İtip kakıp girdiler.'),
+    ('Rec_Shop_2', 'Raflar boşalırken insanın neye dönüştüğünü gördüm. Hırs... buz kadar soğuk bir şey.'),
+    ('Rec_Shop_3', 'Son anda arka kapıdan kaçtım. Defteri bile alamadım.'),
+    ('Rec_Customer_1', 'Gaz tüpü, konserve, ne bulursam! Hepsini alacağım.'),
+    ('Rec_Customer_2', 'Bir kez daha gelemem. Bir daha gelemem, anlıyor musun?'),
+    ('Rec_Doctor_1', 'Yatakları boşalttık. Son hastayı da arabaya bindirdik.'),
+    ('Rec_Doctor_2', 'Yedek jeneratör çalışır kalsın istedim. Sigortasına bakamadık.'),
+    ('Rec_Doctor_3', 'Kalan varsa çıkışa doğru yürüsün. Vakit yok.'),
+    ('Rec_Nurse_1', 'Son hastayı taşıyoruz... nefes alamıyorum.'),
+    ('Rec_Nurse_2', 'Yarın sabah geri döneriz. Evet. Yarın sabah geri döneriz.'),
+    ('Rec_Mechanic_1', 'Bunu bitiremedim.'),
+    ('Rec_Mechanic_2', 'Kaçmak zorundayım. Yarım kaldı. Birisi bitirsin.'),
+]
+for _id, _text in REC:
+    LINES[_id] = ('Recording', round(max(2.4, 0.07 * len(_text) + 1.0), 1), 0.7, _text, 'Townsperson')
+# ---- Phase 7.F: written notes (texts approved in the GDD "Yazili notlar"; titles from Docs/Ses/Replik-Taslagi.md) and their labels
+NOTES = {
+    'Note_Shop_Title': 'Veresiye defteri',
+    'Note_Shop_Body': "Son yıllarda yazlar hep daha sıcak, kışlar hep daha tuhaftı. Herkes 'bu da geçer' dedi, kimse bir şey hazırlamadı. Şimdi bir günde bütün raflar boşaldı. Veresiye defteri yarım kaldı.",
+    'Note_Hospital_Title': 'Rapor',
+    'Note_Hospital_Body': "Raporlar yıllardır aşırı hava olaylarının artacağını söylüyordu. Hazırlık bütçesi her yıl 'seneye' kaldı, yedek jeneratörün bakımı da. Yarın değil, bugün yapılmalıydı. Yataklar boş, ilaçlar kutuda.",
+    'Note_Workshop_Title': "Usta'nın defteri",
+    'Note_Workshop_Body': 'Geçen yıl hiç kar yağmadı, bu yıl bir günde bir metre. Kimse mevsimi artık tahmin edemiyor. Traktörün yarısı yerde duruyor. Birisi bitirsin.',
+    'Interact_Read': 'Oku',
+    'Note_Close': 'Bırakmak için E ya da Esc',
+}
 st = unreal.load_asset('/Game/Buzuliyet/UI/ST_UI')
 for k, row in LINES.items():
     unreal.BuzTextTools.set_string_table_entry(st, 'Voice_' + k, row[3])
+for k, v in NOTES.items():
+    unreal.BuzTextTools.set_string_table_entry(st, k, v)
 unreal.BuzTextTools.set_string_table_entry(st, 'Subtitle_Radio', '{0}')
 unreal.BuzTextTools.set_string_table_entry(st, 'Item_Radio', 'El radyosu')
 lib.save_loaded_asset(st)

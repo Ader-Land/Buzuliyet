@@ -13,6 +13,7 @@
 #include "UI/BuzHudWidget.h"
 #include "UI/BuzInventoryScreenWidget.h"
 #include "UI/BuzMenuWidget.h"
+#include "UI/BuzNoteWidget.h"
 #include "UI/BuzUIStyle.h"
 #include "InputAction.h"
 #include "Framework/Application/SlateApplication.h"
@@ -99,8 +100,48 @@ void ABuzuliyetPlayerController::ToggleInventory()
 	}
 }
 
+void ABuzuliyetPlayerController::OpenNote(FName TitleKey, FName BodyKey)
+{
+	if (Note || bPauseOpen)
+	{
+		return;
+	}
+	if (bInventoryOpen)
+	{
+		ToggleInventory();
+	}
+	UClass* NoteClass = UBuzUIStyle::Get()->NoteClass.LoadSynchronous();
+	Note = NoteClass ? CreateWidget<UBuzNoteWidget>(this, NoteClass) : nullptr;
+	if (!Note)
+	{
+		return;
+	}
+	Note->AddToViewport(20);
+	Note->SetNote(TitleKey, BodyKey);
+	Note->OnClosed.AddUniqueDynamic(this, &ABuzuliyetPlayerController::HandleNoteClosed);
+	SetIgnoreMoveInput(true);
+	SetIgnoreLookInput(true);
+	FInputModeUIOnly Mode;
+	Mode.SetWidgetToFocus(Note->TakeWidget());
+	SetInputMode(Mode);
+}
+
+void ABuzuliyetPlayerController::HandleNoteClosed()
+{
+	Note = nullptr;
+	SetIgnoreMoveInput(false);
+	SetIgnoreLookInput(false);
+	SetInputMode(FInputModeGameOnly());
+	FSlateApplication::Get().SetAllUserFocusToGameViewport();
+}
+
 void ABuzuliyetPlayerController::HandlePausePressed()
 {
+	if (Note)
+	{
+		Note->Close();
+		return;
+	}
 	if (bInventoryOpen)
 	{
 		ToggleInventory();

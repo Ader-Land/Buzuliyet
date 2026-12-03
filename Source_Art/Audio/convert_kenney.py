@@ -31,6 +31,8 @@ for i in range(3):
 for i in range(3):
     MAP['Ui_Select_%02d' % (i + 1)] = ('interface-sounds', 'select_%03d' % (i + 1))
     MAP['Ui_Click_%02d' % (i + 1)] = ('interface-sounds', 'click_%03d' % (i + 1))
+MAP['Note_Open'] = ('rpg-audio', 'bookOpen')
+MAP['Note_Close'] = ('rpg-audio', 'bookClose')
 MAP['Radio_On'] = ('rpg-audio', 'metalClick')
 MAP['Radio_Off'] = ('rpg-audio', 'metalLatch')
 MAP['Ui_Confirm'] =('interface-sounds', 'confirmation_001')

@@ -367,6 +367,8 @@ Aşağıdaki metinler ilk taslaktır ve kasaba adı verilmediği için hiçbirin
 - **Hastane, Dr. Nurhan'ın masadaki raporu:** "Raporlar yıllardır aşırı hava olaylarının artacağını söylüyordu. Hazırlık bütçesi her yıl 'seneye' kaldı, yedek jeneratörün bakımı da. Yarın değil, bugün yapılmalıydı. Yataklar boş, ilaçlar kutuda."
 - **Tamirhane, Kadir Usta'nın defteri:** "Geçen yıl hiç kar yağmadı, bu yıl bir günde bir metre. Kimse mevsimi artık tahmin edemiyor. Traktörün yarısı yerde duruyor. Birisi bitirsin."
 
+*Uygulama (Faz 7.F, 2026-12-03):* Kayıtlar `ABuzVoiceRecorder` cihazlarıdır ("Dinle", slot kaplamaz, yürürken dinlenir, altyazı kasaba halkı renginde, bayrak set etmez): market tezgâhı (Şükrü Amca), market zemini (müşteri), hastane masası (Dr. Nurhan), resepsiyon (hemşire), tamirhanedeki küçük masa (Kadir Usta); replikler `Rec_*` (`Docs/Ses/Replik-Taslagi.md`). Notlar `ABuzNote` ("Oku"): kâğıt görünümlü okuma ekranı (`WBP_Note`), dünya durmaz ama Araz okurken yürümez ve bakmaz; E/Esc ya da gamepad tuşuyla bırakılır. Market defteri ve tamirhane defteri aynı defter modelini, hastane raporu pano modelini kullanır.
+
 **Dikey dilim metinleri (kullanıcı onayı 2026-11-25; metnin kaynağı `ST_UI`)**
 
 - **İç ses:** Radyo alınmadan kapıda "Radyoyu almadan çıkmamalıyım."; aile evinin kapısı sıcak suyla denenince "Bu buz sıcak suyla çözülmez. Daha güçlü bir ısı lazım."

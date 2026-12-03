@@ -7,6 +7,7 @@
 class UBuzHudWidget;
 class UBuzInventoryScreenWidget;
 class UBuzMenuWidget;
+class UBuzNoteWidget;
 class UInputAction;
 
 UCLASS()
@@ -40,6 +41,13 @@ public:
 
 	UFUNCTION(BlueprintPure, Category = "UI")
 	bool IsPauseMenuOpen() const { return bPauseOpen; }
+
+	/** Shows a written note (ST_UI keys). The world keeps running; Araz stands still and does not look around until the note is put down. */
+	UFUNCTION(BlueprintCallable, Category = "UI")
+	void OpenNote(FName TitleKey, FName BodyKey);
+
+	UFUNCTION(BlueprintPure, Category = "UI")
+	bool IsNoteOpen() const { return Note != nullptr; }
 
 	/** IA_Pause (Esc / gamepad menu); loaded by path when not set. */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Input")
@@ -113,6 +121,12 @@ private:
 
 	UPROPERTY()
 	TObjectPtr<UBuzMenuWidget> PauseMenu;
+
+	UPROPERTY()
+	TObjectPtr<UBuzNoteWidget> Note;
+
+	UFUNCTION()
+	void HandleNoteClosed();
 
 	void HandlePausePressed();
 

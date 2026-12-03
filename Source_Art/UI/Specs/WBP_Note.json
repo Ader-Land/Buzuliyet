@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "name": "WBP_Note",
+  "parentClass": "/Script/Buzuliyet.BuzNoteWidget",
+  "metadata": {"description": "Reading screen of a written note. Styling (paper, ink, fonts) is applied by UBuzNoteWidget from DA_UIStyle."},
+  "rootWidget": {
+    "type": "CanvasPanel", "id": "Root",
+    "children": [
+      {
+        "type": "Border", "id": "Panel",
+        "slot": {"anchorPreset": "center", "position": {"x": 0, "y": 0}, "alignment": {"x": 0.5, "y": 0.5}, "autoSize": true},
+        "children": [
+          {"type": "VerticalBox", "id": "Column", "children": [
+            {"type": "TextBlock", "id": "TitleText", "slot": {"hAlign": "Left", "padding": {"left": 0, "top": 0, "right": 0, "bottom": 18}}, "content": {"text": ""}},
+            {"type": "SizeBox", "id": "BodyWidth", "style": {"width": 640}, "children": [
+              {"type": "TextBlock", "id": "BodyText", "content": {"text": ""}}
+            ]},
+            {"type": "TextBlock", "id": "HintText", "slot": {"hAlign": "Right", "padding": {"left": 0, "top": 26, "right": 0, "bottom": 0}}, "content": {"text": ""}}
+          ]}
+        ]
+      }
+    ]
+  }
+}
