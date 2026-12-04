@@ -13,8 +13,8 @@ using BuzUI::WithAlpha;
 namespace
 {
 	// the whole screen fades in over the black the epilogue ended on
-	constexpr float FadeInSeconds = 2.f;
-	constexpr float ContinueFadeSeconds = 1.f;
+	constexpr float FactsFadeInSeconds = 2.f;
+	constexpr float FactsContinueFadeSeconds = 1.f;
 }
 
 void UBuzFactsWidget::NativeConstruct()
@@ -66,10 +66,10 @@ void UBuzFactsWidget::NativeTick(const FGeometry& MyGeometry, float InDeltaTime)
 {
 	Super::NativeTick(MyGeometry, InDeltaTime);
 	Elapsed += InDeltaTime;
-	SetRenderOpacity(FMath::Clamp(Elapsed / FadeInSeconds, 0.f, 1.f));
+	SetRenderOpacity(FMath::Clamp(Elapsed / FactsFadeInSeconds, 0.f, 1.f));
 	if (ContinueText)
 	{
-		ContinueText->SetRenderOpacity(FMath::Clamp((Elapsed - MinSeconds) / ContinueFadeSeconds, 0.f, 1.f));
+		ContinueText->SetRenderOpacity(FMath::Clamp((Elapsed - MinSeconds) / FactsContinueFadeSeconds, 0.f, 1.f));
 	}
 }
 

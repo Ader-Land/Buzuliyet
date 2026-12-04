@@ -13,8 +13,8 @@ using BuzUI::WithAlpha;
 
 namespace
 {
-	constexpr float FadeInSeconds = 1.5f;
-	constexpr float FadeOutSeconds = 1.5f;
+	constexpr float CreditsFadeInSeconds = 1.5f;
+	constexpr float CreditsFadeOutSeconds = 1.5f;
 }
 
 void UBuzCreditsWidget::NativeConstruct()
@@ -105,14 +105,14 @@ void UBuzCreditsWidget::NativeTick(const FGeometry& MyGeometry, float InDeltaTim
 	if (Offset > StopOffset)
 	{
 		Offset = FMath::Max(StopOffset, Offset - Style->CreditsScrollSpeed * InDeltaTime);
-		SetRenderOpacity(FMath::Min(1.f, GetRenderOpacity() + InDeltaTime / FadeInSeconds));
+		SetRenderOpacity(FMath::Min(1.f, GetRenderOpacity() + InDeltaTime / CreditsFadeInSeconds));
 	}
 	else
 	{
 		HoldElapsed += InDeltaTime;
 		const float FadeStart = Style->CreditsEndHoldSeconds;
-		SetRenderOpacity(FMath::Clamp(1.f - (HoldElapsed - FadeStart) / FadeOutSeconds, 0.f, 1.f));
-		if (HoldElapsed >= FadeStart + FadeOutSeconds)
+		SetRenderOpacity(FMath::Clamp(1.f - (HoldElapsed - FadeStart) / CreditsFadeOutSeconds, 0.f, 1.f));
+		if (HoldElapsed >= FadeStart + CreditsFadeOutSeconds)
 		{
 			Finish();
 			return;

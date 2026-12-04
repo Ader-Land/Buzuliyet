@@ -32,3 +32,6 @@ Desktop.ini
 
 # converted music WAVs: rebuilt from Downloaded/Freesound/MusicRaw by Source_Art/Audio/convert_music.py (size)
 Source_Art/Audio/Downloaded/Freesound/Music/
+
+# Packaging by-products (cook file-open order logs)
+Build/Windows/FileOpenOrder/
