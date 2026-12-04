@@ -86,10 +86,7 @@ battery = eas.spawn_actor_from_class(unreal.load_class(None, '/Script/Buzuliyet.
 battery.set_editor_property('item', unreal.load_asset(ITEMS + 'DA_Item_Battery'))
 battery.set_editor_property('count', 1)
 label(battery, 'Hospital_Pickup_Battery')
-spare = eas.spawn_actor_from_class(unreal.load_class(None, '/Script/Buzuliyet.BuzPickupActor'), world(9.45, 4.85, 0.62), unreal.Rotator(roll=0, pitch=0, yaw=B['yaw'] - 180))
-spare.set_editor_property('item', unreal.load_asset(ITEMS + 'DA_Item_GasCanister'))
-spare.set_editor_property('count', 1)
-label(spare, 'Hospital_Pickup_SpareGas')          # a spare gas cartridge: the family door needs gas and there is one cartridge in the market
+# the spare gas cartridge moved to the market counter (place_market.py): the hospital opens only after the family door it is meant for (Phase 9.C)
 
 # ---- decor: first-aid cases and the doctors' clipboards (no pickups; the report text comes in phase 7)
 static('Hospital_FirstAid_Shelf', IT + 'SM_Item_FirstAid', 9.45, 3.7, 180, 1.08, False)

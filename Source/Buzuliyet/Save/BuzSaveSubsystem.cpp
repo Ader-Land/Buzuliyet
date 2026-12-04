@@ -13,6 +13,9 @@
 #include "Serialization/MemoryReader.h"
 #include "Serialization/MemoryWriter.h"
 #include "Serialization/ObjectAndNameAsStringProxyArchive.h"
+#include "HAL/FileManager.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Paths.h"
 #include "Narration/BuzNarrationComponent.h"
 #include "Survival/BuzClothingComponent.h"
 #include "Survival/BuzInventoryComponent.h"
@@ -23,6 +26,10 @@ const FString UBuzSaveSubsystem::SlotName = TEXT("BuzMain");
 
 namespace
 {
+	// the slot container: magic, payload CRC and size ahead of the engine's save game bytes
+	constexpr uint32 SaveMagic = 0x535A5542; // "BUZS"
+	constexpr int32 SaveHeaderBytes = 12;
+
 	void WriteActorState(IBuzSaveable* Saveable, TArray<uint8>& OutData)
 	{
 		FMemoryWriter Writer(OutData);
@@ -41,14 +48,46 @@ namespace
 	}
 }
 
+FString UBuzSaveSubsystem::SlotPath()
+{
+	return FPaths::ProjectSavedDir() / TEXT("SaveGames") / (SlotName + TEXT(".sav"));
+}
+
+UBuzSaveGame* UBuzSaveSubsystem::ReadSlot() const
+{
+	TArray<uint8> File;
+	if (!FFileHelper::LoadFileToArray(File, *SlotPath(), FILEREAD_Silent) || File.Num() < SaveHeaderBytes)
+	{
+		return nullptr;
+	}
+	uint32 Magic = 0, Crc = 0, Size = 0;
+	FMemory::Memcpy(&Magic, File.GetData(), 4);
+	FMemory::Memcpy(&Crc, File.GetData() + 4, 4);
+	FMemory::Memcpy(&Size, File.GetData() + 8, 4);
+	const int32 PayloadBytes = File.Num() - SaveHeaderBytes;
+	if (Magic != SaveMagic || Size != static_cast<uint32>(PayloadBytes) || FCrc::MemCrc32(File.GetData() + SaveHeaderBytes, PayloadBytes) != Crc)
+	{
+		UE_LOG(LogBuzuliyet, Warning, TEXT("Save slot is damaged or not a Buzuliyet save; it is ignored."));
+		return nullptr;
+	}
+	TArray<uint8> Payload(File.GetData() + SaveHeaderBytes, PayloadBytes);
+	UBuzSaveGame* Data = Cast<UBuzSaveGame>(UGameplayStatics::LoadGameFromMemory(Payload));
+	if (Data && Data->Version != GetDefault<UBuzSaveGame>()->Version)
+	{
+		UE_LOG(LogBuzuliyet, Warning, TEXT("Save slot has version %d (current %d); it is ignored."), Data->Version, GetDefault<UBuzSaveGame>()->Version);
+		return nullptr;
+	}
+	return Data;
+}
+
 bool UBuzSaveSubsystem::HasSave() const
 {
-	return UGameplayStatics::DoesSaveGameExist(SlotName, 0);
+	return ReadSlot() != nullptr;
 }
 
 void UBuzSaveSubsystem::DeleteSave()
 {
-	UGameplayStatics::DeleteGameInSlot(SlotName, 0);
+	IFileManager::Get().Delete(*SlotPath(), false, true, true);
 }
 
 bool UBuzSaveSubsystem::SaveGame()
@@ -122,7 +161,24 @@ bool UBuzSaveSubsystem::SaveGame()
 		Data->Actors.Add(MoveTemp(Record));
 	}
 
-	const bool bOk = UGameplayStatics::SaveGameToSlot(Data, SlotName, 0);
+	// written beside the slot and moved over it: quitting or crashing mid-write leaves the previous save whole
+	TArray<uint8> Payload;
+	bool bOk = UGameplayStatics::SaveGameToMemory(Data, Payload);
+	if (bOk)
+	{
+		TArray<uint8> File;
+		File.SetNumUninitialized(SaveHeaderBytes);
+		const uint32 Magic = SaveMagic;
+		const uint32 Crc = FCrc::MemCrc32(Payload.GetData(), Payload.Num());
+		const uint32 Size = static_cast<uint32>(Payload.Num());
+		FMemory::Memcpy(File.GetData(), &Magic, 4);
+		FMemory::Memcpy(File.GetData() + 4, &Crc, 4);
+		FMemory::Memcpy(File.GetData() + 8, &Size, 4);
+		File.Append(Payload);
+		const FString Final = SlotPath();
+		const FString Temp = Final + TEXT(".tmp");
+		bOk = FFileHelper::SaveArrayToFile(File, *Temp) && IFileManager::Get().Move(*Final, *Temp, true, true);
+	}
 	UE_LOG(LogBuzuliyet, Log, TEXT("Game saved (%s): %d actors."), bOk ? TEXT("ok") : TEXT("FAILED"), Data->Actors.Num());
 	if (bOk)
 	{
@@ -135,7 +191,7 @@ bool UBuzSaveSubsystem::LoadGame()
 {
 	UWorld* World = GetWorld();
 	ABuzuliyetCharacter* Pawn = World ? Cast<ABuzuliyetCharacter>(UGameplayStatics::GetPlayerPawn(World, 0)) : nullptr;
-	UBuzSaveGame* Data = Cast<UBuzSaveGame>(UGameplayStatics::LoadGameFromSlot(SlotName, 0));
+	UBuzSaveGame* Data = ReadSlot();
 	if (!Pawn || !Data)
 	{
 		UE_LOG(LogBuzuliyet, Warning, TEXT("LoadGame failed: %s."), Pawn ? TEXT("no save slot") : TEXT("no player pawn"));

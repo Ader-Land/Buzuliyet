@@ -2,7 +2,9 @@
 
 #include "Audio/BuzAudioLibrary.h"
 #include "Components/StaticMeshComponent.h"
+#include "Core/BuzuliyetCharacter.h"
 #include "Core/BuzuliyetGameState.h"
+#include "Narration/BuzNarrationComponent.h"
 #include "Engine/StaticMesh.h"
 #include "Survival/BuzInventoryComponent.h"
 #include "Survival/BuzItemDefinition.h"
@@ -81,6 +83,15 @@ void ABuzPickupActor::Interact_Implementation(AActor* Interactor)
 	if (Taken > 0)
 	{
 		UBuzAudioLibrary::PlayCue(this, TEXT("pickup"), GetActorLocation());
+	}
+	else if (const ABuzuliyetCharacter* Character = Cast<ABuzuliyetCharacter>(Interactor))
+	{
+		// the bag is full: the item stays where it is, and Araz says so (no on-screen message, GDD)
+		UBuzNarrationComponent* Narration = Character->GetNarration();
+		if (Narration && !Narration->IsSpeaking() && !Narration->IsLineQueued(TEXT("Bag_Full")))
+		{
+			Narration->QueueLine(TEXT("Bag_Full"), false);
+		}
 	}
 	if (Taken > 0 && !FlagOnPickup.IsNone())
 	{

@@ -83,6 +83,8 @@ P7 = [
     ('Storm_Begin', 'Fırtına! Kapalı bir yer bulmalıyım.'), ('First_Fire', 'Ateş... Sonunda biraz sıcak.'),
     ('First_Hot_Can', 'Sıcak yemek. Ne kadar özlemişim.'), ('First_Clothing', 'Daha iyi. Rüzgâr geçmiyor artık.'),
     ('Lighter_Low', 'Çakmağın gazı bitmek üzere.'),
+    # Phase 9.C (approved 2026-12-04): a pickup refused because every bag slot is taken
+    ('Bag_Full', 'Çantamda yer kalmadı.'),
     ('Square_First', 'Meydan... Hiç bu kadar sessiz olmamıştı.'), ('Hospital_Warm', 'Burası sıcak. Jeneratör işe yarıyor.'),
     ('Hospital_Beds', 'Yataklar boş. Herkes çıkmış.'), ('Workshop_Inside', 'Traktör yarım kalmış. Biri bitirmeye çalışmış.'),
     ('Battery_Taken', 'Şarjlı. Bunu bir yere takmam gerek.'), ('Fuel_Taken', 'Bidon doldu. Bu bir araca yarar.'),

@@ -87,6 +87,12 @@ void ABuzuliyetCharacter::BeginPlay()
 	if (UBuzSaveSubsystem* Save = GetGameInstance()->GetSubsystem<UBuzSaveSubsystem>())
 	{
 		UBuzGameInstance* GI = Cast<UBuzGameInstance>(GetGameInstance());
+		if (GI && GI->bContinueRequested && !Save->HasSave())
+		{
+			// the slot went missing or got damaged after the menu was built: start over properly rather than in a world with no checkpoint
+			GI->bContinueRequested = false;
+			GI->bOpeningRequested = true;
+		}
 		if (GI && GI->bContinueRequested && Save->HasSave())
 		{
 			GI->bContinueRequested = false;

@@ -33,8 +33,8 @@ class BUZULIYET_API UBuzSaveGame : public USaveGame
 	GENERATED_BODY()
 
 public:
-	/** 2: story flags added (older saves load with no flags). */
-	UPROPERTY() int32 Version = 2;
+	/** 2: story flags. 3: checksummed slot container (Phase 9). A slot with another version is not loaded: actor states have no per-field versioning. */
+	UPROPERTY() int32 Version = 3;
 
 	UPROPERTY() FTransform PlayerTransform;
 	UPROPERTY() FRotator ControlRotation = FRotator::ZeroRotator;
