@@ -26,7 +26,8 @@ Windows paketi Steam'siz üretilir (Steam entegrasyonu sonraya bırakıldı, 202
 - Çıktı: `<arşiv>\Windows\Buzuliyet.exe`.
 - Log: `C:\Builds\Buzuliyet\uat_*.log`.
 - Oyun logu: Development'ta `<arşiv>\Windows\Buzuliyet\Saved\Logs`.
-- Kayıtlar: Development'ta paket klasöründe (aşağıya bak); Shipping'de `%LOCALAPPDATA%\Buzuliyet\Saved\SaveGames` olması beklenir, Shipping testinde doğrulanacak.
+- Kayıtlar: Development'ta paket klasöründe (aşağıya bak); Shipping'de `%LOCALAPPDATA%\Buzuliyet\Saved\SaveGames\BuzMain.sav` (doğrulandı, 2026-12-04).
+- Shipping: 763 MB, süreç adı `Buzuliyet-Win64-Shipping`, pencere başlığı "Buzuliyet", Güvenlik Duvarı izni sormaz.
 
 ## Duman testi notları
 
