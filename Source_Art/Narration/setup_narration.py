@@ -3,7 +3,7 @@ Inner-voice lines were approved 2026-11-25 and the Phase 5 lines (market, family
 (GDD "Metin taslaklari"); radio texts come from the GDD broadcast table. LINES is the complete table: the data table is rebuilt from it."""
 import unreal
 
-HERE = r"C:\Users\Windows\Documents\Unreal Projects\Buzuliyet\Source_Art"
+HERE = unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir()) + 'Source_Art'
 tools = unreal.AssetToolsHelpers.get_asset_tools()
 lib = unreal.EditorAssetLibrary
 
@@ -175,11 +175,17 @@ if not lib.does_asset_exist(DT):
     f.set_editor_property('struct', unreal.BuzVoiceLineRow.static_struct())
     tools.create_asset('DT_VoiceLines', '/Game/Buzuliyet/Narration', unreal.DataTable, f)
 dt = unreal.load_asset(DT)
+def sound_of(line):
+    # the voice clips are linked by import_voice.py; rebuilding the table must keep them
+    path = '/Game/Buzuliyet/Audio/Voice/SW_VO_%s' % line
+    return '%s.SW_VO_%s' % (path, line) if lib.does_asset_exist(path) else ''
+
+
 csv = 'Name,TextKey,Kind,Speaker,Seconds,GapAfter,Sound\n' + '\n'.join(
-    '%s,Voice_%s,%s,%s,%s,%s,' % (k, k, r[0], r[4] if len(r) > 4 else 'None', r[1], r[2]) for k, r in LINES.items())
+    '%s,Voice_%s,%s,%s,%s,%s,%s' % (k, k, r[0], r[4] if len(r) > 4 else 'None', r[1], r[2], sound_of(k)) for k, r in LINES.items())
 for k in EPILOGUE_KEYS:
     _len = len(str(unreal.StringTableLibrary.get_table_entry_source_string('/Game/Buzuliyet/UI/ST_UI.ST_UI', k)))
-    csv += '\n%s,%s,Dialogue,Narrator,%s,0.9,' % (k, k, round(max(3.0, 0.07 * _len + 1.2), 1))
+    csv += '\n%s,%s,Dialogue,Narrator,%s,0.9,%s' % (k, k, round(max(3.0, 0.07 * _len + 1.2), 1), sound_of(k))
 ok = unreal.DataTableFunctionLibrary.fill_data_table_from_csv_string(dt, csv)
 print('csv ok', ok, [str(n) for n in dt.get_row_names()])
 lib.save_asset(DT)

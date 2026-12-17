@@ -26,6 +26,10 @@ OFL yazı tiplerinin oyunla birlikte dağıtılmasına izin verir; yazı tipi te
 
 Tabela dokuları Blender'da Arial Bold ile PNG'ye basıldı; yazı tipi dosyası oyunla dağıtılmaz. Bu kullanımın lisansı Faz 9'da kontrol edilir; şüphe olursa tabelalar OFL bir yazı tipiyle (ör. Barlow SemiBold) yeniden basılır (`render_signs.py`).
 
+## Seslendirme (yapay zeka)
+
+Replikler Higgsfield üzerinden ElevenLabs motoruyla üretildi (hazır sesler; kim hangi sesle: `Source_Art/Audio/Voice/jobs.json`). Yayından önce: ticari kullanım hakkı (kaynaklar ücretsiz plan için çelişkili) doğrulanır, Steam mağaza formunda yapay zeka içerik beyanı verilir.
+
 ## Sesler
 
 | Kaynak | Lisans | Kullanım |

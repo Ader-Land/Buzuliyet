@@ -1,6 +1,6 @@
 # Gerçek insan kaydı listesi (Faz 7, taslak)
 
-Karar (2026-12-02): seslendirme gerçek insan kaydıyla yapılır. Bu liste `setup_narration.py` `LINES` tablosundan üretilir; yeni satır eklenince yeniden üretilir.
+Karar (2026-12-17): seslendirme yapay zeka ile yapılır (2026-12-02 gerçek insan kaydı kararının yerine; güncel yönerge `Seslendirme-Rehberi.md`). Bu liste `setup_narration.py` `LINES` tablosundan üretilir; yeni satır eklenince yeniden üretilir.
 
 ## Dosya adlandırma ve teslim
 
