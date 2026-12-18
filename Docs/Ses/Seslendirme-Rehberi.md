@@ -1061,10 +1061,10 @@ Menü, HUD, etkileşim etiketleri, eşya açıklamaları, tabelalar, krediler ve
 
 Toplam: **133 seslendirilecek satır** (84 Araz, gerisi diğer karakterler).
 
-## 18. Üretim durumu (2026-12-17)
+## 18. Üretim durumu (2026-12-18)
 
-Yapay zeka ile üretilip oyuna bağlanan 43 satır: `Cold_Feeling`, `FamilyHouse_Call`, `FamilyHouse_Empty`, `FamilyHouse_Lamp`, `Final_Last`, `Final_Start_1`, `Final_Start_2`, `Message_1`, `Message_2`, `Message_3`, `Message_4`, `Message_5`, `Message_After_1`, `Message_After_2`, `Op_Araz_1`, `Op_Araz_2`, `Op_Araz_3`, `Op_Araz_4`, `Op_Araz_Sleep`, `Op_Doctor_1`, `Op_Father_1`, `Op_Father_2`, `Op_Father_3`, `Op_Mechanic_1`, `Op_Mother_1`, `Op_Mother_2`, `Op_Mother_3`, `Op_Radio_1`, `Op_Radio_2`, `Op_Shop_1`, `Radio_B1_1`, `Radio_B1_2`, `Radio_B1_3`, `Radio_B2_1`, `Radio_B2_2`, `Radio_B3_1`, `Radio_B3_2`, `Radio_B4_1`, `Radio_B5_1`, `Radio_B5_2`, `Radio_B5_3`, `Radio_B6_1`, `Wake_WhereIsEveryone`.
+Yapay zeka ile üretilip oyuna bağlanan 133 satır (tamamı): aile mesajı, açılış, aile evi, final, radyo, uyanış (ilk 43) ile epilog (Alistair), kasaba halkı kayıtları (Alden, Evan, Nora, Elena, Gideon) ve Araz'ın bulmaca ile beden durumu iç sesleri (Dylan; 49 satır). Üretim betikleri: `Source_Art/Audio/addtake.py` (üretimi `Voice/jobs.json`'a yazar), `convert_voice.py`, `check_voice.py`, `import_voice.py`.
 
-Geri kalan satırlar sessiz altyazılıdır. Önerilen sıra: epilog, kasaba kayıtları, hikâye iç sesleri, beden durumu, ipuçları.
+İpuçları (`Hint_*`, 20 satır) 2026-12-18'de Dylan ile eklendi. Ses seçimleri: müşteri Evan, hemşire Elena, epilog anlatıcısı Alistair.
 
-**Kulakla kontrol edilmesi gerekenler** (yerel konuşma tanıma farklı duydu): `Message_2` ("Sakin ol Ayşe" belirsiz), `Op_Father_2` ("kapanabileceğini"), `Op_Doctor_1` ("Jeneratörün"), `Radio_B3_1` ("Meydandayız"), `FamilyHouse_Call` ("Anne?"), `Final_Last` ("demiştin").
+**Kulakla kontrol edilmesi gerekenler** (yerel konuşma tanıma farklı duydu): `Message_2` ("Sakin ol Ayşe" belirsiz), `Op_Father_2`, `Op_Doctor_1`, `Radio_B3_1`, `FamilyHouse_Call`, `Final_Last`; yeni: `Vehicle_BatteryFitted` ("Akü yerinde", çok kısa), `Blade_NeedsPin` ("Pimi eksik"), `Vehicle_BladeFitted` ("Bıçak"), `Generator_FuseBlown`, `Resolve_2`, `Rec_Doctor_1` ("boşalttik" yazım hatası istekte kaldı), `Hint_Dig_2` ("kırıp"), `Hint_Parts_1` ("akü"), `Hint_Workshop_2` ("Cephedeki"), `Rec_Customer_1` (perdesi yüksek: 235 Hz).

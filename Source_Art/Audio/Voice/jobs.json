@@ -1,168 +1,330 @@
 {
- "Anne1": {
-  "job_id": "b0c7476d-866e-4cbd-a3d2-435589b84a02",
-  "model": "elevenlabs_v4",
-  "voice": "Helena",
-  "lines": [
-   "Message_1"
-  ],
-  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NboRP4UnyTwgfw3B3qEtFlbMqj/hf_20261217_164258_b0c7476d-866e-4cbd-a3d2-435589b84a02.mp3"
- },
- "Anne3": {
-  "job_id": "25a578af-7d3d-4188-92c5-35c10f446a17",
-  "model": "elevenlabs_v4",
-  "voice": "Helena",
-  "lines": [
-   "Message_3"
-  ],
-  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NboRP4UnyTwgfw3B3qEtFlbMqj/hf_20261217_164558_25a578af-7d3d-4188-92c5-35c10f446a17.mp3"
- },
- "Anne5": {
-  "job_id": "5b686394-3e0c-42f4-a3f3-762bcececa3b",
-  "model": "elevenlabs_v4",
-  "voice": "Helena",
-  "lines": [
-   "Message_5"
-  ],
-  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NboRP4UnyTwgfw3B3qEtFlbMqj/hf_20261217_164510_5b686394-3e0c-42f4-a3f3-762bcececa3b.mp3"
- },
- "Father": {
-  "job_id": "c3f365fc-a973-4aa0-921c-53b22b8e0742",
-  "model": "elevenlabs_v4",
-  "voice": "Barrett",
-  "lines": [
-   "Message_2",
-   "Message_4"
-  ],
-  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NboRP4UnyTwgfw3B3qEtFlbMqj/hf_20261217_164529_c3f365fc-a973-4aa0-921c-53b22b8e0742.mp3"
- },
- "ArazHome": {
-  "job_id": "3f61c291-23e8-4021-804c-17ec645697ad",
-  "model": "elevenlabs_v4",
-  "voice": "Dylan",
-  "lines": [
-   "FamilyHouse_Call",
-   "FamilyHouse_Empty",
-   "FamilyHouse_Lamp",
-   "Message_After_1",
-   "Message_After_2",
-   "Final_Start_1",
-   "Final_Start_2",
-   "Final_Last"
-  ],
-  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NboRP4UnyTwgfw3B3qEtFlbMqj/hf_20261217_164613_3f61c291-23e8-4021-804c-17ec645697ad.mp3"
- },
- "ArazOpening": {
-  "job_id": "cffd68d1-4c77-48c6-ae4d-484c1fc37cb8",
-  "model": "text2speech_v2",
-  "voice": "Dylan",
-  "lines": [
-   "Op_Araz_1",
-   "Op_Araz_2",
-   "Op_Araz_3",
-   "Op_Araz_4",
-   "Op_Araz_Sleep",
-   "Wake_WhereIsEveryone",
-   "Cold_Feeling"
-  ],
-  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NboRP4UnyTwgfw3B3qEtFlbMqj/hf_20261217_164721_cffd68d1-4c77-48c6-ae4d-484c1fc37cb8.mp3"
- },
- "FatherOpening": {
-  "job_id": "afaacc22-4663-4fc2-b48a-e3e622b40969",
-  "model": "text2speech_v2",
-  "voice": "Barrett",
-  "lines": [
-   "Op_Father_1",
-   "Op_Father_2",
-   "Op_Father_3"
-  ],
-  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NboRP4UnyTwgfw3B3qEtFlbMqj/hf_20261217_164730_afaacc22-4663-4fc2-b48a-e3e622b40969.mp3"
- },
- "MotherOpening": {
-  "job_id": "3b4d6fa2-9fc1-4345-a509-ba66ed4cdb01",
-  "model": "text2speech_v2",
-  "voice": "Helena",
-  "lines": [
-   "Op_Mother_1",
-   "Op_Mother_2",
-   "Op_Mother_3"
-  ],
-  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NboRP4UnyTwgfw3B3qEtFlbMqj/hf_20261217_164742_3b4d6fa2-9fc1-4345-a509-ba66ed4cdb01.mp3"
- },
- "Shop": {
-  "job_id": "25f94f68-2328-48e7-9a5d-bcb646f1da37",
-  "model": "text2speech_v2",
-  "voice": "Alden",
-  "lines": [
-   "Op_Shop_1"
-  ],
-  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NboRP4UnyTwgfw3B3qEtFlbMqj/hf_20261217_164753_25f94f68-2328-48e7-9a5d-bcb646f1da37.mp3"
- },
- "Announcer": {
-  "job_id": "89342f3b-0cd7-44df-89a2-0669c880660f",
-  "model": "text2speech_v2",
-  "voice": "Arthur",
-  "lines": [
-   "Op_Radio_1",
-   "Op_Radio_2",
-   "Radio_B1_1",
-   "Radio_B1_2",
-   "Radio_B1_3",
-   "Radio_B4_1"
-  ],
-  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NboRP4UnyTwgfw3B3qEtFlbMqj/hf_20261217_164803_89342f3b-0cd7-44df-89a2-0669c880660f.mp3"
- },
- "Expert": {
-  "job_id": "eb33bc93-fe13-4bb9-89d1-d073367a6c6b",
-  "model": "text2speech_v2",
-  "voice": "Vera",
-  "lines": [
-   "Radio_B2_1",
-   "Radio_B2_2",
-   "Radio_B5_1",
-   "Radio_B5_2",
-   "Radio_B5_3"
-  ],
-  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NboRP4UnyTwgfw3B3qEtFlbMqj/hf_20261217_164814_eb33bc93-fe13-4bb9-89d1-d073367a6c6b.mp3"
- },
- "Doctor": {
-  "job_id": "5fe035a5-a4b7-405d-a6d7-1fc7f9285873",
-  "model": "text2speech_v2",
-  "voice": "Nora",
-  "lines": [
-   "Op_Doctor_1"
-  ],
-  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NboRP4UnyTwgfw3B3qEtFlbMqj/hf_20261217_164938_5fe035a5-a4b7-405d-a6d7-1fc7f9285873.mp3"
- },
- "Mechanic": {
-  "job_id": "e509a1d0-1061-4427-b4a5-9a497891ccb5",
-  "model": "text2speech_v2",
-  "voice": "Gideon",
-  "lines": [
-   "Op_Mechanic_1"
-  ],
-  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NboRP4UnyTwgfw3B3qEtFlbMqj/hf_20261217_165034_e509a1d0-1061-4427-b4a5-9a497891ccb5.mp3",
-  "tempo": {
-   "Op_Mechanic_1": 1.08
+  "Anne1": {
+    "job_id": "b0c7476d-866e-4cbd-a3d2-435589b84a02",
+    "model": "elevenlabs_v4",
+    "voice": "Helena",
+    "lines": [
+      "Message_1"
+    ],
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NboRP4UnyTwgfw3B3qEtFlbMqj/hf_20261217_164258_b0c7476d-866e-4cbd-a3d2-435589b84a02.mp3"
+  },
+  "Anne3": {
+    "job_id": "25a578af-7d3d-4188-92c5-35c10f446a17",
+    "model": "elevenlabs_v4",
+    "voice": "Helena",
+    "lines": [
+      "Message_3"
+    ],
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NboRP4UnyTwgfw3B3qEtFlbMqj/hf_20261217_164558_25a578af-7d3d-4188-92c5-35c10f446a17.mp3"
+  },
+  "Anne5": {
+    "job_id": "5b686394-3e0c-42f4-a3f3-762bcececa3b",
+    "model": "elevenlabs_v4",
+    "voice": "Helena",
+    "lines": [
+      "Message_5"
+    ],
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NboRP4UnyTwgfw3B3qEtFlbMqj/hf_20261217_164510_5b686394-3e0c-42f4-a3f3-762bcececa3b.mp3"
+  },
+  "Father": {
+    "job_id": "c3f365fc-a973-4aa0-921c-53b22b8e0742",
+    "model": "elevenlabs_v4",
+    "voice": "Barrett",
+    "lines": [
+      "Message_2",
+      "Message_4"
+    ],
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NboRP4UnyTwgfw3B3qEtFlbMqj/hf_20261217_164529_c3f365fc-a973-4aa0-921c-53b22b8e0742.mp3"
+  },
+  "ArazHome": {
+    "job_id": "3f61c291-23e8-4021-804c-17ec645697ad",
+    "model": "elevenlabs_v4",
+    "voice": "Dylan",
+    "lines": [
+      "FamilyHouse_Call",
+      "FamilyHouse_Empty",
+      "FamilyHouse_Lamp",
+      "Message_After_1",
+      "Message_After_2",
+      "Final_Start_1",
+      "Final_Start_2",
+      "Final_Last"
+    ],
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NboRP4UnyTwgfw3B3qEtFlbMqj/hf_20261217_164613_3f61c291-23e8-4021-804c-17ec645697ad.mp3"
+  },
+  "ArazOpening": {
+    "job_id": "cffd68d1-4c77-48c6-ae4d-484c1fc37cb8",
+    "model": "text2speech_v2",
+    "voice": "Dylan",
+    "lines": [
+      "Op_Araz_1",
+      "Op_Araz_2",
+      "Op_Araz_3",
+      "Op_Araz_4",
+      "Op_Araz_Sleep",
+      "Wake_WhereIsEveryone",
+      "Cold_Feeling"
+    ],
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NboRP4UnyTwgfw3B3qEtFlbMqj/hf_20261217_164721_cffd68d1-4c77-48c6-ae4d-484c1fc37cb8.mp3"
+  },
+  "FatherOpening": {
+    "job_id": "afaacc22-4663-4fc2-b48a-e3e622b40969",
+    "model": "text2speech_v2",
+    "voice": "Barrett",
+    "lines": [
+      "Op_Father_1",
+      "Op_Father_2",
+      "Op_Father_3"
+    ],
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NboRP4UnyTwgfw3B3qEtFlbMqj/hf_20261217_164730_afaacc22-4663-4fc2-b48a-e3e622b40969.mp3"
+  },
+  "MotherOpening": {
+    "job_id": "3b4d6fa2-9fc1-4345-a509-ba66ed4cdb01",
+    "model": "text2speech_v2",
+    "voice": "Helena",
+    "lines": [
+      "Op_Mother_1",
+      "Op_Mother_2",
+      "Op_Mother_3"
+    ],
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NboRP4UnyTwgfw3B3qEtFlbMqj/hf_20261217_164742_3b4d6fa2-9fc1-4345-a509-ba66ed4cdb01.mp3"
+  },
+  "Shop": {
+    "job_id": "25f94f68-2328-48e7-9a5d-bcb646f1da37",
+    "model": "text2speech_v2",
+    "voice": "Alden",
+    "lines": [
+      "Op_Shop_1"
+    ],
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NboRP4UnyTwgfw3B3qEtFlbMqj/hf_20261217_164753_25f94f68-2328-48e7-9a5d-bcb646f1da37.mp3"
+  },
+  "Announcer": {
+    "job_id": "89342f3b-0cd7-44df-89a2-0669c880660f",
+    "model": "text2speech_v2",
+    "voice": "Arthur",
+    "lines": [
+      "Op_Radio_1",
+      "Op_Radio_2",
+      "Radio_B1_1",
+      "Radio_B1_2",
+      "Radio_B1_3",
+      "Radio_B4_1"
+    ],
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NboRP4UnyTwgfw3B3qEtFlbMqj/hf_20261217_164803_89342f3b-0cd7-44df-89a2-0669c880660f.mp3"
+  },
+  "Expert": {
+    "job_id": "eb33bc93-fe13-4bb9-89d1-d073367a6c6b",
+    "model": "text2speech_v2",
+    "voice": "Vera",
+    "lines": [
+      "Radio_B2_1",
+      "Radio_B2_2",
+      "Radio_B5_1",
+      "Radio_B5_2",
+      "Radio_B5_3"
+    ],
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NboRP4UnyTwgfw3B3qEtFlbMqj/hf_20261217_164814_eb33bc93-fe13-4bb9-89d1-d073367a6c6b.mp3"
+  },
+  "Doctor": {
+    "job_id": "5fe035a5-a4b7-405d-a6d7-1fc7f9285873",
+    "model": "text2speech_v2",
+    "voice": "Nora",
+    "lines": [
+      "Op_Doctor_1"
+    ],
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NboRP4UnyTwgfw3B3qEtFlbMqj/hf_20261217_164938_5fe035a5-a4b7-405d-a6d7-1fc7f9285873.mp3"
+  },
+  "Mechanic": {
+    "job_id": "e509a1d0-1061-4427-b4a5-9a497891ccb5",
+    "model": "text2speech_v2",
+    "voice": "Gideon",
+    "lines": [
+      "Op_Mechanic_1"
+    ],
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NboRP4UnyTwgfw3B3qEtFlbMqj/hf_20261217_165034_e509a1d0-1061-4427-b4a5-9a497891ccb5.mp3",
+    "tempo": {
+      "Op_Mechanic_1": 1.08
+    }
+  },
+  "Resident": {
+    "job_id": "9068af2a-e34d-4894-9bd6-b4a2abde0ae9",
+    "model": "text2speech_v2",
+    "voice": "Reid",
+    "lines": [
+      "Radio_B3_1",
+      "Radio_B3_2"
+    ],
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NboRP4UnyTwgfw3B3qEtFlbMqj/hf_20261217_165111_9068af2a-e34d-4894-9bd6-b4a2abde0ae9.mp3"
+  },
+  "Rescue": {
+    "job_id": "e7c81453-d618-49e7-9d8f-cc4930e870cb",
+    "model": "text2speech_v2",
+    "voice": "Maya",
+    "lines": [
+      "Radio_B6_1"
+    ],
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NboRP4UnyTwgfw3B3qEtFlbMqj/hf_20261217_165120_e7c81453-d618-49e7-9d8f-cc4930e870cb.mp3"
+  },
+  "Epilogue": {
+    "job_id": "1fa4dbd6-16f2-479e-91e4-48d9cb3256e5",
+    "model": "text2speech_v2",
+    "voice": "Alistair",
+    "lines": [
+      "Epilogue_1",
+      "Epilogue_2",
+      "Epilogue_3",
+      "Epilogue_4",
+      "Epilogue_5",
+      "Epilogue_6",
+      "Epilogue_7",
+      "Epilogue_8",
+      "Epilogue_9"
+    ],
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Nej5ki7EDacWTj3UoXqlMRDxu0/hf_20261218_171958_1fa4dbd6-16f2-479e-91e4-48d9cb3256e5.mp3"
+  },
+  "RecShop": {
+    "job_id": "6a7f6dbe-f7a9-4fb4-9097-bcbcd39d1643",
+    "model": "text2speech_v2",
+    "voice": "Alden",
+    "lines": [
+      "Rec_Shop_1",
+      "Rec_Shop_2",
+      "Rec_Shop_3"
+    ],
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Nej5ki7EDacWTj3UoXqlMRDxu0/hf_20261218_172113_6a7f6dbe-f7a9-4fb4-9097-bcbcd39d1643.mp3"
+  },
+  "RecCustomer": {
+    "job_id": "5aa86eba-e5da-4fde-bee9-83076ce887a3",
+    "model": "text2speech_v2",
+    "voice": "Evan",
+    "lines": [
+      "Rec_Customer_1",
+      "Rec_Customer_2"
+    ],
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Nej5ki7EDacWTj3UoXqlMRDxu0/hf_20261218_172124_5aa86eba-e5da-4fde-bee9-83076ce887a3.mp3"
+  },
+  "RecDoctor": {
+    "job_id": "067669e9-4353-4c5b-89b6-e2b3e03d5b10",
+    "model": "text2speech_v2",
+    "voice": "Nora",
+    "lines": [
+      "Rec_Doctor_1",
+      "Rec_Doctor_2",
+      "Rec_Doctor_3"
+    ],
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Nej5ki7EDacWTj3UoXqlMRDxu0/hf_20261218_172137_067669e9-4353-4c5b-89b6-e2b3e03d5b10.mp3"
+  },
+  "RecNurse": {
+    "job_id": "6d4b572e-7c1b-46ae-8e90-aeb6eb9dfd9f",
+    "model": "text2speech_v2",
+    "voice": "Elena",
+    "lines": [
+      "Rec_Nurse_1",
+      "Rec_Nurse_2"
+    ],
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Nej5ki7EDacWTj3UoXqlMRDxu0/hf_20261218_172151_6d4b572e-7c1b-46ae-8e90-aeb6eb9dfd9f.mp3"
+  },
+  "RecMechanic": {
+    "job_id": "21a9677a-4303-4788-a2e6-6b26246298c5",
+    "model": "text2speech_v2",
+    "voice": "Gideon",
+    "lines": [
+      "Rec_Mechanic_1",
+      "Rec_Mechanic_2"
+    ],
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Nej5ki7EDacWTj3UoXqlMRDxu0/hf_20261218_172206_21a9677a-4303-4788-a2e6-6b26246298c5.mp3"
+  },
+  "ArazPuzzle": {
+    "job_id": "b90370f6-3723-45e0-a8a7-30ab2afae553",
+    "model": "text2speech_v2",
+    "voice": "Dylan",
+    "lines": [
+      "Door_Stuck",
+      "FamilyDoor_Stuck",
+      "Sleep_TooCold",
+      "Radio_Missing",
+      "Shutter_Stuck",
+      "Shutter_NeedsSupport",
+      "Market_FirstEntry",
+      "Barrier_NeedsTool",
+      "Tank_NeedsCan",
+      "Generator_FuseBlown",
+      "Generator_SwitchFirst",
+      "Generator_Fail_1",
+      "Generator_Fail_2",
+      "Generator_Running",
+      "Hospital_NoPower",
+      "Charger_NoPower",
+      "Charger_Charging",
+      "Workshop_SideDoorLocked",
+      "Workshop_GarageFrozen",
+      "Blade_NeedsPin",
+      "Vehicle_BatteryFitted",
+      "Vehicle_FuelFitted",
+      "Vehicle_BladeFitted",
+      "Vehicle_Ready"
+    ],
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Nej5ki7EDacWTj3UoXqlMRDxu0/hf_20261218_172316_b90370f6-3723-45e0-a8a7-30ab2afae553.mp3"
+  },
+  "ArazBody": {
+    "job_id": "498afab1-f504-4ceb-bee1-bd6c8ca98b53",
+    "model": "text2speech_v2",
+    "voice": "Dylan",
+    "lines": [
+      "Cold_25",
+      "Cold_10",
+      "Cold_Recover",
+      "Hunger_Low",
+      "Hunger_Critical",
+      "Thirst_Low",
+      "Thirst_Critical",
+      "Fatigue_Low",
+      "Fatigue_Critical",
+      "Night_Falls",
+      "Storm_Warning",
+      "Storm_Begin",
+      "First_Fire",
+      "First_Hot_Can",
+      "First_Clothing",
+      "Lighter_Low",
+      "Bag_Full",
+      "Square_First",
+      "Hospital_Warm",
+      "Hospital_Beds",
+      "Workshop_Inside",
+      "Battery_Taken",
+      "Fuel_Taken",
+      "Resolve_1",
+      "Resolve_2"
+    ],
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Nej5ki7EDacWTj3UoXqlMRDxu0/hf_20261218_172355_498afab1-f504-4ceb-bee1-bd6c8ca98b53.mp3"
+  },
+  "ArazHints": {
+    "job_id": "90a46bf5-4d78-4d96-b691-850937caa8bc",
+    "model": "text2speech_v2",
+    "voice": "Dylan",
+    "lines": [
+      "Hint_Home_1",
+      "Hint_Home_2",
+      "Hint_Market_1",
+      "Hint_Market_2",
+      "Hint_FamilyDoor_1",
+      "Hint_FamilyDoor_2",
+      "Hint_Message_1",
+      "Hint_Message_2",
+      "Hint_Leave_1",
+      "Hint_Leave_2",
+      "Hint_Pickaxe_1",
+      "Hint_Pickaxe_2",
+      "Hint_Dig_1",
+      "Hint_Dig_2",
+      "Hint_Parts_1",
+      "Hint_Parts_2",
+      "Hint_Generator_1",
+      "Hint_Generator_2",
+      "Hint_Workshop_1",
+      "Hint_Workshop_2"
+    ],
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NekzGOhjYmb0FvdmP3dWJ5QwQX/hf_20261218_173447_90a46bf5-4d78-4d96-b691-850937caa8bc.mp3"
   }
- },
- "Resident": {
-  "job_id": "9068af2a-e34d-4894-9bd6-b4a2abde0ae9",
-  "model": "text2speech_v2",
-  "voice": "Reid",
-  "lines": [
-   "Radio_B3_1",
-   "Radio_B3_2"
-  ],
-  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NboRP4UnyTwgfw3B3qEtFlbMqj/hf_20261217_165111_9068af2a-e34d-4894-9bd6-b4a2abde0ae9.mp3"
- },
- "Rescue": {
-  "job_id": "e7c81453-d618-49e7-9d8f-cc4930e870cb",
-  "model": "text2speech_v2",
-  "voice": "Maya",
-  "lines": [
-   "Radio_B6_1"
-  ],
-  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3NboRP4UnyTwgfw3B3qEtFlbMqj/hf_20261217_165120_e7c81453-d618-49e7-9d8f-cc4930e870cb.mp3"
- }
 }

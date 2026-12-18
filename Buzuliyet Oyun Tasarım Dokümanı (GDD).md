@@ -397,7 +397,7 @@ Aşağıdaki metinler ilk taslaktır ve kasaba adı verilmediği için hiçbirin
 
 Tüm tasarım kararları verildi. Aşağıdaki maddeler kasıtlı olarak sonraya bırakılan ya da üretim sırasında doğrulanacak işlerdir.
 
-- [x] Seslendirme yöntemi (2026-12-17): yapay zeka ses (Higgsfield, ElevenLabs motoru); 2026-12-02 "gerçek insan kaydı" kararının yerine. 133 satırın 43'ü üretildi (aile mesajı, açılış, aile evi, final, radyo, uyanış); kalanlar sessiz altyazılı
+- [x] Seslendirme yöntemi (2026-12-17): yapay zeka ses (Higgsfield, ElevenLabs motoru); 2026-12-02 "gerçek insan kaydı" kararının yerine. 133 satırın tamamı üretildi ve bağlandı; kulakla onay ve ticari kullanım hakkı yayından önce netleşmeli
 - [ ] Radyo, ses kayıtları, ailenin mesajı, yazılı notlar ve epilog anlatıcısının son metinleri (ilk taslaklar hazır)
 - [ ] Radyo ve epilog metnindeki tüm olgusal cümlelerin kaynak künyeleriyle doğrulanması (yayın öncesi)
 - [ ] Sayısal başlangıç değerlerinin prototipte denenmesi ve ayarlanması
