@@ -5,7 +5,7 @@ Windows paketi Steam'siz üretilir (Steam entegrasyonu sonraya bırakıldı, 202
 ## Ayarlar
 
 - `Config/DefaultGame.ini`
-  - Proje: ad "Buzuliyet", sürüm 0.9.0, şirket "Ader-Land".
+  - Proje: ad "Buzuliyet", sürüm 1.0.0, şirket "Ader-Land".
   - Paketleme: pak + IoStore, sıkıştırma, prerequisites dahil, varsayılan yapı Shipping.
   - Pişirilen haritalar: `L_MainMenu`, `L_Town`.
   - `/Game/Buzuliyet` her zaman pişirilir. Sebep: veri varlıkları, String Table, widget'lar ve sekanslar yol ile yükleniyor (`DA_UIStyle`, `DA_*Settings`, `DT_VoiceLines`, `DA_Cine_*`), haritalar onlara başvurmuyor.
