@@ -4,7 +4,8 @@ Default editor fonts lack Turkish glyphs (G-breve, dotted I), hence a real TTF i
 import bpy, json, os, math
 
 HERE = r"C:\Users\Windows\Documents\Unreal Projects\Buzuliyet\Source_Art\Environment\Signs"
-FONT = r"C:\Windows\Fonts\arialbd.ttf"
+# an OFL font shipped with the project: Arial's licence does not clearly cover lettering baked into game textures (Phase 9.E)
+FONT = r"C:\Users\Windows\Documents\Unreal Projects\Buzuliyet\Source_Art\UI\Fonts\_candidates\barlow\Barlow-SemiBold.ttf"
 data = json.load(open(os.path.join(HERE, 'signs.json'), encoding='utf-8'))
 
 scene = bpy.context.scene
